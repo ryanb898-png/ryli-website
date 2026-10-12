@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex,nofollow" />
+<title>RYLI — Community Moderation</title>
+<style>
+  :root{
+    --blue:#6AAEFF; --purple:#B388FF; --cyan:#7DE7FF;
+    --slate:#0D1117; --slate-2:#131a24; --slate-3:#1a2230;
+    --ink:rgba(242,246,255,.92); --ink-dim:rgba(242,246,255,.64); --ink-faint:rgba(242,246,255,.4);
+    --edge:#273040; --good:#49d49a; --warn:#ffcf5c; --info:#6aaeff; --danger:#ff6b81;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--slate);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    padding:20px 16px;max-width:860px;margin:0 auto;line-height:1.5}
+  h1{font-size:22px;margin:0 0 2px}
+  h1 span{background:linear-gradient(90deg,var(--blue),var(--purple));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  .sub{color:var(--ink-faint);font-size:13px;margin:0 0 18px}
+  .card{border:1px solid var(--edge);background:var(--slate-2);border-radius:14px;padding:16px;margin-bottom:16px}
+  .card h2{font-size:14px;margin:0 0 12px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-dim)}
+  label{display:block;font-size:12px;color:var(--ink-dim);margin:0 0 5px;font-weight:600}
+  input,select,textarea{width:100%;background:var(--slate-3);border:1px solid var(--edge);border-radius:10px;
+    color:var(--ink);padding:10px 12px;font:inherit;font-size:14px}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blue)}
+  select{appearance:none;accent-color:var(--blue)}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}
+  .row>*{flex:1 1 0;min-width:0}
+  .btn{appearance:none;border:1px solid var(--blue);background:linear-gradient(180deg,rgba(106,174,255,.25),rgba(106,174,255,.08));
+    color:#fff;border-radius:10px;padding:10px 16px;font:inherit;font-weight:700;font-size:14px;cursor:pointer;flex:0 0 auto}
+  .btn:hover{filter:brightness(1.1)} .btn:disabled{opacity:.5;cursor:default}
+  .btn--ghost{border-color:var(--edge);background:var(--slate-3)}
+  .btn--danger{border-color:var(--danger);background:rgba(255,107,129,.12);color:#ffd4db}
+  .msg{font-size:13px;margin-top:8px;min-height:18px}
+  .ok{color:var(--good)} .err{color:var(--danger)}
+  .muted{color:var(--ink-faint)}
+  .feat{display:flex;gap:12px;border:1px solid var(--edge);background:var(--slate-3);border-radius:12px;padding:12px;margin-bottom:10px;align-items:flex-start}
+  .score{flex:0 0 auto;width:56px;text-align:center}
+  .score .n{font-weight:800;font-size:20px} .score.pos .n{color:var(--good)} .score.neg .n{color:var(--danger)}
+  .score .ud{font-size:11px;color:var(--ink-faint);margin-top:2px}
+  .fbody{flex:1;min-width:0}
+  .ftitle{font-weight:700;font-size:14.5px;margin:0 0 3px;word-wrap:break-word}
+  .fdesc{color:var(--ink-dim);font-size:12.5px;white-space:pre-wrap;word-wrap:break-word;margin:0 0 6px}
+  .fmeta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:11.5px;color:var(--ink-faint)}
+  .tag{border:1px solid var(--edge);border-radius:999px;padding:2px 9px}
+  .pro{color:#ffe08a;border-color:rgba(255,207,92,.5)}
+  .factions{display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap}
+  .factions select{flex:0 0 auto;width:auto;padding:7px 10px;font-size:13px}
+  .factions .btn{padding:7px 12px;font-size:13px}
+  .pill{display:inline-block;font-size:11px;font-weight:700;border-radius:999px;padding:2px 9px;border:1px solid}
+  .st-open{color:var(--blue);border-color:rgba(106,174,255,.5)}
+  .st-planned{color:var(--purple);border-color:rgba(179,136,255,.5)}
+  .st-building{color:var(--warn);border-color:rgba(255,207,92,.5)}
+  .st-done{color:var(--good);border-color:rgba(73,212,154,.5)}
+  .st-declined{color:var(--ink-faint);border-color:var(--edge)}
+  .hidden{display:none}
+</style>
+</head>
+<body>
+  <h1>Community <span>Moderation</span></h1>
+  <p class="sub">Private control panel for the Feature Requests board and the status line. Nothing here works without your admin token.</p>
+
+  <div class="card">
+    <h2>Admin token</h2>
+    <div class="row">
+      <div style="flex:3 1 220px">
+        <label for="tok">Paste your ADMIN_TOKEN</label>
+        <input id="tok" type="password" placeholder="••••••••••••" autocomplete="off" />
+      </div>
+      <button class="btn" id="tok-save" type="button">Save &amp; load</button>
+    </div>
+    <div class="msg muted" id="tok-msg">Saved only in this browser. Use the same token as the stats dashboard.</div>
+  </div>
+
+  <div class="card">
+    <h2>Status line</h2>
+    <div class="row">
+      <div style="flex:3 1 220px">
+        <label for="st-text">Message shown at the top of Help &amp; Community</label>
+        <input id="st-text" maxlength="240" placeholder="All systems operational" />
+      </div>
+      <div style="flex:1 1 120px">
+        <label for="st-level">Style</label>
+        <select id="st-level">
+          <option value="ok">🟢 OK (green)</option>
+          <option value="warn">🟡 Warning (yellow)</option>
+          <option value="info">🔵 Info / news (blue)</option>
+        </select>
+      </div>
+      <button class="btn" id="st-save" type="button">Update</button>
+    </div>
+    <div class="msg" id="st-msg"></div>
+  </div>
+
+  <div class="card">
+    <h2>Feature requests <span class="muted" id="feat-count"></span></h2>
+    <div id="feat-list"><div class="muted">Enter your token above to load the board.</div></div>
+  </div>
+
+<script>
+  var $ = function(id){ return document.getElementById(id); };
+  var TOK = '';
+  try { TOK = localStorage.getItem('ryli_admin_token') || ''; } catch(e){}
+  if (TOK) $('tok').value = TOK;
+
+  var ST_META = {
+    open:{l:'Under Review',c:'st-open'}, planned:{l:'Planned',c:'st-planned'},
+    building:{l:'In Development',c:'st-building'}, done:{l:'Released',c:'st-done'},
+    declined:{l:'Declined',c:'st-declined'}
+  };
+  var CAT = { overlay:'Overlay', breaker:'Breaker', minigames:'Mini-games', audio:'Audio', integrations:'Integrations', other:'Other' };
+  function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+
+  $('tok-save').addEventListener('click', function(){
+    TOK = $('tok').value.trim();
+    try { localStorage.setItem('ryli_admin_token', TOK); } catch(e){}
+    $('tok-msg').className = 'msg ok'; $('tok-msg').textContent = 'Saved. Loading board…';
+    loadStatus(); loadFeatures();
+  });
+
+  function loadStatus(){
+    fetch('/api/status').then(function(r){return r.json();}).then(function(s){
+      $('st-text').value = (s && s.text) || '';
+      if (s && s.level) $('st-level').value = s.level;
+    }).catch(function(){});
+  }
+  $('st-save').addEventListener('click', function(){
+    if (!TOK){ $('st-msg').className='msg err'; $('st-msg').textContent='Enter your admin token first.'; return; }
+    $('st-save').disabled = true; $('st-msg').textContent='';
+    fetch('/api/status', { method:'POST', headers:{'content-type':'application/json'},
+      body: JSON.stringify({ token:TOK, text:$('st-text').value.trim(), level:$('st-level').value }) })
+      .then(function(r){ if (r.status===404) throw new Error('bad_token'); return r.json(); })
+      .then(function(j){ $('st-msg').className='msg ok'; $('st-msg').textContent = j && j.ok ? '✓ Status line updated.' : 'Could not update.'; })
+      .catch(function(e){ $('st-msg').className='msg err'; $('st-msg').textContent = e.message==='bad_token' ? 'Invalid admin token.' : 'Could not update — try again.'; })
+      .finally(function(){ $('st-save').disabled = false; });
+  });
+
+  function loadFeatures(){
+    $('feat-list').innerHTML = '<div class="muted">Loading…</div>';
+    fetch('/api/features').then(function(r){return r.json();}).then(function(j){
+      var items = (j && j.items) || [];
+      $('feat-count').textContent = '· ' + items.length + ' total';
+      if (!items.length){ $('feat-list').innerHTML = '<div class="muted">No requests yet.</div>'; return; }
+      $('feat-list').innerHTML = items.map(function(it){
+        var score = (it.score!=null)?it.score:(it.votes||0);
+        var up = (it.up!=null)?it.up:Math.max(0,it.votes||0), down = it.down||0;
+        var st = it.status||'open', m = ST_META[st]||ST_META.open;
+        var opts = Object.keys(ST_META).map(function(k){ return '<option value="'+k+'"'+(k===st?' selected':'')+'>'+ST_META[k].l+'</option>'; }).join('');
+        return '<div class="feat" data-id="'+esc(it.id)+'">'
+          + '<div class="score '+(score>0?'pos':score<0?'neg':'')+'"><div class="n">'+score+'</div><div class="ud">▲'+up+' ▼'+down+'</div></div>'
+          + '<div class="fbody">'
+          +   '<div class="ftitle">'+esc(it.title)+' <span class="pill '+m.c+'">'+m.l+'</span></div>'
+          +   (it.body?'<div class="fdesc">'+esc(it.body)+'</div>':'')
+          +   '<div class="fmeta"><span class="tag">'+esc(CAT[it.category]||'Other')+'</span>'+(it.isPro?'<span class="tag pro">PRO</span>':'')+'<span>'+(it.comments||0)+' comments</span><span>'+esc((it.ts||'').slice(0,10))+'</span></div>'
+          +   '<div class="factions">'
+          +     '<select class="st-sel">'+opts+'</select>'
+          +     '<button class="btn st-apply" type="button">Set status</button>'
+          +     '<button class="btn btn--danger f-del" type="button">Delete</button>'
+          +     '<span class="msg f-msg" style="flex:1 1 100%"></span>'
+          +   '</div>'
+          + '</div></div>';
+      }).join('');
+      $('feat-list').querySelectorAll('.feat').forEach(function(card){
+        var id = card.dataset.id, msg = card.querySelector('.f-msg');
+        card.querySelector('.st-apply').addEventListener('click', function(){
+          adminAction({ action:'status', id:id, status:card.querySelector('.st-sel').value }, msg, 'Status updated.', false);
+        });
+        card.querySelector('.f-del').addEventListener('click', function(){
+          if (!confirm('Delete this request permanently? This cannot be undone.')) return;
+          adminAction({ action:'delete', id:id }, msg, 'Deleted.', true);
+        });
+      });
+    }).catch(function(){ $('feat-list').innerHTML = '<div class="err">Couldn’t load the board.</div>'; });
+  }
+
+  function adminAction(payload, msg, okText, reload){
+    if (!TOK){ msg.className='msg err'; msg.textContent='Enter your admin token first.'; return; }
+    payload.token = TOK; msg.className='msg muted'; msg.textContent='Working…';
+    fetch('/api/features/admin', { method:'POST', headers:{'content-type':'application/json'}, body: JSON.stringify(payload) })
+      .then(function(r){ if (r.status===404) throw new Error('bad_token'); return r.json(); })
+      .then(function(j){
+        if (j && j.ok){ msg.className='msg ok'; msg.textContent='✓ '+okText; if (reload) setTimeout(loadFeatures, 500); else loadFeatures(); }
+        else { msg.className='msg err'; msg.textContent='Could not apply — try again.'; }
+      })
+      .catch(function(e){ msg.className='msg err'; msg.textContent = e.message==='bad_token' ? 'Invalid admin token.' : 'Could not apply — try again.'; });
+  }
+
+  if (TOK){ loadStatus(); loadFeatures(); }
+</script>
+</body>
+</html>

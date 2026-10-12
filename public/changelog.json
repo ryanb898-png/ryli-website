@@ -1,5 +1,17 @@
 [
   {
+    "version": "1.0.72",
+    "date": "2026-10-12",
+    "highlights": [
+      "🧩 Bundle Sold Animation — when a buyer takes more than one team in a single lot (auction or Buy Now), a dedicated bundle clip plays and the card shows the real team tiles that sold. Up to 3 teams show as their own tiles; 4 or more collapse to a clean \"×N TEAMS\" badge so it always reads on camera.",
+      "💜 New Help & Community button on your dashboard — ask the RYLI assistant a question, submit a support ticket (Pro tickets are prioritized), and post or vote on feature requests to help shape what gets built next.",
+      "📑 Multi-tab fix: your show keeps tracking your own sales even when you open extra tabs in RYLI's browser to watch other sellers' shows. No more re-opening RYLI to get tracking back.",
+      "🌐 When you open Whatnot from RYLI, the browser window now wears RYLI's dark look and logo — so it's clear at a glance which window is yours.",
+      "🏈 Team Sold Animations now play a little longer, so each one lands with more impact.",
+      "🛠️ Plus reliability and polish across the app."
+    ]
+  },
+  {
     "version": "1.0.71",
     "date": "2026-10-09",
     "highlights": [

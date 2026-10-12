@@ -1248,6 +1248,15 @@ async function handleSupportContact(request, env) {
   const page = String((body && body.page) || '').trim().slice(0, 300);
   // Also accept the recent chat transcript for context (optional, capped).
   const transcript = String((body && body.transcript) || '').trim().slice(0, 6000);
+  // From the in-app Help window: Pro flag + app version so Pro tickets sort to
+  // the top of the inbox and get prioritized. Trusted only for inbox labelling
+  // (not access control), so the app's own is_pro flag is enough — nothing of
+  // value is granted here. license is stored (never emailed in full) purely so
+  // a Pro claim can be spot-checked against Polar later if ever needed.
+  const isPro = (body && body.isPro) === true;
+  const appVersion = String((body && body.version) || '').trim().slice(0, 24);
+  const license = String((body && body.license) || '').trim().slice(0, 64);
+  const onLatest = (body && body.latestVersion) === true;
 
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || message.length < 2) {
     return jsonResponse({ ok: false, reason: 'invalid' }, 400);
@@ -1255,6 +1264,7 @@ async function handleSupportContact(request, env) {
 
   const record = {
     name, email, message, page, transcript,
+    isPro, appVersion, license, onLatest,
     ts: new Date().toISOString(),
     country: (request.cf && request.cf.country) || '',
   };
@@ -1272,9 +1282,13 @@ async function handleSupportContact(request, env) {
   if (env.RESEND_KEY) {
     const to = (env.SUPPORT_TO || SUPPORT_TO_DEFAULT);
     const from = (env.SUPPORT_FROM || SUPPORT_FROM_DEFAULT);
-    const text = 'New RYLI support request\n\n'
+    const text = (isPro ? '*** PRO PRIORITY ***\n\n' : '')
+      + 'New RYLI support request\n\n'
       + 'Name: ' + (name || '(none)') + '\n'
       + 'Email: ' + email + '\n'
+      + 'Plan: ' + (isPro ? 'PRO' : 'Free') + '\n'
+      + (appVersion ? 'App version: ' + appVersion + '\n' : '')
+      + 'On latest version: ' + (onLatest ? 'yes' : 'NO — may need to update') + '\n'
       + (page ? 'Page: ' + page + '\n' : '')
       + (record.country ? 'Country: ' + record.country + '\n' : '')
       + '\nMessage:\n' + message
@@ -1285,7 +1299,7 @@ async function handleSupportContact(request, env) {
         headers: { Authorization: 'Bearer ' + env.RESEND_KEY, 'Content-Type': 'application/json' },
         body: JSON.stringify({
           from, to: [to], reply_to: email,
-          subject: 'RYLI support: ' + (name || email),
+          subject: (isPro ? '[PRO] ' : '') + 'RYLI support: ' + (name || email),
           text,
         }),
       });
@@ -1317,13 +1331,16 @@ async function handleSupportInbox(request, env) {
     cursor = page.list_complete ? null : page.cursor;
   } while (cursor);
   items.reverse(); // newest first (keys are Date.now()-prefixed, i.e. ascending)
+  // Pro tickets float to the top (stable within each group → still newest-first).
+  items.sort((a, b) => (b.isPro ? 1 : 0) - (a.isPro ? 1 : 0));
 
   if ((url.searchParams.get('format') || '') === 'json') return jsonResponse({ count: items.length, items });
 
   const esc = (s) => String(s == null ? '' : s)
     .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-  const rows = items.map((it) => '<article style="border:1px solid #2a2f45;border-radius:10px;padding:14px;margin:10px 0;background:#141726;">'
-    + '<div style="color:#8aa; font-size:12px;">' + esc(it.ts) + (it.country ? ' &middot; ' + esc(it.country) : '') + (it.page ? ' &middot; ' + esc(it.page) : '') + '</div>'
+  const rows = items.map((it) => '<article style="border:1px solid ' + (it.isPro ? '#6aaeff' : '#2a2f45') + ';border-radius:10px;padding:14px;margin:10px 0;background:#141726;">'
+    + (it.isPro ? '<div style="display:inline-block;background:#6aaeff;color:#06101f;font-weight:800;font-size:11px;padding:2px 8px;border-radius:999px;margin-bottom:6px;">PRO PRIORITY</div>' : '')
+    + '<div style="color:#8aa; font-size:12px;">' + esc(it.ts) + (it.appVersion ? ' &middot; v' + esc(it.appVersion) : '') + (it.country ? ' &middot; ' + esc(it.country) : '') + (it.page ? ' &middot; ' + esc(it.page) : '') + '</div>'
     + '<div style="font-weight:700;margin:4px 0;">' + esc(it.name || '(no name)') + ' &lt;<a style="color:#6aaeff;" href="mailto:' + esc(it.email) + '">' + esc(it.email) + '</a>&gt;</div>'
     + '<div style="white-space:pre-wrap;margin-top:6px;">' + esc(it.message) + '</div>'
     + (it.transcript ? '<details style="margin-top:8px;"><summary style="color:#8aa;cursor:pointer;">chat transcript</summary><pre style="white-space:pre-wrap;color:#aab;font-size:12px;">' + esc(it.transcript) + '</pre></details>' : '')
@@ -1469,6 +1486,263 @@ async function handleCheckoutLicense(request, env) {
   return jsonResponse({ ok: false, reason: 'processing' });
 }
 
+// ---------------------------------------------------------------------------
+// HELP & COMMUNITY  (served to the in-app window at /community and to the site)
+//
+//   /api/status           -- GET the current status/news line for the in-app
+//                            ticker. Admin POST (ADMIN_TOKEN) to set it. No
+//                            accounts: everything keys off the app's anon
+//                            install id + license, passed by the window.
+//   /api/features         -- GET the feature-request board ranked by votes;
+//                            POST to submit a request.
+//   /api/features/vote    -- POST one toggle-vote per install per request.
+//   /api/features/admin   -- admin (ADMIN_TOKEN) set-status / delete.
+// ---------------------------------------------------------------------------
+
+// Small permissive CORS for the few GETs the desktop app reads directly (the
+// /community PAGE is same-origin so it needs none, but the dashboard ticker
+// fetch and any tooling benefit). Read-only, public data only.
+function corsJson(obj, status = 200) {
+  return new Response(JSON.stringify(obj), {
+    status,
+    headers: {
+      'content-type': 'application/json',
+      'access-control-allow-origin': '*',
+      'cache-control': 'no-store',
+    },
+  });
+}
+
+const STATUS_DEFAULT = { text: 'All systems operational', level: 'ok', updatedAt: null };
+const STATUS_LEVELS = ['ok', 'warn', 'info'];
+
+async function handleStatus(request, env) {
+  // GET: current status (public). POST: set it (admin only).
+  if (request.method === 'GET') {
+    try {
+      const raw = await env.USAGE_KV.get('status:current');
+      const s = raw ? JSON.parse(raw) : STATUS_DEFAULT;
+      return corsJson({ text: s.text || STATUS_DEFAULT.text, level: STATUS_LEVELS.includes(s.level) ? s.level : 'ok', updatedAt: s.updatedAt || null });
+    } catch {
+      return corsJson(STATUS_DEFAULT);
+    }
+  }
+  if (request.method === 'POST') {
+    let body;
+    try { body = await request.json(); } catch { return jsonResponse({ ok: false, reason: 'bad_request' }, 400); }
+    const token = String((body && body.token) || '').trim();
+    const expected = (env.ADMIN_TOKEN || '').trim();
+    if (!expected || token !== expected) return new Response('not found', { status: 404 });
+    const text = String((body && body.text) || '').trim().slice(0, 240) || STATUS_DEFAULT.text;
+    const level = STATUS_LEVELS.includes(body && body.level) ? body.level : 'ok';
+    const rec = { text, level, updatedAt: new Date().toISOString() };
+    try { await env.USAGE_KV.put('status:current', JSON.stringify(rec)); } catch { /* best effort */ }
+    return jsonResponse({ ok: true, status: rec });
+  }
+  return new Response('method not allowed', { status: 405 });
+}
+
+// A believable install id (the app's anon_usage_id = crypto.randomUUID()). Kept
+// loose so a future id format isn't rejected, but bounded so it can't be abused
+// as a storage key of arbitrary size.
+function cleanInstallId(v) {
+  const s = String(v || '').trim();
+  return /^[a-zA-Z0-9._-]{8,64}$/.test(s) ? s : '';
+}
+const FEATURE_STATUSES = ['open', 'planned', 'building', 'done', 'declined'];
+const FEATURE_CATEGORIES = ['overlay', 'breaker', 'minigames', 'audio', 'integrations', 'other'];
+
+async function readFeature(env, id) {
+  try { const raw = await env.USAGE_KV.get('feat:' + id); return raw ? JSON.parse(raw) : null; } catch { return null; }
+}
+
+// Normalize vote tallies. Older records stored a single `votes` upvote count;
+// the board now tracks up- and down-votes separately and ranks by the net
+// score (up - down). For a legacy record: up = its old `votes`, down = 0.
+function featScore(f) {
+  const up = Math.max(0, ((f.up != null ? f.up : (f.votes || 0)) | 0));
+  const down = Math.max(0, ((f.down || 0) | 0));
+  return { up, down, score: up - down };
+}
+
+async function listFeatures(env) {
+  const items = [];
+  let cursor;
+  do {
+    const page = await env.USAGE_KV.list({ prefix: 'feat:', cursor });
+    for (const k of page.keys) {
+      try { const v = JSON.parse((await env.USAGE_KV.get(k.name)) || 'null'); if (v) items.push(v); } catch { /* skip */ }
+    }
+    cursor = page.list_complete ? null : page.cursor;
+  } while (cursor);
+  // Rank: highest net score (up - down) first, so the most-wanted idea is #1
+  // and ones the community actively dislikes sink; a done/declined item sinks
+  // below live ones at equal score so the board reads as "what's next".
+  const rank = (s) => (s === 'done' || s === 'declined') ? 0 : 1;
+  items.sort((a, b) => (rank(b.status) - rank(a.status)) || (featScore(b).score - featScore(a).score) || ((b.ts || '') < (a.ts || '') ? -1 : 1));
+  return items;
+}
+
+async function handleFeatures(request, env) {
+  if (request.method === 'GET') {
+    const url = new URL(request.url);
+    const installId = cleanInstallId(url.searchParams.get('install'));
+    const items = await listFeatures(env);
+    // Tell the caller which ones THEY voted for (so the UI can show it filled),
+    // without exposing anyone else's votes. One cheap get per item.
+    let voted = {};
+    if (installId) {
+      for (const it of items) {
+        try { const mv = await env.USAGE_KV.get('fvote:' + installId + ':' + it.id); if (mv) voted[it.id] = (mv === '-1') ? -1 : 1; } catch { /* skip */ }
+      }
+    }
+    const pub = items.map((it) => {
+      const sc = featScore(it);
+      return {
+        id: it.id, title: it.title, body: it.body,
+        up: sc.up, down: sc.down, score: sc.score, votes: sc.score,
+        status: it.status || 'open', category: it.category || 'other', comments: it.comments || 0,
+        isPro: !!it.isPro, ts: it.ts,
+        youVote: voted[it.id] || 0, youVoted: (voted[it.id] || 0) === 1,
+      };
+    });
+    return corsJson({ count: pub.length, items: pub });
+  }
+  if (request.method === 'POST') {
+    const ip = request.headers.get('cf-connecting-ip') || '';
+    if (!(await supportRateOk(env, ip, 'feat', 6, 3600))) return jsonResponse({ ok: false, reason: 'rate_limited' }, 429);
+    let body;
+    try { body = await request.json(); } catch { return jsonResponse({ ok: false, reason: 'bad_request' }, 400); }
+    const title = String((body && body.title) || '').trim().replace(/\s+/g, ' ').slice(0, 120);
+    const desc = String((body && body.body) || '').trim().slice(0, 1000);
+    const installId = cleanInstallId(body && body.install);
+    const isPro = (body && body.isPro) === true;
+    const category = FEATURE_CATEGORIES.includes(body && body.category) ? body.category : 'other';
+    if (title.length < 4) return jsonResponse({ ok: false, reason: 'too_short' }, 400);
+    const id = crypto.randomUUID().slice(0, 8);
+    const rec = { id, title, body: desc, up: 1, down: 0, status: 'open', category, comments: 0, isPro, install: installId, ts: new Date().toISOString() };
+    try {
+      await env.USAGE_KV.put('feat:' + id, JSON.stringify(rec));
+      // The submitter auto-upvotes their own request (up starts at 1).
+      if (installId) await env.USAGE_KV.put('fvote:' + installId + ':' + id, '1');
+    } catch { return jsonResponse({ ok: false, reason: 'store_failed' }, 500); }
+    return jsonResponse({ ok: true, id });
+  }
+  return new Response('method not allowed', { status: 405 });
+}
+
+async function handleFeatureVote(request, env) {
+  if (request.method !== 'POST') return new Response('method not allowed', { status: 405 });
+  const ip = request.headers.get('cf-connecting-ip') || '';
+  if (!(await supportRateOk(env, ip, 'fvote', 80, 600))) return jsonResponse({ ok: false, reason: 'rate_limited' }, 429);
+  let body;
+  try { body = await request.json(); } catch { return jsonResponse({ ok: false, reason: 'bad_request' }, 400); }
+  const installId = cleanInstallId(body && body.install);
+  const id = String((body && body.id) || '').trim().slice(0, 16);
+  if (!installId) return jsonResponse({ ok: false, reason: 'no_install' }, 400);
+  const feat = await readFeature(env, id);
+  if (!feat) return jsonResponse({ ok: false, reason: 'not_found' }, 404);
+  // Direction: +1 (upvote, like) or -1 (downvote, dislike). Anything else is an
+  // upvote so an old client that doesn't send `dir` still works.
+  const dir = (body && (body.dir === -1 || body.dir === '-1')) ? -1 : 1;
+  const voteKey = 'fvote:' + installId + ':' + id;
+  // Toggle per direction. KV isn't transactional, but a feature vote is
+  // low-stakes; the marker key ('1' = up, '-1' = down) is the source of truth
+  // for "how did THIS install vote", and up/down on the record are cached
+  // tallies (never allowed below 0).
+  let youVote;
+  try {
+    const marker = await env.USAGE_KV.get(voteKey);
+    const prev = marker === '-1' ? -1 : marker === '1' ? 1 : 0;
+    let up = Math.max(0, ((feat.up != null ? feat.up : (feat.votes || 0)) | 0));
+    let down = Math.max(0, ((feat.down || 0) | 0));
+    if (prev === dir) {
+      // same direction clicked again → clear the vote
+      await env.USAGE_KV.delete(voteKey);
+      if (dir === 1) up = Math.max(0, up - 1); else down = Math.max(0, down - 1);
+      youVote = 0;
+    } else {
+      // undo the opposite vote if there was one, then apply the new one
+      if (prev === 1) up = Math.max(0, up - 1);
+      else if (prev === -1) down = Math.max(0, down - 1);
+      if (dir === 1) up += 1; else down += 1;
+      await env.USAGE_KV.put(voteKey, String(dir));
+      youVote = dir;
+    }
+    feat.up = up; feat.down = down; delete feat.votes;
+    await env.USAGE_KV.put('feat:' + id, JSON.stringify(feat));
+    return jsonResponse({ ok: true, up, down, score: up - down, votes: up - down, youVote, youVoted: youVote === 1 });
+  } catch { return jsonResponse({ ok: false, reason: 'store_failed' }, 500); }
+}
+
+async function handleFeatureAdmin(request, env) {
+  if (request.method !== 'POST') return new Response('method not allowed', { status: 405 });
+  let body;
+  try { body = await request.json(); } catch { return jsonResponse({ ok: false, reason: 'bad_request' }, 400); }
+  const token = String((body && body.token) || '').trim();
+  const expected = (env.ADMIN_TOKEN || '').trim();
+  if (!expected || token !== expected) return new Response('not found', { status: 404 });
+  const action = String((body && body.action) || '').trim();
+  const id = String((body && body.id) || '').trim().slice(0, 16);
+  const feat = await readFeature(env, id);
+  if (!feat) return jsonResponse({ ok: false, reason: 'not_found' }, 404);
+  if (action === 'delete') {
+    try { await env.USAGE_KV.delete('feat:' + id); } catch { /* best effort */ }
+    return jsonResponse({ ok: true, deleted: id });
+  }
+  if (action === 'status') {
+    const status = FEATURE_STATUSES.includes(body && body.status) ? body.status : feat.status;
+    feat.status = status; feat.updatedAt = new Date().toISOString();
+    try { await env.USAGE_KV.put('feat:' + id, JSON.stringify(feat)); } catch { /* best effort */ }
+    return jsonResponse({ ok: true, status });
+  }
+  return jsonResponse({ ok: false, reason: 'bad_action' }, 400);
+}
+
+// Comments on a feature request. GET ?id= lists them (newest last, capped);
+// POST adds one and bumps the feature's cached comment count. No accounts —
+// anonymous, with an optional Pro badge, same model as the board itself.
+async function handleFeatureComment(request, env) {
+  const url = new URL(request.url);
+  if (request.method === 'GET') {
+    const id = String(url.searchParams.get('id') || '').trim().slice(0, 16);
+    if (!id) return corsJson({ items: [] });
+    const items = [];
+    let cursor;
+    do {
+      const page = await env.USAGE_KV.list({ prefix: 'fcmt:' + id + ':', cursor });
+      for (const k of page.keys) {
+        try { const v = JSON.parse((await env.USAGE_KV.get(k.name)) || 'null'); if (v) items.push(v); } catch { /* skip */ }
+      }
+      cursor = page.list_complete ? null : page.cursor;
+    } while (cursor);
+    items.sort((a, b) => ((a.ts || '') < (b.ts || '') ? -1 : 1)); // oldest first
+    return corsJson({ count: items.length, items: items.slice(-200) });
+  }
+  if (request.method === 'POST') {
+    const ip = request.headers.get('cf-connecting-ip') || '';
+    if (!(await supportRateOk(env, ip, 'fcmt', 20, 3600))) return jsonResponse({ ok: false, reason: 'rate_limited' }, 429);
+    let body;
+    try { body = await request.json(); } catch { return jsonResponse({ ok: false, reason: 'bad_request' }, 400); }
+    const id = String((body && body.id) || '').trim().slice(0, 16);
+    const text = String((body && body.text) || '').trim().slice(0, 600);
+    const installId = cleanInstallId(body && body.install);
+    const isPro = (body && body.isPro) === true;
+    if (text.length < 1) return jsonResponse({ ok: false, reason: 'empty' }, 400);
+    const feat = await readFeature(env, id);
+    if (!feat) return jsonResponse({ ok: false, reason: 'not_found' }, 404);
+    const ts = new Date().toISOString();
+    const ckey = 'fcmt:' + id + ':' + Date.now() + '-' + crypto.randomUUID().slice(0, 6);
+    try {
+      await env.USAGE_KV.put(ckey, JSON.stringify({ text, ts, isPro, install: installId }));
+      feat.comments = (feat.comments || 0) + 1;
+      await env.USAGE_KV.put('feat:' + id, JSON.stringify(feat));
+    } catch { return jsonResponse({ ok: false, reason: 'store_failed' }, 500); }
+    return jsonResponse({ ok: true, comments: feat.comments, ts });
+  }
+  return new Response('method not allowed', { status: 405 });
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -1480,6 +1754,11 @@ export default {
     if (url.pathname === '/api/support-chat') return handleSupportChat(request, env);
     if (url.pathname === '/api/support-contact') return handleSupportContact(request, env);
     if (url.pathname === '/api/support-inbox') return handleSupportInbox(request, env);
+    if (url.pathname === '/api/status') return handleStatus(request, env);
+    if (url.pathname === '/api/features') return handleFeatures(request, env);
+    if (url.pathname === '/api/features/vote') return handleFeatureVote(request, env);
+    if (url.pathname === '/api/features/comment') return handleFeatureComment(request, env);
+    if (url.pathname === '/api/features/admin') return handleFeatureAdmin(request, env);
     // Anything else reaching this script has no matching static file
     // (real pages are served automatically without ever invoking this
     // handler) — hand it to the asset server for the site's real 404 page.

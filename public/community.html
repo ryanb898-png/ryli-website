@@ -1,0 +1,780 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RYLI Help & Community</title>
+<meta name="robots" content="noindex">
+<style>
+  :root{
+    --blue:#6AAEFF; --purple:#B388FF; --cyan:#7DE7FF;
+    --slate:#0D1117; --slate-2:#131a24; --slate-3:#1a2230;
+    --ink:rgba(242,246,255,.92); --ink-dim:rgba(242,246,255,.64); --ink-faint:rgba(242,246,255,.4);
+    --edge:#273040; --good:#49d49a; --warn:#ffcf5c; --info:#6aaeff; --danger:#ff6b81;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{
+    font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+    background:radial-gradient(1200px 600px at 50% -10%, rgba(106,174,255,.08), transparent 60%), var(--slate);
+    color:var(--ink); min-height:100vh; -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:860px; margin:0 auto; padding:18px 18px 60px}
+  header.top{display:flex; align-items:center; gap:12px; padding:6px 0 14px}
+  .mark{width:30px;height:30px;border-radius:50%;
+    background:conic-gradient(from 210deg, var(--blue), var(--purple), var(--cyan), var(--blue));
+    box-shadow:0 0 16px rgba(106,174,255,.5); position:relative; flex:0 0 auto}
+  .mark::after{content:"";position:absolute;inset:7px;border-radius:50%;background:var(--slate)}
+  .top h1{font-size:19px; margin:0; font-weight:800; letter-spacing:.2px}
+  .top .sub{font-size:12px;color:var(--ink-faint);margin-top:1px}
+  /* status strip */
+  .status{display:flex;align-items:center;gap:10px;border:1px solid var(--edge);
+    background:var(--slate-2);border-radius:12px;padding:10px 14px;margin:4px 0 16px;font-size:14px}
+  .status .dot{width:9px;height:9px;border-radius:50%;background:var(--good);box-shadow:0 0 10px currentColor;flex:0 0 auto}
+  .status.warn .dot{background:var(--warn);color:var(--warn)}
+  .status.info .dot{background:var(--info);color:var(--info)}
+  .status.ok .dot{background:var(--good);color:var(--good)}
+  .status .label{font-weight:700;color:var(--ink-dim);margin-right:2px}
+  /* tabs */
+  .tabs{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
+  .tab{appearance:none;border:1px solid var(--edge);background:var(--slate-2);color:var(--ink-dim);
+    font-weight:700;font-size:14px;padding:9px 16px;border-radius:999px;cursor:pointer;transition:.15s}
+  .tab:hover{color:var(--ink);border-color:#3a4a66}
+  .tab.on{background:linear-gradient(180deg, rgba(106,174,255,.22), rgba(179,136,255,.12));
+    color:#fff;border-color:var(--blue);box-shadow:0 0 0 1px rgba(106,174,255,.3) inset}
+  .panel{display:none}
+  .panel.on{display:block}
+  .card{border:1px solid var(--edge);background:var(--slate-2);border-radius:14px;padding:16px;margin-bottom:14px}
+  .card h2{font-size:15px;margin:0 0 10px;font-weight:800}
+  .muted{color:var(--ink-dim);font-size:13px;line-height:1.5}
+  .pro-pill{display:inline-block;background:var(--blue);color:#06101f;font-weight:800;font-size:11px;padding:2px 9px;border-radius:999px}
+  /* chat */
+  #chat{max-height:300px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding:4px 2px;margin-bottom:10px}
+  .bub{max-width:85%;padding:9px 12px;border-radius:14px;font-size:14px;line-height:1.5;white-space:pre-wrap;word-wrap:break-word}
+  .bub.user{align-self:flex-end;background:linear-gradient(180deg,#2d6fe0,#2557c0);color:#fff;border-bottom-right-radius:5px}
+  .bub.bot{align-self:flex-start;background:var(--slate-3);color:var(--ink);border-bottom-left-radius:5px;border:1px solid var(--edge)}
+  .bub.typing{color:var(--ink-faint);font-style:italic}
+  .row{display:flex;gap:8px}
+  input,textarea{width:100%;background:var(--slate);border:1px solid var(--edge);border-radius:10px;
+    color:var(--ink);font:inherit;font-size:14px;padding:10px 12px;outline:none}
+  input:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 0 2px rgba(106,174,255,.18)}
+  textarea{resize:vertical;min-height:72px}
+  .btn{appearance:none;border:0;border-radius:10px;cursor:pointer;font-weight:800;font-size:14px;padding:10px 16px;
+    background:linear-gradient(180deg,var(--blue),#4e8ff0);color:#06101f;transition:.15s}
+  .btn:hover{filter:brightness(1.07)}
+  .btn:disabled{opacity:.5;cursor:default}
+  .btn.ghost{background:transparent;border:1px solid var(--edge);color:var(--ink-dim)}
+  .btn.ghost:hover{color:var(--ink);border-color:var(--blue)}
+  .field{margin-bottom:10px}
+  .field label{display:block;font-size:12px;color:var(--ink-dim);margin-bottom:5px;font-weight:700}
+  .links a{display:inline-block;color:var(--blue);text-decoration:none;font-weight:700;font-size:13px;margin-right:16px}
+  .links a:hover{text-decoration:underline}
+  .note{font-size:12.5px;color:var(--ink-faint);margin-top:8px}
+  .ok-msg{color:var(--good);font-size:13px;font-weight:700;margin-top:8px}
+  .err-msg{color:var(--danger);font-size:13px;font-weight:700;margin-top:8px}
+  /* feature board */
+  .feat{display:flex;gap:12px;border:1px solid var(--edge);background:var(--slate-2);border-radius:12px;padding:12px 14px;margin-bottom:10px;align-items:flex-start}
+  .vote{flex:0 0 auto;width:54px;display:flex;flex-direction:column;align-items:center;gap:2px;
+    border:1px solid var(--edge);border-radius:10px;padding:5px 0;background:var(--slate-3);user-select:none}
+  .vbtn{appearance:none;border:0;background:none;cursor:pointer;color:var(--ink-faint);
+    font-size:15px;line-height:1;padding:3px 10px;border-radius:7px;transition:.12s}
+  .vbtn:hover{color:#fff;background:rgba(255,255,255,.07)}
+  .vbtn:disabled{cursor:default}
+  .vup.on{color:var(--good)} .vup.on:hover{background:rgba(73,212,154,.14)}
+  .vdn.on{color:var(--danger)} .vdn.on:hover{background:rgba(255,107,129,.14)}
+  .vote .n{font-weight:800;font-size:16px;color:var(--ink);min-width:1ch;text-align:center}
+  .vote.pos .n{color:var(--good)} .vote.neg .n{color:var(--danger)}
+  .feat-body{flex:1;min-width:0}
+  .feat-title{font-weight:700;font-size:14.5px;margin:0 0 3px}
+  .feat-desc{color:var(--ink-dim);font-size:13px;line-height:1.5;white-space:pre-wrap;word-wrap:break-word}
+  .badge{display:inline-block;font-size:10.5px;font-weight:800;padding:2px 8px;border-radius:999px;margin-left:8px;vertical-align:1px;text-transform:uppercase;letter-spacing:.4px}
+  .badge.open{background:#263142;color:var(--ink-dim)}
+  .badge.planned{background:rgba(179,136,255,.2);color:var(--purple)}
+  .badge.building{background:rgba(125,231,255,.18);color:var(--cyan)}
+  .badge.done{background:rgba(73,212,154,.18);color:var(--good)}
+  .badge.declined{background:rgba(255,107,129,.15);color:var(--danger)}
+  .empty{color:var(--ink-faint);text-align:center;padding:24px;font-size:14px}
+  /* tip / support buttons */
+  /* ===== Support RYLI panel ===== */
+  .sup-head{display:flex;align-items:center;gap:16px;margin-bottom:16px}
+  .sup-heart{flex:0 0 auto;width:60px;height:60px;border-radius:15px;display:grid;place-items:center;color:#c9a6ff;
+    background:linear-gradient(160deg,rgba(179,136,255,.28),rgba(179,136,255,.08));
+    border:1px solid rgba(179,136,255,.5);box-shadow:0 0 22px rgba(179,136,255,.35),inset 0 0 14px rgba(179,136,255,.18)}
+  .sup-title{margin:0;font-size:30px;font-weight:900;letter-spacing:.01em;line-height:1.05}
+  .sup-title span{color:var(--purple)}
+  .sup-sub{margin:4px 0 0;color:var(--ink-dim);font-size:15px}
+  .sup-intro{color:var(--ink-dim);font-size:14.5px;line-height:1.6;margin:0 0 18px}
+  .sup-helps{border:1px solid rgba(179,136,255,.26);background:rgba(179,136,255,.05);border-radius:14px;padding:16px 18px;margin-bottom:6px}
+  .sup-helps__label{font-size:12px;font-weight:800;letter-spacing:.12em;color:var(--purple);margin-bottom:14px}
+  .sup-helps__grid{display:grid;grid-template-columns:1fr 1fr;gap:16px 26px}
+  .sup-item{display:flex;align-items:flex-start;gap:12px}
+  .sup-ic{flex:0 0 auto;width:40px;height:40px;border-radius:11px;display:grid;place-items:center;color:#c9a6ff;
+    background:rgba(179,136,255,.14);border:1px solid rgba(179,136,255,.34)}
+  .sup-item__t{font-weight:700;font-size:14.5px;color:var(--ink)}
+  .sup-item__d{color:var(--ink-faint);font-size:13px;margin-top:2px;line-height:1.45}
+  .sup-div{display:flex;align-items:center;gap:14px;margin:22px 0 16px;color:var(--ink-faint)}
+  .sup-div::before,.sup-div::after{content:"";flex:1;height:1px;background:var(--edge)}
+  .sup-div span{font-size:16px}
+  .sup-extra{text-align:center;margin-bottom:18px}
+  .sup-extra h3{margin:0;font-size:22px;font-weight:800}
+  .sup-extra h3 span{color:var(--purple)}
+  .sup-extra p{margin:6px 0 0;color:var(--ink-dim);font-size:14px}
+  .sup-already{display:flex;align-items:center;gap:14px;margin-top:20px;
+    border:1px solid var(--edge);background:var(--slate-3);border-radius:12px;padding:14px 16px}
+  .sup-crown{flex:0 0 auto;color:var(--purple)}
+  .sup-already__t{font-weight:700;font-size:14px;color:var(--ink)}
+  .sup-already__d{color:var(--ink-faint);font-size:13px;margin-top:2px}
+  @media(max-width:560px){ .sup-helps__grid{grid-template-columns:1fr} .sup-title{font-size:25px} }
+
+  .tip-row{display:flex;flex-wrap:wrap;gap:18px;justify-content:center}
+  .tip-card{display:flex;flex-direction:column;align-items:center;gap:10px;
+    border:1px solid var(--edge);background:var(--slate-3);border-radius:16px;padding:16px;width:210px}
+  .tip-card.cashapp{border-color:rgba(0,214,79,.45);box-shadow:0 0 20px rgba(0,214,79,.14)}
+  .tip-card.venmo{border-color:rgba(0,140,255,.45);box-shadow:0 0 20px rgba(0,140,255,.14)}
+  .tip-qr{width:150px;height:150px;border-radius:10px;background:#fff;padding:7px;object-fit:contain;display:block}
+  .tip-handle{font-size:12.5px;color:var(--ink-faint);font-weight:600}
+  .tip-btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;text-decoration:none;font-weight:800;font-size:15px;
+    padding:12px 20px;border-radius:12px;color:#fff;transition:.15s;box-shadow:0 4px 14px rgba(0,0,0,.25);width:100%}
+  .tip-card .tip-btn{width:100%}
+  .tip-btn:hover{filter:brightness(1.08);transform:translateY(-1px)}
+  .tip-btn .ic{font-size:17px;line-height:1}
+  .tip-btn.cashapp{background:#00d64f;color:#06241a}
+  .tip-btn.venmo{background:#008cff}
+  .tip-btn.paypal{background:#003087}
+  /* ===== Feature Requests redesign ===== */
+  .fr-hero{position:relative;overflow:hidden;border:1px solid var(--edge);border-radius:16px;padding:26px 24px;margin-bottom:16px;
+    background:radial-gradient(120% 140% at 85% 10%, rgba(106,174,255,.22), transparent 55%), linear-gradient(135deg,#141d2e,#0e1420);
+    display:flex;align-items:center;gap:16px;min-height:120px}
+  .fr-hero__text{flex:1 1 auto;min-width:0}
+  .fr-hero__title{margin:0;font-size:34px;font-weight:900;letter-spacing:-.5px;line-height:1.05}
+  .fr-hero__title span{background:linear-gradient(90deg,var(--blue),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .fr-hero__sub{margin:10px 0 0;color:var(--ink-dim);font-size:14.5px;line-height:1.5;max-width:460px}
+  .fr-hero__art{flex:0 0 150px;align-self:stretch;border-radius:12px}  /* reserved for an image later */
+  @media(max-width:620px){ .fr-hero__title{font-size:27px} .fr-hero__art{display:none} }
+  .fr-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+  @media(max-width:620px){ .fr-stats{grid-template-columns:repeat(2,1fr)} }
+  .fr-stat{display:flex;align-items:center;gap:11px;border:1px solid var(--edge);background:var(--slate-2);border-radius:13px;padding:13px 14px}
+  .fr-stat__ic{flex:0 0 auto;width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px}
+  .ic-idea{background:rgba(245,197,66,.16)} .ic-votes{background:rgba(106,174,255,.16)} .ic-dev{background:rgba(255,160,70,.16)} .ic-done{background:rgba(73,212,154,.16)}
+  .fr-stat__n{font-size:21px;font-weight:900;line-height:1} .fr-stat__l{font-size:11.5px;color:var(--ink-dim);margin-top:3px}
+  .fr-cats{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 14px}
+  .fr-cat{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--edge);background:var(--slate-3);color:var(--ink-dim);
+    font-size:12.5px;font-weight:700;padding:6px 12px;border-radius:999px;cursor:pointer;transition:.12s}
+  .fr-cat:hover{color:var(--ink);border-color:#3a4a66}
+  .fr-cat.on{background:linear-gradient(180deg,rgba(106,174,255,.25),rgba(179,136,255,.12));color:#fff;border-color:var(--blue)}
+  .fr-controls{display:flex;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+  .fr-search{flex:1 1 220px;display:flex;align-items:center;gap:8px;border:1px solid var(--edge);background:var(--slate-2);border-radius:11px;padding:0 12px}
+  .fr-search__ic{opacity:.6;font-size:13px}
+  .fr-search input{border:0;background:transparent;padding:11px 0;border-radius:0}
+  .fr-search input:focus{box-shadow:none}
+  .fr-statussel{flex:0 0 auto;background:var(--slate-2);border:1px solid var(--edge);border-radius:11px;color:var(--ink);font:inherit;font-size:13.5px;font-weight:600;padding:0 14px;cursor:pointer;accent-color:var(--blue)}
+  .fr-tabs{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+  .fr-tab{border:1px solid var(--edge);background:var(--slate-2);color:var(--ink-dim);font-weight:700;font-size:13px;padding:8px 15px;border-radius:999px;cursor:pointer;transition:.12s}
+  .fr-tab:hover{color:var(--ink)}
+  .fr-tab.on{background:linear-gradient(90deg,var(--blue),#4e8ff0);color:#06101f;border-color:transparent}
+  /* card head/meta */
+  .feat-head{display:flex;align-items:flex-start;gap:10px;justify-content:space-between}
+  .feat-meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:9px}
+  .cat-tag{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;color:var(--ink-dim);background:var(--slate-3);border:1px solid var(--edge);padding:3px 9px;border-radius:7px}
+  .cmt-btn{margin-left:auto;border:0;background:transparent;color:var(--ink-dim);font-size:12.5px;font-weight:600;cursor:pointer;padding:2px 4px}
+  .cmt-btn:hover{color:var(--blue)}
+  .badge{text-transform:none;letter-spacing:.2px;white-space:nowrap}
+  .badge.review{background:#263142;color:var(--ink-dim)}
+  .badge.planned{background:rgba(179,136,255,.2);color:var(--purple)}
+  .badge.dev{background:rgba(106,174,255,.2);color:var(--blue)}
+  .badge.released{background:rgba(73,212,154,.2);color:var(--good)}
+  .badge.declined{background:rgba(255,107,129,.15);color:var(--danger)}
+  /* comments */
+  .fr-comments{margin-top:11px;border-top:1px solid var(--edge);padding-top:10px}
+  .cmt{padding:7px 0;border-bottom:1px solid rgba(39,48,64,.5)}
+  .cmt-txt{font-size:13px;color:var(--ink);line-height:1.5;white-space:pre-wrap;word-wrap:break-word}
+  .cmt-add{display:flex;gap:8px;margin-top:10px}
+  .cmt-input{flex:1 1 auto}
+  .btn--sm{padding:9px 14px;font-size:13px}
+  /* ===== Get Help ===== */
+  .gh-head{display:flex;align-items:flex-start;gap:12px;margin-bottom:14px}
+  .gh-ic{flex:0 0 auto;width:42px;height:42px;border-radius:11px;display:flex;align-items:center;justify-content:center}
+  .ic-chat{background:rgba(106,174,255,.16);color:var(--blue)}
+  .ic-ticket{background:rgba(179,136,255,.16);color:var(--purple)}
+  .gh-subtabs{display:flex;gap:8px;margin-bottom:16px}
+  .gh-subtab{flex:1 1 0;display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid var(--edge);background:var(--slate-2);color:var(--ink-dim);font-weight:700;font-size:14px;padding:11px 14px;border-radius:11px;cursor:pointer;transition:.12s}
+  .gh-subtab:hover{color:var(--ink)}
+  .gh-subtab.on{background:linear-gradient(180deg,rgba(106,174,255,.22),rgba(179,136,255,.1));color:#fff;border-color:var(--blue)}
+  .gh-subpanel{display:none}
+  .gh-subpanel.on{display:block}
+  .gh-ticket-badge:not(:empty){margin-bottom:8px}
+  .chatbox{background:var(--slate);border:1px solid var(--edge);border-radius:14px;padding:14px;min-height:240px;max-height:310px;overflow-y:auto;display:flex;flex-direction:column;gap:11px;margin-bottom:12px}
+  .bubrow{display:flex;gap:9px;align-items:flex-end;max-width:90%}
+  .bubrow.bot{align-self:flex-start}
+  .bubrow.user{align-self:flex-end;flex-direction:row-reverse}
+  .bubav{flex:0 0 auto;width:30px;height:30px;border-radius:50%;
+    background-image:url(/assets/ryli-avatar-sq.webp);background-size:cover;background-position:center;
+    box-shadow:0 0 9px rgba(106,174,255,.5);border:1.5px solid rgba(106,174,255,.55)}
+  .bub{padding:10px 13px;border-radius:15px;font-size:14px;line-height:1.5;white-space:pre-wrap;word-wrap:break-word}
+  .bub.bot{background:var(--slate-3);color:var(--ink);border:1px solid var(--edge);border-bottom-left-radius:5px}
+  .bub.user{background:linear-gradient(180deg,#2d6fe0,#2557c0);color:#fff;border-bottom-right-radius:5px}
+  .bub.typing{color:var(--ink-faint);font-style:italic}
+  .chat-inputrow{display:flex;gap:9px;align-items:center}
+  .chat-inputrow input{flex:1 1 auto;border-radius:12px}
+  .chat-send{flex:0 0 auto;width:46px;height:46px;border:0;border-radius:12px;background:linear-gradient(180deg,var(--blue),#4e8ff0);color:#06101f;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:.15s}
+  .chat-send:hover{filter:brightness(1.08)}
+  .chat-send:disabled{opacity:.5;cursor:default}
+  .chat-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .chat-chip{border:1px solid var(--edge);background:var(--slate-2);color:var(--ink-dim);font-size:12.5px;font-weight:600;padding:6px 13px;border-radius:999px;cursor:pointer;transition:.12s}
+  .chat-chip:hover{color:var(--ink);border-color:var(--blue)}
+  .gh-links{display:flex;flex-wrap:wrap;gap:18px;margin-top:14px;padding-top:13px;border-top:1px solid var(--edge)}
+  .gh-links a{color:var(--blue);text-decoration:none;font-weight:700;font-size:13px}
+  .gh-links a:hover{text-decoration:underline}
+  .gh-check{display:flex;align-items:center;gap:9px;font-size:13.5px;color:var(--ink-dim);margin:2px 0 0;cursor:pointer}
+  .gh-check input{width:16px;height:16px;accent-color:var(--blue);cursor:pointer}
+  .gh-ticket-foot{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:14px 0 0}
+  .gh-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  @media(max-width:600px){ .gh-grid{grid-template-columns:1fr} }
+  .gh-tile{display:block;text-decoration:none;text-align:center;border:1px solid var(--edge);background:var(--slate-2);border-radius:13px;padding:16px 12px;transition:.15s}
+  a.gh-tile:hover{border-color:var(--blue);transform:translateY(-1px)}
+  .gh-tile__ic{font-size:22px;margin-bottom:7px}
+  .gh-tile__t{font-weight:800;font-size:14px;color:var(--ink)}
+  .gh-tile__s{font-size:12px;color:var(--ink-dim);margin-top:3px;line-height:1.4}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="mark"></div>
+    <div>
+      <h1>Help &amp; Community</h1>
+      <div class="sub">Get help, submit tickets, and shape what we build next.</div>
+    </div>
+  </header>
+
+  <div id="status" class="status ok"><span class="dot"></span><span class="label">Status</span><span id="status-text">Checking…</span></div>
+
+  <div class="tabs">
+    <button class="tab on" data-tab="features">💡 Feature Requests</button>
+    <button class="tab" data-tab="help">💬 Get Help</button>
+    <button class="tab" data-tab="support">💜 Support This Project</button>
+  </div>
+
+  <!-- ===================== GET HELP ===================== -->
+  <section class="panel" id="panel-help">
+    <!-- hero -->
+    <div class="fr-hero">
+      <div class="fr-hero__text">
+        <h1 class="fr-hero__title">Get <span>Help</span></h1>
+        <p class="fr-hero__sub">Ask RYLI for instant answers, or submit a ticket and our team will get back to you as soon as possible.</p>
+      </div>
+      <div class="fr-hero__art" aria-hidden="true"></div>
+    </div>
+
+    <!-- Ask a Question / Submit a Ticket — tabbed, swap in the same spot -->
+    <div class="card">
+      <div class="gh-subtabs">
+        <button type="button" class="gh-subtab on" data-sub="ask">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          Ask a Question
+        </button>
+        <button type="button" class="gh-subtab" data-sub="ticket">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 5L2 7"/></svg>
+          Submit a Ticket
+        </button>
+      </div>
+
+      <!-- ASK -->
+      <div class="gh-subpanel on" id="sub-ask">
+        <div id="chat" class="chatbox"></div>
+        <form id="chat-form" class="chat-inputrow" autocomplete="off">
+          <input id="chat-input" placeholder="e.g. How do I connect OBS?" maxlength="500" />
+          <button class="chat-send" type="submit" id="chat-send" aria-label="Send">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+          </button>
+        </form>
+        <div class="chat-chips" id="chat-chips">
+          <button type="button" class="chat-chip">OBS setup</button>
+          <button type="button" class="chat-chip">Add a camera</button>
+          <button type="button" class="chat-chip">Breaker board help</button>
+        </div>
+        <div class="gh-links">
+          <a href="/setup-guide" target="_blank" rel="noopener">📖 Setup guide →</a>
+          <a href="/system-requirements" target="_blank" rel="noopener">⚙️ System requirements →</a>
+          <a href="/breaker-tools" target="_blank" rel="noopener">🎮 Breaker tools →</a>
+        </div>
+      </div>
+
+      <!-- TICKET -->
+      <div class="gh-subpanel" id="sub-ticket">
+        <div class="gh-ticket-badge"><span id="pro-tag"></span></div>
+        <div class="muted" id="ticket-intro" style="margin-bottom:14px"></div>
+        <form id="ticket-form">
+          <div class="field"><label>Your name (optional)</label><input id="t-name" maxlength="120" placeholder="e.g. Ryan" /></div>
+          <div class="field"><label>Email <span style="color:var(--danger)">*</span></label><input id="t-email" type="email" maxlength="200" placeholder="you@example.com" required /></div>
+          <div class="field"><label>How can we help? <span style="color:var(--danger)">*</span></label><textarea id="t-msg" maxlength="3000" placeholder="Describe the issue or question…" required></textarea></div>
+          <div class="gh-ticket-foot">
+            <label class="gh-check"><input type="checkbox" id="t-latest" checked /> <span>I’m using the latest version of RYLI</span></label>
+            <button class="btn" type="submit" id="t-send">Send ticket →</button>
+          </div>
+          <div id="t-result"></div>
+        </form>
+      </div>
+    </div>
+
+    <!-- before you submit -->
+    <div class="card">
+      <h2>Before you submit</h2>
+      <div class="muted" style="margin-bottom:13px">You might find a quick answer here:</div>
+      <div class="gh-grid">
+        <a class="gh-tile" href="/setup-guide" target="_blank" rel="noopener"><div class="gh-tile__ic c-wrench">🔧</div><div class="gh-tile__t">Common Issues</div><div class="gh-tile__s">Solutions to popular problems</div></a>
+        <a class="gh-tile" href="/setup-guide" target="_blank" rel="noopener"><div class="gh-tile__ic c-gear">⚙️</div><div class="gh-tile__t">Setup Guides</div><div class="gh-tile__s">OBS, cameras, audio, and more</div></a>
+        <a class="gh-tile" href="/system-requirements" target="_blank" rel="noopener"><div class="gh-tile__ic c-sys">🖥️</div><div class="gh-tile__t">System Requirements</div><div class="gh-tile__s">Make sure your system is ready</div></a>
+      </div>
+    </div>
+
+    <!-- response times -->
+    <div class="card">
+      <h2>Ticket response times</h2>
+      <div class="gh-grid" style="margin-top:12px">
+        <div class="gh-tile gh-tile--plain"><div class="gh-tile__ic c-std">💬</div><div class="gh-tile__t">Standard Support</div><div class="gh-tile__s">Usually within 24 hours</div></div>
+        <div class="gh-tile gh-tile--plain"><div class="gh-tile__ic c-hi">⚡</div><div class="gh-tile__t">High Priority (Pro)</div><div class="gh-tile__s">As soon as possible</div></div>
+        <div class="gh-tile gh-tile--plain"><div class="gh-tile__ic c-wk">📅</div><div class="gh-tile__t">Weekend Support</div><div class="gh-tile__s">May take a little longer</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== FEATURE REQUESTS ===================== -->
+  <section class="panel on" id="panel-features">
+    <!-- hero -->
+    <div class="fr-hero">
+      <div class="fr-hero__text">
+        <h1 class="fr-hero__title">Feature <span>Requests</span></h1>
+        <p class="fr-hero__sub">Share your ideas, vote on what matters, and help shape the future of RYLI.</p>
+      </div>
+      <!-- reserved art area (founder will drop an image in here later) -->
+      <div class="fr-hero__art" aria-hidden="true"></div>
+    </div>
+
+    <!-- stat cards (computed from the real board) -->
+    <div class="fr-stats">
+      <div class="fr-stat"><div class="fr-stat__ic ic-idea">💡</div><div class="fr-stat__txt"><div class="fr-stat__n" id="st-ideas">0</div><div class="fr-stat__l">Ideas submitted</div></div></div>
+      <div class="fr-stat"><div class="fr-stat__ic ic-votes">👥</div><div class="fr-stat__txt"><div class="fr-stat__n" id="st-votes">0</div><div class="fr-stat__l">Community votes</div></div></div>
+      <div class="fr-stat"><div class="fr-stat__ic ic-dev">⚡</div><div class="fr-stat__txt"><div class="fr-stat__n" id="st-dev">0</div><div class="fr-stat__l">In development</div></div></div>
+      <div class="fr-stat"><div class="fr-stat__ic ic-done">✅</div><div class="fr-stat__txt"><div class="fr-stat__n" id="st-done">0</div><div class="fr-stat__l">Already released</div></div></div>
+    </div>
+
+    <!-- submit -->
+    <div class="card">
+      <h2>💡 Submit a Feature Request</h2>
+      <div class="muted" style="margin-bottom:14px">Have an idea? Tell us what you’d like to see in RYLI.</div>
+      <form id="feat-form">
+        <div class="field"><label>Your idea <span style="color:var(--danger)">*</span></label><input id="f-title" maxlength="120" placeholder="e.g. Countdown timer widget, new theme, or integration…" required /></div>
+        <div class="field"><label>Details (optional)</label><textarea id="f-body" maxlength="1000" placeholder="What would it do and why is it useful?"></textarea></div>
+        <div class="fr-cats" id="f-cats"></div>
+        <button class="btn" type="submit" id="f-send">Submit Idea</button>
+        <div id="f-result"></div>
+      </form>
+    </div>
+
+    <!-- search + status filter -->
+    <div class="fr-controls">
+      <div class="fr-search"><span class="fr-search__ic">🔍</span><input id="fr-search" placeholder="Search feature requests…" /></div>
+      <select class="fr-statussel" id="fr-status">
+        <option value="">All Statuses</option>
+        <option value="open">Under Review</option>
+        <option value="planned">Planned</option>
+        <option value="building">In Development</option>
+        <option value="done">Released</option>
+      </select>
+    </div>
+
+    <!-- view tabs -->
+    <div class="fr-tabs" id="fr-tabs">
+      <button class="fr-tab on" data-view="top">Top Requests</button>
+      <button class="fr-tab" data-view="newest">Newest</button>
+      <button class="fr-tab" data-view="building">In Development</button>
+      <button class="fr-tab" data-view="done">Released</button>
+    </div>
+
+    <div id="feat-list"><div class="empty">Loading ideas…</div></div>
+  </section>
+
+  <!-- ===================== SUPPORT ===================== -->
+  <section class="panel" id="panel-support">
+    <div class="card sup">
+      <div class="sup-head">
+        <div class="sup-heart" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor"><path d="M12 21s-7.5-4.6-10-9.3C.3 8.4 2 5 5.4 5c2 0 3.4 1.1 4.3 2.3C10.6 6.1 12 5 14 5c3.4 0 5.1 3.4 3.4 6.7C19.5 16.4 12 21 12 21z"/></svg>
+        </div>
+        <div>
+          <h2 class="sup-title">SUPPORT <span>THIS PROJECT</span></h2>
+          <p class="sup-sub">Built by one person. Powered by an amazing community.</p>
+        </div>
+      </div>
+
+      <p class="sup-intro">RYLI is designed, developed, supported, and maintained by a one-person team. Your subscription keeps RYLI running — additional support helps me spend more time building new features, fixing issues, helping users, and pushing the project forward.</p>
+
+      <div class="sup-helps">
+        <div class="sup-helps__label">WHAT YOUR SUPPORT HELPS WITH</div>
+        <div class="sup-helps__grid">
+          <div class="sup-item">
+            <span class="sup-ic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span>
+            <div><div class="sup-item__t">Faster development</div><div class="sup-item__d">More tools and features, sooner.</div></div>
+          </div>
+          <div class="sup-item">
+            <span class="sup-ic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></span>
+            <div><div class="sup-item__t">More hands-on support</div><div class="sup-item__d">Helping users get the most out of RYLI.</div></div>
+          </div>
+          <div class="sup-item">
+            <span class="sup-ic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 4.8L18.7 9l-4.8 1.9L12 15.7l-1.9-4.8L5.3 9l4.8-1.2L12 3z"/></svg></span>
+            <div><div class="sup-item__t">New features and ideas</div><div class="sup-item__d">Turn community feedback into reality.</div></div>
+          </div>
+          <div class="sup-item">
+            <span class="sup-ic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.2 5.2L3 18v3h3l6.5-6.5a4 4 0 0 0 5.2-5.2l-2.7 2.7-2-2 2.7-2.7z"/></svg></span>
+            <div><div class="sup-item__t">Ongoing improvements</div><div class="sup-item__d">Fixes, updates, and compatibility.</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sup-div"><span>💜</span></div>
+
+      <div class="sup-extra">
+        <h3>Want to support <span>the project</span> a little extra?</h3>
+        <p>Totally optional — and always appreciated. Thank you! 💜</p>
+      </div>
+
+      <div id="tip-buttons" class="tip-row"></div>
+      <div id="tip-empty" class="muted" hidden>Tip options are being set up — check back soon. 🙏</div>
+
+      <div class="sup-already">
+        <span class="sup-crown" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M3 18h18l1-10-5.5 4L12 4 7.5 12 2 8l1 10zm0 2v1a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1v-1H3z"/></svg>
+        </span>
+        <div>
+          <div class="sup-already__t">Already supporting RYLI with a subscription?</div>
+          <div class="sup-already__d">You’re already making a huge difference — and I genuinely appreciate you. 💜</div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var P = new URLSearchParams(location.search);
+  var INSTALL = (P.get('install') || '').trim();
+  var LICENSE = (P.get('license') || '').trim();
+  var ISPRO   = P.get('pro') === '1';
+  var VERSION = (P.get('v') || '').trim();
+  // Web visitors (no app) get a per-browser id so they can vote/dedup too.
+  if (!INSTALL) {
+    try {
+      INSTALL = localStorage.getItem('ryli_web_id') || '';
+      if (!INSTALL) { INSTALL = 'web-' + (crypto.randomUUID ? crypto.randomUUID() : (Date.now() + '-' + Math.random().toString(36).slice(2))); localStorage.setItem('ryli_web_id', INSTALL); }
+    } catch (e) { INSTALL = 'web-' + Date.now(); }
+  }
+  var $ = function(id){ return document.getElementById(id); };
+  var esc = function(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); };
+
+  // ---- support / tips -------------------------------------------------------
+  // Fill in any of these (a username OR a full link) and its button appears;
+  // leave blank to hide it.
+  var TIP = {
+    cashapp: { handle: 'bptcompany', qr: '/assets/cashapp-qr.png' },
+    venmo:   { handle: 'bptcompany', qr: '/assets/venmo-qr.png' },
+    paypal:  { handle: '', qr: '' },
+  };
+  (function renderTips(){
+    var row = $('tip-buttons'), empty = $('tip-empty');
+    if (!row) return;
+    var link = function(val, build){ var v = String((val && val.handle) || '').trim(); if (!v) return ''; return /^https?:\/\//i.test(v) ? v : build(v); };
+    var methods = [
+      { key:'cashapp', label:'Cash App', ic:'$', href: link(TIP.cashapp, function(v){ return 'https://cash.app/$' + encodeURIComponent(v.replace(/^\$/, '')); }), qr: TIP.cashapp.qr, tag:'$'+String(TIP.cashapp.handle||'').replace(/^\$/,'') },
+      { key:'venmo',   label:'Venmo',    ic:'V', href: link(TIP.venmo,   function(v){ return 'https://venmo.com/u/' + encodeURIComponent(v.replace(/^@/, '')); }),   qr: TIP.venmo.qr,   tag:'@'+String(TIP.venmo.handle||'').replace(/^@/,'') },
+      { key:'paypal',  label:'PayPal',   ic:'P', href: link(TIP.paypal,  function(v){ return 'https://paypal.me/'   + encodeURIComponent(v.replace(/^@/, '')); }),    qr: TIP.paypal.qr,  tag:'' },
+    ];
+    var out = methods.filter(function(m){ return m.href; }).map(function(m){
+      return '<div class="tip-card ' + m.key + '">'
+        + (m.qr ? '<img class="tip-qr" src="' + esc(m.qr) + '" alt="' + esc(m.label) + ' QR code" loading="lazy" />' : '')
+        + '<a class="tip-btn ' + m.key + '" target="_blank" rel="noopener" href="' + esc(m.href) + '"><span class="ic">' + m.ic + '</span> ' + esc(m.label) + '</a>'
+        + (m.tag ? '<span class="tip-handle">' + esc(m.tag) + '</span>' : '')
+        + '</div>';
+    });
+    if (out.length) { row.innerHTML = out.join(''); if (empty) empty.hidden = true; }
+    else { row.innerHTML = ''; if (empty) empty.hidden = false; }
+  })();
+
+  // ---- tabs ----
+  var tabs = document.querySelectorAll('.tab');
+  tabs.forEach(function(t){
+    t.addEventListener('click', function(){
+      tabs.forEach(function(x){ x.classList.remove('on'); });
+      document.querySelectorAll('.panel').forEach(function(p){ p.classList.remove('on'); });
+      t.classList.add('on');
+      $('panel-' + t.dataset.tab).classList.add('on');
+      if (t.dataset.tab === 'features') loadFeatures();
+    });
+  });
+
+  // ---- Get Help sub-tabs (Ask a Question / Submit a Ticket, same spot) ----
+  document.querySelectorAll('.gh-subtab').forEach(function(t){
+    t.addEventListener('click', function(){
+      document.querySelectorAll('.gh-subtab').forEach(function(x){ x.classList.remove('on'); });
+      document.querySelectorAll('.gh-subpanel').forEach(function(p){ p.classList.remove('on'); });
+      t.classList.add('on');
+      var p = document.getElementById('sub-' + t.dataset.sub); if (p) p.classList.add('on');
+    });
+  });
+
+  // ---- status ----
+  function loadStatus(){
+    fetch('/api/status').then(function(r){ return r.json(); }).then(function(s){
+      var el = $('status'); el.className = 'status ' + (['ok','warn','info'].indexOf(s.level)>=0 ? s.level : 'ok');
+      $('status-text').textContent = s.text || 'All systems operational';
+    }).catch(function(){ $('status-text').textContent = 'All systems operational'; });
+  }
+  loadStatus();
+
+  // ---- Pro tag on the ticket card ----
+  if (ISPRO) {
+    $('pro-tag').innerHTML = '<span class="pro-pill">PRO · PRIORITY</span>';
+    $('ticket-intro').innerHTML = 'You’re on <b>Pro</b> — your tickets are prioritized. Send it over and we’ll get back to you fast.';
+  } else {
+    $('ticket-intro').innerHTML = 'Can’t find your answer? Send it to our team and we’ll get back to you by email. <span style="color:var(--ink-faint)">(Pro members get prioritized support.)</span>';
+  }
+
+  // ---- chat bot ----
+  var msgs = [];
+  var chatEl = $('chat');
+  // A bubble row: bot rows carry the RYLI ring avatar; user rows align right.
+  // Returns the ROW (so the typing placeholder can be removed whole).
+  function addBub(role, text){
+    var row = document.createElement('div');
+    row.className = 'bubrow ' + (role === 'user' ? 'user' : 'bot');
+    row.innerHTML = (role === 'user' ? '' : '<span class="bubav"></span>')
+      + '<div class="bub ' + (role === 'user' ? 'user' : 'bot') + '"></div>';
+    row.querySelector('.bub').textContent = text;
+    chatEl.appendChild(row);
+    chatEl.scrollTop = chatEl.scrollHeight;
+    return row;
+  }
+  addBub('bot', "Hi! I'm RYLI's assistant. Ask me anything about setting up or using the app.");
+  function sendChat(text){
+    text = (text || '').trim(); if (!text) return;
+    $('chat-input').value = '';
+    msgs.push({ role:'user', content:text }); addBub('user', text);
+    $('chat-send').disabled = true;
+    var typing = addBub('bot', '…'); typing.querySelector('.bub').classList.add('typing');
+    fetch('/api/support-chat', {
+      method:'POST', headers:{'content-type':'application/json'},
+      body: JSON.stringify({ messages: msgs.slice(-12) })
+    }).then(function(r){ return r.json(); }).then(function(j){
+      typing.remove();
+      var reply = (j && j.reply) || "Sorry — I couldn't answer that. Try the ticket form below.";
+      msgs.push({ role:'assistant', content:reply }); addBub('bot', reply);
+    }).catch(function(){
+      typing.remove(); addBub('bot', "I'm having trouble right now — please use the ticket form below.");
+    }).finally(function(){ $('chat-send').disabled = false; $('chat-input').focus(); });
+  }
+  $('chat-form').addEventListener('submit', function(e){ e.preventDefault(); sendChat($('chat-input').value); });
+  // quick-reply chips → send a ready-made question
+  var CHIP_Q = { 'OBS setup':'How do I set up OBS with RYLI?', 'Add a camera':'How do I add a camera to my overlay?', 'Breaker board help':'How do I use the breaker board?' };
+  $('chat-chips').querySelectorAll('.chat-chip').forEach(function(c){
+    c.addEventListener('click', function(){ sendChat(CHIP_Q[c.textContent] || c.textContent); });
+  });
+
+  // ---- ticket form ----
+  $('ticket-form').addEventListener('submit', function(e){
+    e.preventDefault();
+    var email = $('t-email').value.trim(); var msg = $('t-msg').value.trim();
+    var out = $('t-result'); out.textContent = '';
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || msg.length < 2) { out.className='err-msg'; out.textContent='Please enter a valid email and a message.'; return; }
+    $('t-send').disabled = true;
+    var transcript = msgs.map(function(m){ return (m.role==='user'?'You: ':'RYLI: ')+m.content; }).join('\n').slice(0,6000);
+    fetch('/api/support-contact', {
+      method:'POST', headers:{'content-type':'application/json'},
+      body: JSON.stringify({ name:$('t-name').value.trim(), email:email, message:msg, page:'community', transcript:transcript, isPro:ISPRO, version:VERSION, license:LICENSE, latestVersion:$('t-latest').checked })
+    }).then(function(r){ return r.json(); }).then(function(j){
+      if (j && j.ok){ out.className='ok-msg'; out.textContent = '✓ Sent! We’ll reply by email' + (ISPRO ? ' — your Pro ticket is prioritized.' : '.'); $('ticket-form').reset(); }
+      else { out.className='err-msg'; out.textContent = (j && j.reason==='rate_limited') ? 'You’ve sent a few already — please wait a bit.' : 'Could not send — please email hello@ryliapp.com.'; }
+    }).catch(function(){ out.className='err-msg'; out.textContent='Could not send — please email hello@ryliapp.com.'; })
+      .finally(function(){ $('t-send').disabled = false; });
+  });
+
+  // ---- feature board ----
+  var CATS = [
+    { id:'overlay', label:'Overlay', ic:'🔥' },
+    { id:'breaker', label:'Breaker Board', ic:'🏃' },
+    { id:'minigames', label:'Mini Games', ic:'🎮' },
+    { id:'audio', label:'Audio', ic:'🎵' },
+    { id:'integrations', label:'Integrations', ic:'🧩' },
+    { id:'other', label:'Other', ic:'💠' }
+  ];
+  var CAT_MAP = {}; CATS.forEach(function(c){ CAT_MAP[c.id] = c; });
+  var STATUS_META = {
+    open:     { label:'Under Review',   cls:'review' },
+    planned:  { label:'Planned',        cls:'planned' },
+    building: { label:'In Development',  cls:'dev' },
+    done:     { label:'Released',        cls:'released' },
+    declined: { label:'Declined',        cls:'declined' }
+  };
+  var ALL_FEATURES = [];
+  var selectedCat = '';
+  var view = 'top';
+  var statusFilter = '';
+  var searchQ = '';
+
+  // category chips (single-select) in the submit form
+  (function buildCatChips(){
+    var box = $('f-cats'); if (!box) return;
+    box.innerHTML = CATS.map(function(c){ return '<button type="button" class="fr-cat" data-cat="'+c.id+'"><span>'+c.ic+'</span> '+esc(c.label)+'</button>'; }).join('');
+    box.querySelectorAll('.fr-cat').forEach(function(b){
+      b.addEventListener('click', function(){
+        if (selectedCat === b.dataset.cat){ selectedCat=''; b.classList.remove('on'); }
+        else { selectedCat = b.dataset.cat; box.querySelectorAll('.fr-cat').forEach(function(x){ x.classList.toggle('on', x===b); }); }
+      });
+    });
+  })();
+
+  function computeStats(items){
+    var votes=0, dev=0, done=0;
+    items.forEach(function(it){ votes += (it.up != null ? it.up : Math.max(0, it.votes||0)); if (it.status==='building') dev++; if (it.status==='done') done++; });
+    $('st-ideas').textContent = items.length;
+    $('st-votes').textContent = votes.toLocaleString();
+    $('st-dev').textContent = dev;
+    $('st-done').textContent = done;
+  }
+  function statusBadge(s){ var m = STATUS_META[s] || STATUS_META.open; return '<span class="badge '+m.cls+'">'+m.label+'</span>'; }
+
+  function renderFeatures(items){
+    var box = $('feat-list');
+    if (!items.length){ box.innerHTML = '<div class="empty">No matching ideas — be the first to post one above!</div>'; return; }
+    box.innerHTML = items.map(function(it){
+      var cat = CAT_MAP[it.category] || CAT_MAP.other;
+      var score = (it.score != null) ? it.score : (it.votes||0);
+      var yv = it.youVote || 0;
+      return '<div class="feat" data-id="'+esc(it.id)+'">'
+        + '<div class="vote'+(score>0?' pos':score<0?' neg':'')+'">'
+        +   '<button type="button" class="vbtn vup'+(yv===1?' on':'')+'" aria-label="Upvote" title="I want this">▲</button>'
+        +   '<span class="n">'+score+'</span>'
+        +   '<button type="button" class="vbtn vdn'+(yv===-1?' on':'')+'" aria-label="Downvote" title="Not for me">▼</button>'
+        + '</div>'
+        + '<div class="feat-body">'
+        +   '<div class="feat-head"><span class="feat-title">'+esc(it.title)+'</span>'+statusBadge(it.status||'open')+'</div>'
+        +   (it.body?'<div class="feat-desc">'+esc(it.body)+'</div>':'')
+        +   '<div class="feat-meta">'
+        +     '<span class="cat-tag"><span>'+cat.ic+'</span> '+esc(cat.label)+'</span>'
+        +     (it.isPro?'<span class="pro-pill" style="font-size:9.5px">PRO</span>':'')
+        +     '<button class="cmt-btn" type="button">💬 '+(it.comments||0)+' comments</button>'
+        +   '</div>'
+        +   '<div class="fr-comments" hidden></div>'
+        + '</div></div>';
+    }).join('');
+    box.querySelectorAll('.feat').forEach(function(card){
+      var v = card.querySelector('.vote');
+      var up = card.querySelector('.vup'), dn = card.querySelector('.vdn');
+      if (up) up.addEventListener('click', function(){ voteFeature(card.dataset.id, v, 1); });
+      if (dn) dn.addEventListener('click', function(){ voteFeature(card.dataset.id, v, -1); });
+      var cb = card.querySelector('.cmt-btn');
+      if (cb) cb.addEventListener('click', function(){ toggleComments(card, card.dataset.id, cb); });
+    });
+  }
+
+  function applyFilters(){
+    var items = ALL_FEATURES.slice();
+    if (view === 'building') items = items.filter(function(i){ return i.status==='building'; });
+    else if (view === 'done') items = items.filter(function(i){ return i.status==='done'; });
+    if (statusFilter) items = items.filter(function(i){ return i.status===statusFilter; });
+    if (searchQ){ var q=searchQ.toLowerCase(); items = items.filter(function(i){ return (i.title||'').toLowerCase().indexOf(q)>=0 || (i.body||'').toLowerCase().indexOf(q)>=0; }); }
+    var sc = function(x){ return (x.score != null) ? x.score : (x.votes||0); };
+    if (view === 'newest') items.sort(function(a,b){ return (b.ts||'')<(a.ts||'') ? -1 : 1; });
+    else items.sort(function(a,b){ return sc(b)-sc(a); });
+    renderFeatures(items);
+  }
+
+  function loadFeatures(){
+    fetch('/api/features?install=' + encodeURIComponent(INSTALL))
+      .then(function(r){ return r.json(); })
+      .then(function(j){ ALL_FEATURES = (j && j.items) || []; computeStats(ALL_FEATURES); applyFilters(); })
+      .catch(function(){ $('feat-list').innerHTML = '<div class="empty">Couldn’t load ideas — try again in a moment.</div>'; });
+  }
+  function voteFeature(id, v, dir){
+    if (v.dataset.busy) return; v.dataset.busy = '1';
+    fetch('/api/features/vote', { method:'POST', headers:{'content-type':'application/json'}, body: JSON.stringify({ id:id, install:INSTALL, dir:dir }) })
+      .then(function(r){ return r.json(); }).then(function(j){
+        if (j && j.ok){
+          var score = (j.score != null) ? j.score : (j.votes||0);
+          v.querySelector('.n').textContent = score;
+          v.classList.toggle('pos', score>0); v.classList.toggle('neg', score<0);
+          var up = v.querySelector('.vup'), dn = v.querySelector('.vdn');
+          if (up) up.classList.toggle('on', j.youVote===1);
+          if (dn) dn.classList.toggle('on', j.youVote===-1);
+          var f = ALL_FEATURES.filter(function(x){ return x.id===id; })[0];
+          if (f){ f.up=j.up; f.down=j.down; f.score=score; f.votes=score; f.youVote=j.youVote; computeStats(ALL_FEATURES); }
+        }
+      }).catch(function(){}).finally(function(){ delete v.dataset.busy; });
+  }
+
+  // comments (anonymous, per-install, optional Pro badge)
+  function toggleComments(card, id, btn){
+    var box = card.querySelector('.fr-comments');
+    if (!box.hidden){ box.hidden = true; return; }
+    openComments(card, id, btn);
+  }
+  function openComments(card, id, btn){
+    var box = card.querySelector('.fr-comments'); box.hidden = false;
+    box.innerHTML = '<div class="muted" style="padding:8px 0">Loading…</div>';
+    fetch('/api/features/comment?id=' + encodeURIComponent(id)).then(function(r){ return r.json(); }).then(function(j){
+      var items = (j && j.items) || [];
+      box.innerHTML = (items.map(function(c){ return '<div class="cmt"><div class="cmt-txt">'+esc(c.text)+(c.isPro?' <span class="pro-pill" style="font-size:9px">PRO</span>':'')+'</div></div>'; }).join('')
+          || '<div class="muted" style="padding:6px 0">No comments yet — start the discussion.</div>')
+        + '<div class="cmt-add"><input class="cmt-input" maxlength="600" placeholder="Add a comment…" /><button class="btn btn--sm cmt-send" type="button">Post</button></div>';
+      var inp = box.querySelector('.cmt-input'); var snd = box.querySelector('.cmt-send');
+      var post = function(){
+        var t = inp.value.trim(); if (!t) return; snd.disabled = true;
+        fetch('/api/features/comment', { method:'POST', headers:{'content-type':'application/json'}, body: JSON.stringify({ id:id, text:t, install:INSTALL, isPro:ISPRO }) })
+          .then(function(r){ return r.json(); }).then(function(res){
+            if (res && res.ok){
+              if (btn) btn.textContent = '💬 ' + res.comments + ' comments';
+              var f = ALL_FEATURES.filter(function(x){ return x.id===id; })[0]; if (f) f.comments = res.comments;
+              openComments(card, id, btn);   // refresh thread
+            }
+          }).catch(function(){}).finally(function(){ snd.disabled = false; });
+      };
+      snd.addEventListener('click', post);
+      inp.addEventListener('keydown', function(e){ if (e.key==='Enter'){ e.preventDefault(); post(); } });
+    }).catch(function(){ box.innerHTML = '<div class="muted" style="padding:8px 0">Couldn’t load comments.</div>'; });
+  }
+
+  // submit
+  $('feat-form').addEventListener('submit', function(e){
+    e.preventDefault();
+    var title = $('f-title').value.trim(); var out = $('f-result'); out.textContent='';
+    if (title.length < 4){ out.className='err-msg'; out.textContent='Please add a few more words.'; return; }
+    $('f-send').disabled = true;
+    fetch('/api/features', { method:'POST', headers:{'content-type':'application/json'},
+      body: JSON.stringify({ title:title, body:$('f-body').value.trim(), install:INSTALL, isPro:ISPRO, category:(selectedCat||'other') }) })
+      .then(function(r){ return r.json(); }).then(function(j){
+        if (j && j.ok){
+          out.className='ok-msg'; out.textContent='✓ Posted! It’s on the board below.';
+          $('feat-form').reset(); selectedCat=''; $('f-cats').querySelectorAll('.fr-cat').forEach(function(x){ x.classList.remove('on'); });
+          loadFeatures();
+        }
+        else { out.className='err-msg'; out.textContent = (j && j.reason==='rate_limited') ? 'You’ve posted a few already — please wait a bit.' : 'Could not post — try again.'; }
+      }).catch(function(){ out.className='err-msg'; out.textContent='Could not post — try again.'; })
+      .finally(function(){ $('f-send').disabled = false; });
+  });
+
+  // filter controls
+  $('fr-tabs').querySelectorAll('.fr-tab').forEach(function(t){
+    t.addEventListener('click', function(){
+      $('fr-tabs').querySelectorAll('.fr-tab').forEach(function(x){ x.classList.remove('on'); });
+      t.classList.add('on'); view = t.dataset.view; applyFilters();
+    });
+  });
+  $('fr-status').addEventListener('change', function(){ statusFilter = $('fr-status').value; applyFilters(); });
+  $('fr-search').addEventListener('input', function(){ searchQ = $('fr-search').value.trim(); applyFilters(); });
+
+  // Feature Requests is the default tab, so load the board on open.
+  loadFeatures();
+})();
+</script>
+</body>
+</html>
