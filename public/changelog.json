@@ -1,5 +1,13 @@
 [
   {
+    "version": "1.0.73",
+    "date": "2026-10-13",
+    "highlights": [
+      "🔧 Fixed: after opening Whatnot from RYLI, clicking your profile or moving around the site could leave the browser window stuck on the previous page — the address would change but the page wouldn't. Navigating around Whatnot works normally again.",
+      "🎨 RYLI's browser window keeps its dark RYLI look."
+    ]
+  },
+  {
     "version": "1.0.72",
     "date": "2026-10-12",
     "highlights": [
