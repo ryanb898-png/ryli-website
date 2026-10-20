@@ -67,11 +67,14 @@
     <div class="row">
       <div style="flex:3 1 220px">
         <label for="tok">Paste your ADMIN_TOKEN</label>
-        <input id="tok" type="password" placeholder="••••••••••••" autocomplete="off" />
+        <input id="tok" type="password" placeholder="••••••••••••" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" />
       </div>
       <button class="btn" id="tok-save" type="button">Save &amp; load</button>
     </div>
     <div class="msg muted" id="tok-msg">Saved only in this browser. Use the same token as the stats dashboard.</div>
+    <label style="display:inline-flex;align-items:center;gap:6px;margin-top:8px;font-size:12px;color:var(--ink-dim);cursor:pointer;font-weight:400;">
+      <input type="checkbox" id="tok-show" style="width:auto;" /> Show token (to check it pasted correctly)
+    </label>
   </div>
 
   <div class="card">
@@ -101,9 +104,17 @@
 
 <script>
   var $ = function(id){ return document.getElementById(id); };
+  // Mobile copy-paste often slips invisible characters into the field — a
+  // trailing space, a non-breaking space, or a zero-width space/BOM — which the
+  // server never matches, so a correct-looking token reads as "invalid". Strip
+  // every whitespace AND zero-width/BOM character; a real token has none of them.
+  function sanitizeToken(s){ return String(s == null ? '' : s).replace(/[\s​-‍⁠﻿]/g, ''); }
   var TOK = '';
-  try { TOK = localStorage.getItem('ryli_admin_token') || ''; } catch(e){}
+  try { TOK = sanitizeToken(localStorage.getItem('ryli_admin_token') || ''); } catch(e){}
   if (TOK) $('tok').value = TOK;
+
+  // Show/hide so you can verify on mobile that it pasted cleanly.
+  $('tok-show').addEventListener('change', function(){ $('tok').type = this.checked ? 'text' : 'password'; });
 
   var ST_META = {
     open:{l:'Under Review',c:'st-open'}, planned:{l:'Planned',c:'st-planned'},
@@ -114,9 +125,10 @@
   function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
 
   $('tok-save').addEventListener('click', function(){
-    TOK = $('tok').value.trim();
+    TOK = sanitizeToken($('tok').value);
+    $('tok').value = TOK;   // reflect the cleaned value back so a stray char is visibly gone
     try { localStorage.setItem('ryli_admin_token', TOK); } catch(e){}
-    $('tok-msg').className = 'msg ok'; $('tok-msg').textContent = 'Saved. Loading board…';
+    $('tok-msg').className = 'msg ok'; $('tok-msg').textContent = 'Saved (' + TOK.length + ' chars). Loading board…';
     loadStatus(); loadFeatures();
   });
 
@@ -133,7 +145,7 @@
       body: JSON.stringify({ token:TOK, text:$('st-text').value.trim(), level:$('st-level').value }) })
       .then(function(r){ if (r.status===404) throw new Error('bad_token'); return r.json(); })
       .then(function(j){ $('st-msg').className='msg ok'; $('st-msg').textContent = j && j.ok ? '✓ Status line updated.' : 'Could not update.'; })
-      .catch(function(e){ $('st-msg').className='msg err'; $('st-msg').textContent = e.message==='bad_token' ? 'Invalid admin token.' : 'Could not update — try again.'; })
+      .catch(function(e){ $('st-msg').className='msg err'; $('st-msg').textContent = e.message==='bad_token' ? 'Invalid admin token — tick "Show token" and check it matches exactly.' : 'Could not update — try again.'; })
       .finally(function(){ $('st-save').disabled = false; });
   });
 
@@ -178,13 +190,21 @@
   function adminAction(payload, msg, okText, reload){
     if (!TOK){ msg.className='msg err'; msg.textContent='Enter your admin token first.'; return; }
     payload.token = TOK; msg.className='msg muted'; msg.textContent='Working…';
+    // The server returns 404 for BOTH a wrong token (plain text) AND a missing
+    // feature (JSON with a reason). Read the body so we report the real cause
+    // instead of always blaming the token.
+    var st;
     fetch('/api/features/admin', { method:'POST', headers:{'content-type':'application/json'}, body: JSON.stringify(payload) })
-      .then(function(r){ if (r.status===404) throw new Error('bad_token'); return r.json(); })
-      .then(function(j){
-        if (j && j.ok){ msg.className='msg ok'; msg.textContent='✓ '+okText; if (reload) setTimeout(loadFeatures, 500); else loadFeatures(); }
-        else { msg.className='msg err'; msg.textContent='Could not apply — try again.'; }
+      .then(function(r){ st = r.status; return r.text(); })
+      .then(function(txt){
+        var j = null; try { j = JSON.parse(txt); } catch(e){}
+        if (j && j.ok){ msg.className='msg ok'; msg.textContent='✓ '+okText; if (reload) setTimeout(loadFeatures, 500); else loadFeatures(); return; }
+        msg.className='msg err';
+        if (!j){ msg.textContent = 'Invalid admin token — tick "Show token" and check it matches exactly (no missing/extra characters).'; }
+        else if (j.reason === 'not_found'){ msg.textContent = 'That request no longer exists — refreshing the list.'; loadFeatures(); }
+        else { msg.textContent = 'Could not apply (' + (j.reason || st) + ') — try again.'; }
       })
-      .catch(function(e){ msg.className='msg err'; msg.textContent = e.message==='bad_token' ? 'Invalid admin token.' : 'Could not apply — try again.'; });
+      .catch(function(){ msg.className='msg err'; msg.textContent = 'Network error — try again.'; });
   }
 
   if (TOK){ loadStatus(); loadFeatures(); }
