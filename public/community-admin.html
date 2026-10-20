@@ -111,6 +111,12 @@
   function sanitizeToken(s){ return String(s == null ? '' : s).replace(/[\s​-‍⁠﻿]/g, ''); }
   var TOK = '';
   try { TOK = sanitizeToken(localStorage.getItem('ryli_admin_token') || ''); } catch(e){}
+  // A ?token=... in the URL (same convenience the stats page uses) wins — so you
+  // can bookmark a one-tap admin link on mobile and never paste the token again.
+  try {
+    var urlTok = sanitizeToken((new URLSearchParams(location.search)).get('token') || '');
+    if (urlTok) { TOK = urlTok; try { localStorage.setItem('ryli_admin_token', TOK); } catch(e){} }
+  } catch(e){}
   if (TOK) $('tok').value = TOK;
 
   // Show/hide so you can verify on mobile that it pasted cleanly.
