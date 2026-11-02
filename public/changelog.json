@@ -1,5 +1,16 @@
 [
   {
+    "version": "2.0.0",
+    "date": "2026-11-02",
+    "highlights": [
+      "🎬 Say hello to RYLI Studio — your whole show, run from one gorgeous control room. Pick your cameras and sources, mix your audio, set your scene, and go live, all without ever leaving RYLI. If OBS always felt like a foreign language, you barely have to touch it anymore.",
+      "🖥️ OBS, only when you want it — one click pops OBS up right beside RYLI and flips to Hide OBS the second you're done. Work in both at once, or never see it at all. RYLI keeps your show running either way.",
+      "🛍️ Product Rail — showcase what you're selling right on your overlay, so your room always knows what's up next.",
+      "🎵 What's Playing — your music rides along on the ticker so the whole room feels the vibe you're setting.",
+      "🎨 Plus fresh premium themes, a crisper overlay, and loads of little touches that make RYLI feel like home — along with a big wave of fixes and polish for your smoothest, most reliable shows yet."
+    ]
+  },
+  {
     "version": "1.0.73",
     "date": "2026-10-13",
     "highlights": [
