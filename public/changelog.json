@@ -1,5 +1,16 @@
 [
   {
+    "version": "2.0.2",
+    "date": "2026-11-03",
+    "highlights": [
+      "🎚️ Studio audio mixer now matches OBS exactly — the same levels and the same fader positions, updating live the moment you change a level in RYLI or in OBS.",
+      "💾 Your audio levels stick — set your mic and desktop levels once and they survive closing and reopening RYLI.",
+      "📷 Any camera in any scene — adding a camera to a new scene no longer grabs the one you're already using. Pick a different camera per scene, or reuse the same one on purpose.",
+      "✋ Drag to reorder your layers — grab a layer's handle in Scene Layout to re-stack it, and your starred themes now lead the Look picker.",
+      "🧹 Studio polish & reliability — the Scene Layout panel and Audio Mixer line up cleanly, deleting the scene you're on keeps Studio working, plus more small fixes."
+    ]
+  },
+  {
     "version": "2.0.1",
     "date": "2026-11-02",
     "highlights": [
