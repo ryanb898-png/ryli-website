@@ -53,6 +53,25 @@ screen, and can talk to your audience hands-free.
    theme.
 4. That's it — you go live from there.
 
+Once you're set up, you run everything from RYLI Studio — your scene, cameras,
+sources, and audio mixer — and OBS can stay hidden in the background.
+
+## RYLI Studio — run your whole show from RYLI
+RYLI Studio is RYLI's built-in control room, and it's the main screen when you
+open RYLI. You pick your cameras and sources, mix your audio, set your scene, and
+go live without ever leaving RYLI. OBS still does the actual broadcasting, but you
+barely have to touch it.
+- Your scene and its layers (camera, overlay, product rail, and anything you add)
+  are all on one screen, with an audio mixer right there.
+- Add a camera or another source with "Add More" — screen capture, game capture,
+  DroidCam, NDI, extra audio inputs, anything OBS supports. RYLI adds it to OBS for
+  you; you don't have to build it in OBS by hand.
+- Show or hide OBS with one click — pop it up beside RYLI when you want it, hide it
+  when you don't. RYLI keeps your show running either way.
+- The audio mixer matches OBS exactly — the levels and fader positions you set in
+  RYLI are the levels in OBS, and they stick between sessions.
+- You still need OBS installed; Studio drives it for you.
+
 ## Connecting OBS
 RYLI's overlay is an OBS Browser Source. The easiest way:
 - In RYLI, go to Settings, then Connections, then OBS, and click "Connect and
@@ -103,8 +122,9 @@ Breaker Tools is a full breaking toolkit for Whatnot card breaks:
   screen — which you can also print as a clean one-page sheet.
 - Dashboard controls to assign, clear, and re-roll spots.
 - Build from Whatnot syncs your board to a real Whatnot break.
-Set it up in Settings, then Breaker Tools. It's a Pro feature and is off until
-you switch it on.
+You turn it on from your RYLI dashboard (the Breaker control there), and the board
+and roster open right from the dashboard. It's a Pro feature and is off until you
+switch it on.
 
 ## ThermalFlow (Pro) — label printing
 ThermalFlow prints a shipping label the moment a lot is won, to a USB label
