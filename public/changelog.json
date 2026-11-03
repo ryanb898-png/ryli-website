@@ -1,5 +1,16 @@
 [
   {
+    "version": "2.0.1",
+    "date": "2026-11-02",
+    "highlights": [
+      "🛡️ Smoother installs — we reduced the false antivirus warnings a few of you ran into when installing or updating RYLI.",
+      "➕ Add More sources in Studio — pull in screen capture, game capture, DroidCam, NDI, extra audio inputs, and anything else OBS supports, right from the source menu.",
+      "🎛️ Edit the sources you add — adjust the common ones inside RYLI, or jump straight to OBS's own settings for advanced sources in one click.",
+      "🧷 Fixed layers jumping around — clicking a layer's show/hide eye no longer accidentally grabs and re-stacks it. Reordering still works when you actually drag a layer.",
+      "🩹 Blank preview, solved — if your Studio preview ever comes up blank while OBS looks fine, RYLI now spots it and tells you exactly what to change to bring it back."
+    ]
+  },
+  {
     "version": "2.0.0",
     "date": "2026-11-02",
     "highlights": [
