@@ -48,15 +48,16 @@ try {
     const a = e.target && e.target.closest && e.target.closest('a[href*="releases/latest/download"]');
     if (!a || ryliSharesInsteadOfDownloading()) return;
     try { fetch('/api/download-click', { method: 'POST', keepalive: true }).catch(() => {}); } catch {}
-    // Mirror the same desktop download intent to the OpenAI (ChatGPT) ad pixel.
-    // The event name here must be the BASE EVENT, not the Ads-Manager conversion
-    // label: the custom conversion "download_clicked" was created on top of the
-    // "App installed" base event, so the pixel sends app_installed (exactly as
-    // the subscription path sends subscription_created, and as OpenAI's own
-    // server-side snippet for this pixel uses type:"app_installed"). oaiq is
-    // defined by the pixel snippet in every page's <head>; guard it in case the
-    // pixel script was blocked, and never let it affect the download itself.
-    try { if (window.oaiq) oaiq('measure', 'app_installed', { type: 'customer_action' }); } catch {}
+    // Report the download to the OpenAI (ChatGPT) ad pixel as a LEAD. A free
+    // desktop download is a top-of-funnel lead, and lead_created is a web-native
+    // base event (confirmed against OpenAI's events API). This deliberately does
+    // NOT use app_installed: that base event is mobile-only (the API rejects it
+    // unless action_source="mobile_app"), so a website download could never
+    // register against it. The { type: 'customer_action' } becomes data.type,
+    // the shape lead_created requires. oaiq is defined by the pixel snippet in
+    // every page's <head>; guard it in case the pixel was blocked, and never let
+    // it affect the download itself.
+    try { if (window.oaiq) oaiq('measure', 'lead_created', { type: 'customer_action' }); } catch {}
   }, { capture: true });
 } catch {}
 
