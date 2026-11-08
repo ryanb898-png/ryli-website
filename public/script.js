@@ -48,12 +48,15 @@ try {
     const a = e.target && e.target.closest && e.target.closest('a[href*="releases/latest/download"]');
     if (!a || ryliSharesInsteadOfDownloading()) return;
     try { fetch('/api/download-click', { method: 'POST', keepalive: true }).catch(() => {}); } catch {}
-    // Mirror the same desktop download intent to the OpenAI (ChatGPT) ad pixel,
-    // so an ad-attributed download can show up in campaign reporting the way the
-    // subscription_created event already does (see thank-you.html). oaiq is
+    // Mirror the same desktop download intent to the OpenAI (ChatGPT) ad pixel.
+    // The event name here must be the BASE EVENT, not the Ads-Manager conversion
+    // label: the custom conversion "download_clicked" was created on top of the
+    // "App installed" base event, so the pixel sends app_installed (exactly as
+    // the subscription path sends subscription_created, and as OpenAI's own
+    // server-side snippet for this pixel uses type:"app_installed"). oaiq is
     // defined by the pixel snippet in every page's <head>; guard it in case the
     // pixel script was blocked, and never let it affect the download itself.
-    try { if (window.oaiq) oaiq('measure', 'download_clicked', { type: 'app_download' }); } catch {}
+    try { if (window.oaiq) oaiq('measure', 'app_installed', { type: 'customer_action' }); } catch {}
   }, { capture: true });
 } catch {}
 
