@@ -48,6 +48,12 @@ try {
     const a = e.target && e.target.closest && e.target.closest('a[href*="releases/latest/download"]');
     if (!a || ryliSharesInsteadOfDownloading()) return;
     try { fetch('/api/download-click', { method: 'POST', keepalive: true }).catch(() => {}); } catch {}
+    // Mirror the same desktop download intent to the OpenAI (ChatGPT) ad pixel,
+    // so an ad-attributed download can show up in campaign reporting the way the
+    // subscription_created event already does (see thank-you.html). oaiq is
+    // defined by the pixel snippet in every page's <head>; guard it in case the
+    // pixel script was blocked, and never let it affect the download itself.
+    try { if (window.oaiq) oaiq('measure', 'download_clicked', { type: 'app_download' }); } catch {}
   }, { capture: true });
 } catch {}
 
