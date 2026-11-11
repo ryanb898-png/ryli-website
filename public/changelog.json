@@ -1,5 +1,12 @@
 [
   {
+    "version": "2.1.1",
+    "date": "2026-11-11",
+    "highlights": [
+      "🃏 Break board fix — running your own break while you keep an eye on another seller's break in Stream Recon no longer disturbs your own board. Your break stays yours, every spot and buyer intact, no matter who else you're watching."
+    ]
+  },
+  {
     "version": "2.1.0",
     "date": "2026-11-11",
     "highlights": [
