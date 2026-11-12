@@ -1,5 +1,16 @@
 [
   {
+    "version": "2.1.3",
+    "date": "2026-11-11",
+    "highlights": [
+      "🔇 Stream Recon: the sellers you keep an eye on now stay fully silent — no more audio from their rooms slipping through onto your stream.",
+      "🧹 Removing a seller from your watch list now closes their window right away, and stray windows no longer linger on your taskbar.",
+      "🎬 Fixed your show window sometimes hiding itself right after you hit Go Live — it now stays put so you can get live without a hitch.",
+      "🧩 Break board: fixed a case where your board could pull in a different seller's break while you were keeping an eye on them. Your board now always stays locked to your own show.",
+      "🔒 More hardening so everything on your screen — your board, your stats, your leaderboards — only ever reflects your own show, never a room you're watching."
+    ]
+  },
+  {
     "version": "2.1.1",
     "date": "2026-11-11",
     "highlights": [
