@@ -1,5 +1,28 @@
 [
   {
+    "version": "2.2.1",
+    "date": "2026-11-14",
+    "highlights": [
+      "📦 Your pack slips are now saved. Open Pack Slip any time to see your last 5 shows — each one titled with your show's name, its sales total and shipment counts — and reprint any of them in a click. No more losing a slip when you go live again.",
+      "⚡ Stream Recon is now far lighter on your connection while you're live. The rooms you keep an eye on no longer pull video in the background, so watching other sellers won't slow down or interrupt your own stream — a big difference on WiFi.",
+      "🎬 More reliable Go Live — your show window now always opens front and center on screen, never off to the side.",
+      "🔭 Stream Recon now starts switched off until you turn it on, so it's ready when you want it and out of the way when you don't."
+    ]
+  },
+  {
+    "version": "2.2.0",
+    "date": "2026-11-13",
+    "highlights": [
+      "🔭 Stream Recon is now a 10-day free access preview — and your preview starts today. Keep an eye on the sellers you follow, see who the biggest spenders are across their rooms, spot which products are selling hot, and get a hand writing a warm invite to bring those buyers to your own shows.",
+      "🐳 Your whale list now leads with real dollars spent, so your biggest buyers always sit right at the top — and the trending list shows real products instead of a breaker's internal lot codes, so it's actually useful at a glance.",
+      "📌 New (Pro) — Auto Product Pin: pin your first Buy Now item yourself and Ryli rotates through your shop for you on a timer you choose. Your featured product keeps changing while you stay focused on the show. Turn her on or off anytime with a hotkey, the Companion, or Settings.",
+      "🛍️ New — pull your Product Rail straight from your live Buy Now shop: flip it on and your real products scroll across your overlay automatically, with no tiles to build by hand.",
+      "🔨 Auto Auctions now keeps re-running a lot even when it gets no bids — it stays on until you turn it off, so a quiet moment never ends your run for you.",
+      "🃏 New break game — See 5 Pick 4: five teams drawn, the buyer keeps four.",
+      "💡 Got an idea, or need a hand? Head to the Feature Request section under Help & Community to send us feature requests and open support tickets — we read every one."
+    ]
+  },
+  {
     "version": "2.1.3",
     "date": "2026-11-11",
     "highlights": [
