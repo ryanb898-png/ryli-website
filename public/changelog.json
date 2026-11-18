@@ -1,5 +1,16 @@
 [
   {
+    "version": "2.2.4",
+    "date": "2026-11-18",
+    "highlights": [
+      "🙏 Sorry for the repeated updates today — these are quick hot fixes to keep the things that are integral to running your show working smoothly. They only turned up once the last update was in your hands.",
+      "🔭 Stream Recon now picks up your Whatnot sign-in on its own — the moment you finish signing in, the window tidies itself away and your scouting starts right away, with nothing for you to switch off and back on.",
+      "📋 Just to remind everyone, today's updates so far:",
+      "📦 v2.2.3 — Go Live opens your show window centered and comfortably sized every time; the Stream Recon sign-in window stays up front while you sign in, no rush; and your on-screen quick controls appear only on your own show window.",
+      "📦 v2.2.2 — Export your Big Spenders whale list to a clean spreadsheet; a simpler one-switch Stream Recon that starts off and keeps your scouting running on its own mid-show; a Clear list button and per-seller filter; per-message on/off for Auto Chat; and a cleaner Settings look."
+    ]
+  },
+  {
     "version": "2.2.3",
     "date": "2026-11-18",
     "highlights": [
