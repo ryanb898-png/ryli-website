@@ -1,5 +1,17 @@
 [
   {
+    "version": "2.2.2",
+    "date": "2026-11-18",
+    "highlights": [
+      "🐳 Export your Big Spenders list — turn your tracked whales into a clean, sortable spreadsheet (what they spent, what they buy, which rooms they're in) that you can copy into Excel or Google Sheets, print, or save for your own buyer research.",
+      "🔭 Stream Recon is simpler and lighter: one clear on/off control with a live status light, and it now starts OFF so it only runs when you want it. Flip it on anytime to scout other rooms for whales — and when it's off, it's fully closed and using none of your computer's resources.",
+      "⏸️ Stream Recon keeps your whale tracking running on its own if it ever drops out mid-show — no restart needed — and clearly shows \"Paused while you're live\" (instead of a confusing prompt) while your own show is on, picking right back up the moment your show ends.",
+      "🐳 Big Spenders also gained a \"Clear list\" button for a fresh start and a filter to view spenders from just one seller you're watching.",
+      "💬 Auto Chat: switch any saved message on or off on its own — no need to delete a message just to stop it from sending.",
+      "🎚️ A cleaner Settings look with on/off toggle switches, smoother scrolling on long pages, and behind-the-scenes reliability improvements."
+    ]
+  },
+  {
     "version": "2.2.1",
     "date": "2026-11-14",
     "highlights": [
