@@ -1,5 +1,14 @@
 [
   {
+    "version": "2.2.3",
+    "date": "2026-11-18",
+    "highlights": [
+      "✨ Go Live opens your Whatnot window centered on-screen at a comfortable size, every time.",
+      "🔭 The Stream Recon sign-in window stays up and in front while you sign in — no rush, even if you need to reset a password along the way.",
+      "🧼 Stream Recon runs cleaner in the background: your on-screen quick controls appear only on your own show window, keeping the scouting windows completely out of sight."
+    ]
+  },
+  {
     "version": "2.2.2",
     "date": "2026-11-18",
     "highlights": [
