@@ -1,5 +1,21 @@
 [
   {
+    "version": "2.2.6",
+    "date": "2026-11-20",
+    "highlights": [
+      "✨ A quick tune-up to keep RYLI Rewards and your dashboard running smoothly. Nothing for you to do — enjoy!"
+    ]
+  },
+  {
+    "version": "2.2.5",
+    "date": "2026-11-20",
+    "highlights": [
+      "🎁 Introducing RYLI Rewards — earn real gift cards and free months for spreading the word! Share your referral code: anyone who joins RYLI Pro with it gets 25% off their first month, and you climb toward gift cards (Amazon, TCGplayer, eBay, Visa and more) plus a free month for every couple of sign-ups. Open it from the new Earn Rewards button on your dashboard.",
+      "🔁 Auto Auctions — you now choose how Ryli keeps your auctions rolling: re-run every lot whether it sold or not, or only the lots that got no bids. Set it in Settings → Automated Tasks → Auto auctions. (Your current setting is kept exactly as it is.)",
+      "✨ Plus a batch of behind-the-scenes improvements and fixes to keep your show running smoothly."
+    ]
+  },
+  {
     "version": "2.2.4",
     "date": "2026-11-18",
     "highlights": [
