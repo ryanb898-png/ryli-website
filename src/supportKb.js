@@ -148,6 +148,16 @@ Breaker Tools is a full breaking toolkit for Whatnot card breaks:
   draws and team assignments follow whatever Whatnot actually does. (There is also
   a manual Re-sync / Change break option if you ever want to pull a fresh copy, for
   example after reconnecting mid-show.)
+- Make the board yours with the Board Look tools (they sit in the board's side
+  panel when the Break Center is open): upload your OWN board logo (it replaces the
+  default RYLI mark); set the board's color, glow, and skin; change the text font,
+  size, weight, and color; and choose the board shape and what fills its center — a
+  see-through "window" over your camera/feed, or your own uploaded image.
+- Custom spot images: in XL Break Mode (for surprise sets and large breaks) you can
+  upload a photo for each spot — a slab, box, or card image — from the XL spot
+  manager. For league breaks, the NFL/NBA/MLB/NHL presets already come with the
+  official team logos and colors, so you don't have to add those yourself. Uploads
+  take a standard image file (PNG, JPG, and similar).
 You turn it on from your RYLI dashboard (the Breaker control there), and the board
 and roster open right from the dashboard. It's a Pro feature and is off until you
 switch it on.
