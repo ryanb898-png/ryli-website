@@ -141,7 +141,13 @@ Breaker Tools is a full breaking toolkit for Whatnot card breaks:
 - A roster view grouped by buyer — every buyer and the teams they hold in one
   screen — which you can also print as a clean one-page sheet.
 - Dashboard controls to assign, clear, and re-roll spots.
-- Build from Whatnot syncs your board to a real Whatnot break.
+- Sync with Whatnot (also called "Build from Whatnot") links your board to a real
+  Whatnot break. Once it's linked, the board updates AUTOMATICALLY and live for the
+  rest of the break — as each spot sells on Whatnot, RYLI marks that spot sold with
+  the buyer's name in real time, with no re-syncing needed for each sale. Random
+  draws and team assignments follow whatever Whatnot actually does. (There is also
+  a manual Re-sync / Change break option if you ever want to pull a fresh copy, for
+  example after reconnecting mid-show.)
 You turn it on from your RYLI dashboard (the Breaker control there), and the board
 and roster open right from the dashboard. It's a Pro feature and is off until you
 switch it on.
