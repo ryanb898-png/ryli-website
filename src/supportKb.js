@@ -31,16 +31,19 @@ screen, and can talk to your audience hands-free.
 ## Pricing
 - Free tier — genuinely free, no credit card. Includes the overlay, three base
   themes, milestone celebrations, camera framing, and more.
-- RYLI Pro — 15.99 US dollars per month, with a 10-day free trial (no card
-  needed to start). Pro unlocks: Ryli's AI voice co-host, premium themes and
-  Ultra FX, the ticker rail, custom ad banners, Insights buyer boards, Breaker
+- RYLI Pro — 19.99 US dollars per month. Everyone gets a 10-day free trial first
+  (no card needed to start). Pro unlocks: Ryli's AI voice co-host, premium themes
+  and Ultra FX, the ticker rail, custom ad banners, Insights buyer boards, Breaker
   Tools, ThermalFlow label printing, and Stream Store downloads.
+- First-month discount: if you subscribe on the RYLI website, a 20%-off code is
+  applied automatically, so your first month is 15.99 US dollars (then 19.99 per
+  month after that). Tip: that discount is applied at the website checkout — it is
+  not applied if you upgrade from inside the app after your trial, so to get it,
+  subscribe at https://ryli.app/pricing.
 - You start the trial from inside the app; you activate Pro with a license key
   you get after subscribing.
-- New subscribers get 20 percent off their first month.
-- To download RYLI free, start the trial, or see plans and subscribe, go to
-  ryliapp.com. The plans and the subscribe button are at
-  https://ryli.app/pricing.
+- To download RYLI free or start the trial, go to ryliapp.com. To see plans and
+  subscribe (with the first-month discount), go to https://ryli.app/pricing.
 - Subscriptions are handled by Polar (our payment processor). You can cancel
   anytime from your Polar customer portal.
 
