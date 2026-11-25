@@ -162,6 +162,30 @@ You turn it on from your RYLI dashboard (the Breaker control there), and the boa
 and roster open right from the dashboard. It's a Pro feature and is off until you
 switch it on.
 
+## Mystery games and surprise sets (XL Break Mode)
+RYLI supports surprise sets and mystery-game breaks through XL Break Mode (part of
+Breaker Tools, Pro):
+- Big breaks — surprise sets, large team breaks, and character breaks — show as a
+  clean, scrolling carousel instead of a wall of tiny tiles. When you sync a break
+  with more than 40 spots, RYLI turns XL Break Mode on for you automatically (you can
+  switch it back off), and you can also turn it on yourself in the Break Center.
+- Featured spots / chases: mark the spots that matter (your chases / big hits) as
+  featured. On a huge board the featured spots are the ones shown, so the chases
+  stand out instead of getting lost.
+- HIT celebration + hit detection: when a featured spot sells (a "hit"), RYLI fires a
+  full-screen HIT takeover on the overlay — the item, the buyer, confetti, and a
+  sound — and the spot is then shown as hit on the board (dimmed, with a HIT marker).
+  You can also mark a hit by hand from the spot manager, which plays the same
+  celebration.
+- It follows Whatnot live: you build the surprise set / mystery game on Whatnot as
+  usual, sync it into RYLI, and the board tracks sales and hits automatically as the
+  break runs — nothing to update by hand per spot.
+- Spot images, badges, and odds: upload a photo for each spot (slab/box/card), badge
+  spots HOT, TOP, or featured, and optionally turn on a small per-spot odds
+  (probability) badge (off by default). SOLD and HIT show as clear badges built to
+  stay readable after the stream downscales.
+- Coming soon: a surprise-set "vending machine" reveal animation is in the works.
+
 ## ThermalFlow (Pro) — label printing
 ThermalFlow prints a label for each lot the moment it's won — showing the lot
 number, item, buyer, and price — to a USB label printer, so you can organize and
