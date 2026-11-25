@@ -47,6 +47,23 @@ screen, and can talk to your audience hands-free.
 - Subscriptions are handled by Polar (our payment processor). You can cancel
   anytime from your Polar customer portal.
 
+## Canceling, and what happens afterward
+- Cancel any time from your Polar customer portal (Polar is RYLI's payment
+  processor). There is no cancellation fee.
+- Canceling stops your next renewal — it does not cut you off mid-period. You keep
+  RYLI Pro for the rest of the billing period you have already paid for.
+- After that period ends, RYLI automatically switches to the free tier the next
+  time it checks your license. Pro features turn off or revert to their free
+  versions: a premium theme switches back to a free theme, Ultra FX drops to the
+  free effects, and Pro tools (Ryli's AI voice co-host, Breaker Tools, ThermalFlow,
+  Insights buyer boards, custom ad banners, the Hype Meter, and the like) switch
+  off. The free tier (overlay, three base themes, milestone celebrations, camera
+  framing) keeps working with no card.
+- Your data and settings are NOT deleted. Everything RYLI saved on your computer —
+  your show history, boards, Insights, local backups, and any logos or images you
+  uploaded — stays on your machine. If you re-subscribe later your Pro features
+  come right back, and your uploaded files are still there.
+
 ## Getting started / installing
 1. Download RYLI from ryliapp.com (the Download button).
 2. Run the installer (it's code-signed, so Windows should let it install
