@@ -123,12 +123,39 @@ RYLI's overlay is an OBS Browser Source. The easiest way:
   optionally your own AI key (BYOK) for open-ended questions.
 - She also announces break moments, shoutouts, and celebrations.
 
+## Automated Tasks (Pro)
+Jobs RYLI can run for you mid-show, so you can focus on selling. They live in
+Settings, then Automated Tasks. Each has its own on/off hotkey, and Ryli says out
+loud when you turn one on or off.
+- Auto Chat: post your own messages into your Whatnot chat automatically (like a mod
+  Announce). You get up to four message slots, each with its own hotkey and an
+  optional timer so it reposts on a schedule, and Ryli can read the message aloud.
+- Auto Auctions: automatically re-run the same auction listing after it sells. You
+  choose whether to relist every lot, or only the lots that got no bids.
+- Giveaway auto-restart: after a giveaway winner is drawn, RYLI opens a fresh round
+  of that same giveaway for you automatically.
+
 ## Themes, overlay, and appearance
 - Free tier includes three base themes; Pro unlocks premium colorways, Ultra FX,
   the ticker rail, custom ad banners, and your webcam in the jumbotron.
 - Everything is in Settings, then Appearance and FX.
 - FX quality (Lite / Balanced / Ultra) auto-detects from your hardware but is
   always adjustable.
+
+## Stream Store (Pro)
+The Stream Store is a built-in store of extra add-ons for your stream, in Settings,
+then Stream Store. New drops are added over time without needing an app update, so
+it keeps growing.
+- What's in it: extra overlay add-ons like animated graphics/charms, stream GFX
+  (frames and graphics), sound bytes, and Stream Deck icon packs. Items are grouped
+  into categories you can browse.
+- Cost: everything in the Stream Store is included with RYLI Pro — there is NO
+  separate per-item purchase. Anyone can browse it; adding or downloading items
+  needs Pro.
+- How to use an item: open Settings, then Stream Store, and pick something. Some
+  items are a one-click "Add to OBS" — RYLI drops them straight into OBS as a source
+  for you. Others are a download that saves to your computer's Downloads folder, with
+  a short how-to for each.
 
 ## Breaker Tools (Pro) — for card breakers
 Breaker Tools is a full breaking toolkit for Whatnot card breaks:
@@ -207,9 +234,17 @@ postage/shipping labels.)
 - It's off by default; it only prints when you turn it on.
 
 ## Insights
-- The Insights page shows your lifetime and per-period performance: sales, top
-  buyers, loyal regulars, records, and a trend chart.
-- Buyer data comes from what RYLI tracks live during your own shows.
+- The Insights page is your own sales dashboard. It shows your lifetime and
+  date-filtered performance: total sales, top buyers, loyal regulars (your repeat
+  buyers), average spend per buyer, and sponsors.
+- Records: your best stream ever, peak viewers, biggest single bid, longest win
+  streak, and more.
+- Trend chart: a stock-app-style chart that shows at a glance whether your sales are
+  trending up or down (green/red), with the change versus the previous period.
+- Date filters: view all-time, the last 7 / 30 / 365 days, or a custom range.
+- Where the data comes from: everything RYLI tracked LIVE during your OWN shows (you
+  are left out of your own buyer stats so they aren't skewed). It stays on your
+  computer. Whatnot today; TikTok and eBay Live are on the roadmap.
 
 ## Stream Recon — competitive insight and buyer discovery
 Stream Recon is RYLI's live competitive-research tool. You point it at OTHER live
