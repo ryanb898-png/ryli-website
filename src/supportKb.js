@@ -127,8 +127,10 @@ and roster open right from the dashboard. It's a Pro feature and is off until yo
 switch it on.
 
 ## ThermalFlow (Pro) — label printing
-ThermalFlow prints a shipping label the moment a lot is won, to a USB label
-printer:
+ThermalFlow prints a label for each lot the moment it's won — showing the lot
+number, item, buyer, and price — to a USB label printer, so you can organize and
+keep track of what you've sold. (These are sold-lot/organization labels, not
+postage/shipping labels.)
 - Works two ways: any label printer with a Windows driver (DYMO, Zebra, Rollo,
   iDPRT, etc. — it just prints through Windows), and direct-USB printers that
   don't install as a normal printer.
