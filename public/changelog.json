@@ -1,5 +1,17 @@
 [
   {
+    "version": "2.2.7",
+    "date": "2026-11-24",
+    "highlights": [
+      "🎬 NEW — XL Break Mode: run huge breaks as a clean, scrolling carousel instead of a wall of tiny tiles — made for surprise sets, big team breaks and character breaks. Open your board and tap the XL Break Mode button in Board View (its ⚙ sets up images, featured spots and badges). Sync a break over 40 spots and RYLI turns it on for you automatically. (A surprise-set reveal 'vending machine' is in the works.)",
+      "🏅 NEW — Spot badges: mark a spot HOT 🔥, TOP 🏆 or ⭐ featured and it shows right on the board, live. On a normal board, click a tile and choose its badge. In XL Break Mode, open the spot manager (the ⚙ on the XL button) and badge spots from the list. SOLD and HIT now show as crisp badges built to stay readable after the stream downscales.",
+      "🧭 A cleaner way in: the Break Center now opens straight to a simple setup screen — build a board by hand, or pull one you already made on Whatnot (sports, character breaks and surprise sets all supported), with step-by-step directions for prepping a break before you go live. No board required to look around.",
+      "📡 Stream Recon — access extended: you've got more time with it free while we work through the last of its bugs. Keep using it, and let us know anything that looks off.",
+      "🎁 RYLI Rewards — if you haven't joined yet, open the Earn Rewards button on your dashboard to grab your referral code: friends get 25% off RYLI Pro, and you climb toward real gift cards and free months.",
+      "✨ Plus a round of fixes and polish under the hood."
+    ]
+  },
+  {
     "version": "2.2.6",
     "date": "2026-11-20",
     "highlights": [
