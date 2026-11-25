@@ -211,6 +211,31 @@ postage/shipping labels.)
   buyers, loyal regulars, records, and a trend chart.
 - Buyer data comes from what RYLI tracks live during your own shows.
 
+## Stream Recon — competitive insight and buyer discovery
+Stream Recon is RYLI's live competitive-research tool. You point it at OTHER live
+sellers in your niche, and RYLI watches their PUBLIC live shows — the same chat,
+bids, and sales any viewer can see — so you can learn what's selling and find
+buyers to invite to your own shows.
+- How you use it: add a seller by their Whatnot username. While RYLI is open it
+  tracks their show automatically; add as many sellers as you want. Close RYLI and
+  tracking stops — it only runs while the app is open.
+- Whale watching / buyer discovery: Stream Recon surfaces the big spenders active in
+  the rooms you watch, so you can see who the high-value buyers in your niche are.
+  From there you can open a buyer's Whatnot profile to message them yourself —
+  assisted outreach, meaning RYLI opens the profile for you but never messages
+  anyone on your behalf.
+- Market scan: see which products are trending and selling in the rooms you watch,
+  so you can spot what's hot and plan your own lots.
+- Private and local by design: Stream Recon only reads PUBLIC live-show activity,
+  everything stays on YOUR own computer, and RYLI keeps NO central database of
+  buyers or sellers. Because it's local, accurate data depends on keeping RYLI
+  open — app open means it's tracking, app closed means it isn't. No background
+  cloud tracking.
+- Platform: Whatnot today. (TikTok, eBay Live, and Fanatics are on the roadmap.)
+- It's off by default — you turn it on in RYLI. Stream Recon is a newer feature we
+  are still polishing, and access is currently extended (free for now) while we
+  finish hardening it.
+
 ## Backups
 - RYLI keeps local backups of your data automatically, and you can Export/Import
   from Settings, then About, then Data.
