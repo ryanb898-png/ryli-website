@@ -1,5 +1,15 @@
 [
   {
+    "version": "2.2.8",
+    "date": "2026-11-27",
+    "highlights": [
+      "🎯 NEW — Reserved Spots: gate-keep your hottest teams and run them as pre-bid auctions on your break board. In the Spot Manager, hit Reserve on a tile and pick the auction from your shop — RYLI pins it to the end of the board with a gold look and a PRE-BID chip, shows the live high bid, and marks it SOLD when your auction closes. Your normal spots run as usual and the grails run last.",
+      "🖼️ NEW — One-tap tile images: click a tile’s picture right from the tile edit popup to set its team logo — a quick shortcut so you don’t have to open the logo page or the spot manager. (In XL Break Mode the same button sets that tile’s image.)",
+      "🎬 XL Break Mode — hit detection is now its own switch: turn the hit celebration, sound and HIT badge on or off on its own, right from the XL controls. Plus a cleaner spot manager and on-board polish.",
+      "✨ Plus a round of improvements and fixes under the hood."
+    ]
+  },
+  {
     "version": "2.2.7",
     "date": "2026-11-24",
     "highlights": [
