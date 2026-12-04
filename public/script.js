@@ -5,6 +5,68 @@
 const REDUCED = window.matchMedia
   && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+/* ---------- referral share link -> apply the host's discount at checkout -----
+   A viewer arriving from a host's share link (ryli.app/?code=XXXX) should get
+   that host's 25%-off referral code applied instead of the standard 20% preset,
+   and the order must carry the code so the Worker can credit the host. We append
+   ?discount_code=XXXX to every Polar checkout button HERE — this whole file runs
+   ahead of the deferred Polar embed script, so the embed initializes with the
+   already-rewritten hrefs. Polar validates the code itself at checkout; an
+   unknown code is simply ignored (viewer falls back to the 20% preset). The
+   code is also kept in sessionStorage so it survives homepage -> pricing. */
+(function () {
+  function normCode(v) { return String(v || '').replace(/[^a-zA-Z0-9]/g, '').toUpperCase(); }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+  var params = new URLSearchParams(location.search);
+  var code = normCode(params.get('code') || params.get('ref') || '');
+  try {
+    if (code) sessionStorage.setItem('ryli_ref', code);
+    else code = normCode(sessionStorage.getItem('ryli_ref') || '');
+  } catch (e) {}
+  if (!code) return;
+
+  // Append discount_code to every Polar checkout button (runs before the embed).
+  document.querySelectorAll('a[data-polar-checkout]').forEach(function (a) {
+    var href = a.getAttribute('href');
+    if (!href || a.dataset.refApplied) return;
+    try {
+      var u = new URL(href, location.origin);
+      u.searchParams.set('discount_code', code);
+      a.setAttribute('href', u.toString());
+      a.dataset.refApplied = '1';
+    } catch (e) {}
+  });
+
+  // Confirm it's a real referral code, then show a friendly banner + bump the
+  // visible "20%" copy to "25%". Purely cosmetic — the discount already applies.
+  try {
+    fetch('/api/rewards/resolve-code?code=' + encodeURIComponent(code))
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        if (!d || !d.ok || !d.valid) return;
+        var pct = d.percent || 25;
+        showBanner(d.handle, pct);
+        bumpCopy(pct);
+      }).catch(function () {});
+  } catch (e) {}
+
+  function showBanner(handle, pct) {
+    if (document.querySelector('.ref-banner')) return;
+    var who = handle ? '@' + handle : 'A RYLI host';
+    var bar = document.createElement('div');
+    bar.className = 'ref-banner';
+    bar.innerHTML = '<span class="ref-banner__gift" aria-hidden="true">🎁</span> <strong>'
+      + esc(who) + '</strong> sent you <strong>' + pct + '% off</strong> your first month — applied at checkout.';
+    document.body.insertBefore(bar, document.body.firstChild);
+  }
+  function bumpCopy(pct) {
+    document.querySelectorAll('a[data-polar-checkout], .discount-badge').forEach(function (el) {
+      if (/20\s*%/.test(el.textContent)) el.textContent = el.textContent.replace(/20\s*%/g, pct + '%');
+    });
+  }
+})();
+
 // Anonymous pageview beacon — one fire-and-forget call per real page load.
 // Loaded on every HTML page in this site (index/privacy/terms/setup-guide/
 // thank-you), so this covers the whole site from one place. Counts raw

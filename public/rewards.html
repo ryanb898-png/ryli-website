@@ -1,0 +1,753 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>RYLI Rewards</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+  :root{
+    --bg:#090C14; --bg-2:#0E1320; --panel:#141A28; --card:#1A2234; --card-2:#212B40;
+    --edge:rgba(255,255,255,.08); --edge-2:rgba(255,255,255,.14);
+    --blue:#6AAEFF; --purple:#B388FF; --cyan:#7DE7FF; --gold:#FFCF70; --good:#5BE3A6; --danger:#FF8A8A;
+    --ink:#FFFFFF; --ink-dim:#C7CFDB; --ink-faint:#9AA4B4;
+    --grad:linear-gradient(120deg,var(--blue),var(--purple) 54%,var(--cyan));
+    --display:'Sora',system-ui,sans-serif; --body:'Inter',system-ui,sans-serif;
+    color-scheme:dark;
+  }
+  *{box-sizing:border-box}
+  [hidden]{display:none!important}
+  html,body{margin:0}
+  body{background:
+      radial-gradient(900px 520px at 78% -8%, rgba(179,136,255,.16), transparent 60%),
+      radial-gradient(760px 460px at 8% 2%, rgba(106,174,255,.14), transparent 58%), var(--bg);
+    color:var(--ink); font-family:var(--body); font-size:13.5px; line-height:1.5; -webkit-font-smoothing:antialiased; min-height:100vh;}
+  .wrap{max-width:980px; margin:0 auto; padding:20px 18px 48px; display:flex; flex-direction:column; gap:16px;}
+  .topbar{display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap}
+  .brand{display:flex; align-items:center; gap:11px}
+  .ring{width:30px; height:30px; border-radius:50%; position:relative; flex:0 0 auto;
+    background:conic-gradient(from 210deg,var(--cyan),var(--blue),var(--purple),var(--cyan)); box-shadow:0 0 18px rgba(124,180,255,.55)}
+  .ring::after{content:""; position:absolute; inset:7px; border-radius:50%; background:var(--bg)}
+  .brand-logo{height:50px; width:auto; display:block}
+  .brand b{font-family:var(--display); font-weight:700; letter-spacing:.14em; font-size:15px}
+  .brand span{color:var(--ink-faint); font-size:11px; letter-spacing:.16em; text-transform:uppercase; display:block; margin-top:-2px}
+  .plan-pill{font-size:12px; font-weight:600; border-radius:999px; padding:5px 11px; display:inline-flex; align-items:center; gap:6px;
+    background:rgba(106,174,255,.14); color:var(--blue); border:1px solid rgba(106,174,255,.4)}
+  .topbar-right{display:flex; align-items:center; gap:10px; flex-wrap:wrap; justify-content:flex-end}
+  .topbar-dev{display:inline-flex; align-items:center; gap:7px; padding:4px 5px 4px 11px; border:1px dashed var(--purple); background:rgba(179,136,255,.08); border-radius:999px}
+  .topbar-dev__lbl{font-size:11px; font-weight:700; color:var(--purple); white-space:nowrap}
+  .btn--xs{height:28px; padding:0 10px; font-size:11.5px; border-radius:8px}
+
+  .hero{border:1px solid var(--edge-2); border-radius:20px; overflow:hidden; position:relative;
+    background:radial-gradient(500px 240px at 88% -30%, rgba(179,136,255,.26), transparent 62%), linear-gradient(180deg,var(--panel),var(--bg-2)); padding:24px 22px 22px;}
+  .hero::before{content:""; position:absolute; inset:0 0 auto; height:3px; background:var(--grad)}
+  .hero h1{font-family:var(--display); font-weight:700; font-size:clamp(23px,5.4vw,30px); margin:2px 0 6px; letter-spacing:-.01em; line-height:1.12}
+  .hero h1 .hl{background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent}
+  .hero p.sub{color:var(--ink-dim); margin:0 0 18px; max-width:52ch}
+
+  .code-row{display:flex; gap:10px; flex-wrap:wrap; align-items:center}
+  .codebox{flex:1 1 230px; min-width:0; border:1px solid var(--edge-2); border-radius:14px; background:rgba(255,255,255,.03); padding:12px 15px}
+  .codebox .lbl{font-size:10.5px; letter-spacing:.16em; text-transform:uppercase; color:var(--ink-faint); margin-bottom:4px}
+  .code-view{display:flex; align-items:center; gap:12px}
+  .code-view .val{font-family:var(--display); font-weight:700; font-size:clamp(21px,5vw,26px); letter-spacing:.16em; min-width:0; overflow:hidden; text-overflow:ellipsis}
+  .edit-btn{margin-left:auto; font-size:12px; font-weight:600; color:var(--blue); background:rgba(106,174,255,.1); border:1px solid rgba(106,174,255,.3); border-radius:9px; padding:5px 10px; cursor:pointer; flex:0 0 auto}
+  .code-edit{display:flex; gap:8px; align-items:center}
+  .code-edit input{font-family:var(--display); font-weight:700; font-size:20px; letter-spacing:.1em; text-transform:uppercase; color:var(--ink); background:rgba(255,255,255,.05); border:1px solid var(--edge-2); border-radius:10px; padding:6px 11px; min-width:0; flex:1; width:100%}
+  .code-help{font-size:11.5px; margin-top:7px; color:var(--ink-faint)}
+  .code-help.ok{color:var(--good)} .code-help.bad{color:var(--danger)}
+  .copy-wrap{display:flex; gap:10px; flex:0 1 300px; min-width:0}
+  .copy-wrap .btn{flex:1; height:46px}
+  .btn{font-family:var(--body); font-weight:600; font-size:14px; border-radius:12px; border:0; cursor:pointer; padding:0 18px; display:inline-flex; align-items:center; justify-content:center; gap:8px; color:#0a0f1a; text-decoration:none}
+  .btn[disabled]{opacity:.5; cursor:not-allowed}
+  .btn--sm{padding:0 14px; height:38px; flex:0 0 auto}
+  .btn--grad{background:var(--grad); box-shadow:0 8px 24px rgba(106,174,255,.24)}
+  .btn--ghost{background:rgba(255,255,255,.05); color:var(--ink); border:1px solid var(--edge-2)}
+  .btn:active{transform:translateY(1px)}
+  .sharelink{display:flex; align-items:center; gap:8px; margin-top:12px; font-size:12.5px; color:var(--ink-dim); flex-wrap:wrap}
+  .sharelink code{background:rgba(255,255,255,.05); border:1px solid var(--edge); border-radius:7px; padding:3px 8px; color:var(--cyan); word-break:break-all; font-family:var(--body)}
+
+  /* compact top: small intro + slim code strip (progress/rewards get the emphasis) */
+  .intro{padding:2px 2px 0}
+  .intro h1{font-family:var(--display); font-weight:700; font-size:clamp(17px,2vw,21px); margin:0 0 4px; letter-spacing:-.01em; line-height:1.14}
+  .intro h1 .hl{background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent}
+  .intro p{color:var(--ink-dim); margin:0; font-size:12.5px; max-width:66ch; text-wrap:pretty}
+  .codestrip{display:flex; align-items:center; gap:10px 14px; flex-wrap:wrap; border:1px solid var(--edge-2); border-radius:14px; background:linear-gradient(180deg,var(--panel),var(--bg-2)); padding:11px 15px}
+  .cs-view{display:flex; align-items:center; gap:12px; min-width:0}
+  .cs-lbl{font-size:10px; letter-spacing:.16em; text-transform:uppercase; color:var(--ink-faint); flex:0 0 auto}
+  .cs-code{font-family:var(--display); font-weight:700; font-size:clamp(20px,3.4vw,25px); letter-spacing:.14em; min-width:0; overflow:hidden; text-overflow:ellipsis}
+  .codestrip .code-edit{flex:1 1 240px}
+  .cs-actions{display:flex; gap:8px; margin-left:auto; flex-wrap:wrap}
+  .cs-actions .btn{height:38px}
+  .cs-share{width:100%; font-size:12px; color:var(--ink-dim); display:flex; align-items:center; gap:8px; flex-wrap:wrap}
+  .cs-share code{background:rgba(255,255,255,.05); border:1px solid var(--edge); border-radius:7px; padding:3px 8px; color:var(--cyan); word-break:break-all; font-family:var(--body)}
+
+  .engine{border:1px solid rgba(91,227,166,.3); border-radius:16px; padding:16px 18px; background:linear-gradient(180deg,rgba(91,227,166,.1),rgba(91,227,166,.03)); display:flex; gap:14px}
+  .engine__icon{font-size:24px; line-height:1}
+  .engine__body{flex:1; min-width:0}
+  .engine__top{display:flex; align-items:baseline; justify-content:space-between; gap:10px; flex-wrap:wrap}
+  .engine__top b{font-family:var(--display); font-weight:600; font-size:15.5px}
+  .engine__count{font-size:12px; font-weight:700; color:var(--good); background:rgba(91,227,166,.12); border:1px solid rgba(91,227,166,.3); border-radius:999px; padding:3px 10px}
+  .engine__body p{margin:4px 0 10px; color:var(--ink-dim); font-size:13px}
+  .pips{display:flex; align-items:center; gap:7px; flex-wrap:wrap}
+  .pip{width:30px; height:7px; border-radius:999px; background:rgba(255,255,255,.08)}
+  .pip.on{background:linear-gradient(90deg,var(--good),var(--cyan))}
+  .pips small{color:var(--ink-faint); font-size:12px; margin-left:4px}
+
+  /* two-column top: green engine (left) + full setup card (right) */
+  /* stretch (not start) so the green engine card and the code card ALWAYS
+     match height, whatever the code length or edit/"Saved" state does to the
+     right card — they must stay uniform. Both are flex columns, so the taller
+     one sets the row height and the shorter fills to match. */
+  .board-top{display:grid; grid-template-columns:1fr 1.1fr; gap:12px; align-items:stretch}
+  .bt-engine{border:1px solid rgba(91,227,166,.3); border-radius:14px; padding:14px 16px; background:linear-gradient(180deg,rgba(91,227,166,.1),rgba(91,227,166,.03)); display:flex; flex-direction:column; gap:8px}
+  .bt-engine__head{display:flex; align-items:center; gap:8px; flex-wrap:wrap}
+  .bt-engine__head .engine__icon{font-size:17px; line-height:1}
+  .bt-engine__head b{font-family:var(--display); font-weight:600; font-size:14px}
+  .bt-engine__head .engine__count{margin-left:auto; font-size:11px; font-weight:700; color:var(--good); background:rgba(91,227,166,.12); border:1px solid rgba(91,227,166,.3); border-radius:999px; padding:2px 9px}
+  .bt-engine p{margin:0; color:var(--ink-dim); font-size:12px}
+  .bt-setup{border:1px solid var(--edge-2); border-radius:14px; padding:13px 15px; background:linear-gradient(180deg,var(--panel),var(--bg-2)); display:flex; flex-direction:column; gap:8px}
+  .bt-setup .cs-lbl{display:block; margin-bottom:4px; font-size:9.5px}
+  .bt-setup .cs-view{display:flex; align-items:center; gap:9px}
+  .bt-setup .cs-code{font-family:var(--display); font-weight:700; font-size:19px; letter-spacing:.1em; min-width:0; overflow:hidden; text-overflow:ellipsis}
+  .bt-setup .code-edit{display:flex; gap:7px; align-items:center}
+  .setup-top{display:flex; align-items:flex-start; justify-content:space-between; gap:12px; flex-wrap:wrap}
+  .setup-code{min-width:0; flex:1 1 auto}
+  .setup-right{display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-top:3px}
+  .setup-share{font-size:12px; color:var(--ink-dim); display:flex; align-items:center; gap:7px; flex-wrap:wrap}
+  .setup-share code{background:rgba(255,255,255,.05); border:1px solid var(--edge); border-radius:7px; padding:2px 7px; color:var(--cyan); word-break:break-all; font-family:var(--body)}
+  .setup-copy{display:flex; gap:8px}
+  .setup-copy .btn{flex:1; height:32px; font-size:12.5px}
+  .setup-div{height:1px; background:var(--edge); margin:1px 0}
+  .setup-handles .sh-label{font-size:11.5px; color:var(--ink-dim); margin-bottom:7px}
+  .setup-handles .handles{margin-bottom:8px}
+  @media (max-width:620px){ .board-top{grid-template-columns:1fr} }
+  .tiles{display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:14px}
+  .tile{border:1px solid var(--edge); border-radius:13px; background:var(--card); padding:13px 15px; display:flex; align-items:center; gap:12px}
+  .tile__ic{width:48px; height:48px; flex:0 0 auto; display:flex; align-items:center; justify-content:center}
+  .tile__ic svg{width:48px; height:48px; display:block}
+  .tile__txt{min-width:0}
+  .tile .n{font-family:var(--display); font-weight:700; font-size:20px; line-height:1; font-variant-numeric:tabular-nums}
+  .tile .n.g{background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent}
+  .tile .t{color:var(--ink-faint); font-size:10.5px; letter-spacing:.06em; text-transform:uppercase; margin-top:6px}
+
+  .section-h{margin:18px 2px 14px}
+  .section-h h2{font-family:var(--display); font-weight:600; font-size:15px; margin:0; letter-spacing:.01em}
+  .section-h p{color:var(--ink-dim); font-size:12.5px; margin:3px 0 0}
+
+  .ladder{display:flex; flex-direction:column; gap:14px}
+  .gemtier{border:1px solid var(--edge-2); border-radius:18px; background:linear-gradient(180deg,var(--panel),var(--bg-2)); padding:13px 16px 13px; position:relative; overflow:hidden}
+  .gemtier::before{content:""; position:absolute; inset:0 0 auto; height:3px; background:linear-gradient(90deg,transparent,var(--gem),transparent)}
+  .gemtier--bronze{--gem:#E0A368; --glow:rgba(224,163,104,.16)}
+  .gemtier--gold{--gem:#FFCF70; --glow:rgba(255,207,112,.16)}
+  .gemtier--diamond{--gem:#9BE8FF; --glow:rgba(155,232,255,.18)}
+  .gemtier--active{box-shadow:0 0 0 1px color-mix(in srgb,var(--gem) 45%,transparent), 0 14px 40px var(--glow)}
+  .gemtier--locked{opacity:.82}
+  .gt-head{display:flex; align-items:center; gap:12px; margin-bottom:11px}
+  .gembadge{width:38px; height:38px; border-radius:12px; flex:0 0 auto; display:flex; align-items:center; justify-content:center;
+    background:radial-gradient(circle at 50% 35%, var(--glow), transparent 70%), rgba(255,255,255,.03); border:1px solid color-mix(in srgb,var(--gem) 40%,var(--edge-2))}
+  .gembadge svg{width:26px; height:26px; filter:drop-shadow(0 2px 6px var(--glow))}
+  .gembadge.shine svg{animation:gemsheen 3.6s ease-in-out infinite}
+  @keyframes gemsheen{0%,100%{filter:drop-shadow(0 2px 5px var(--glow))}50%{filter:drop-shadow(0 2px 12px var(--gem))}}
+  .gt-meta{flex:1; min-width:0}
+  .rank{font-family:var(--display); font-weight:700; font-size:11px; letter-spacing:.22em; color:var(--gem)}
+  .gt-name{font-family:var(--display); font-weight:600; font-size:14.5px; margin-top:1px; display:flex; gap:8px; align-items:baseline; flex-wrap:wrap}
+  .gt-name .goal{color:var(--ink-faint); font-weight:500; font-size:12.5px; font-family:var(--body)}
+  .gt-status{text-align:right; display:flex; flex-direction:column; align-items:flex-end; gap:3px; flex:0 0 auto}
+  .gt-status .s{font-size:12px; font-weight:700; letter-spacing:.04em; color:var(--gem)}
+  .gt-status .s.locked{color:var(--ink-faint)}
+  .gt-status .frac{font-size:12px; color:var(--ink-dim); font-variant-numeric:tabular-nums}
+
+  .opts-wrap{position:relative}
+  .opts{overflow:hidden; padding:1px 1px 2px}
+  .opts::-webkit-scrollbar{display:none}
+  /* CSS-driven marquee: compositor runs it continuously (no JS rAF, which some
+     windows throttle when idle). Tiles are doubled, so shifting left by one set
+     width (--mq-shift) and looping is seamless. */
+  .opts-track{display:flex; gap:8px; width:max-content; will-change:transform; animation:mqscroll var(--mq-dur,30s) linear infinite}
+  @keyframes mqscroll{from{transform:translateX(0)} to{transform:translateX(calc(-1 * var(--mq-shift,1036px)))}}
+  .opts-wrap:hover .opts-track{animation-play-state:paused}
+  .opts-track.is-stopped{animation-play-state:paused}
+  .opt{flex:0 0 140px; border:1px solid var(--edge); border-radius:11px; background:var(--card-2); padding:8px 7px 8px; text-align:center; display:flex; flex-direction:column; align-items:center; gap:5px; transition:transform .15s ease, border-color .15s ease}
+  .opt .art{width:100%; height:32px}
+  .opt--img{padding:7px 7px 8px; gap:5px}
+  .opt--img .art--img{width:100%; aspect-ratio:1.6/1; height:auto; object-fit:cover; border-radius:6px; display:block}
+  .opt--img .ol{font-size:10.5px; line-height:1.2}
+  .ov--price{color:var(--gold); font-weight:700; font-size:11.5px}
+  .opts-arrow{position:absolute; top:50%; transform:translateY(-50%); z-index:3; width:26px; height:26px; border-radius:50%; border:1px solid var(--edge-2); background:var(--card); color:var(--ink); display:flex; align-items:center; justify-content:center; cursor:pointer; font-size:17px; line-height:1; padding:0; box-shadow:0 2px 8px rgba(0,0,0,.45)}
+  .opts-arrow:hover{border-color:var(--accent); color:var(--accent)}
+  .opts-arrow:disabled{opacity:.25; cursor:default; pointer-events:none}
+  .opts-arrow[hidden]{display:none}
+  .opts-arrow--left{left:-7px}
+  .opts-arrow--right{right:-7px}
+
+  /* cash-value climb ladder */
+  .climb-tiles{display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:10px}
+  .ctile{position:relative; border:1px solid var(--edge); border-radius:14px; background:var(--card); padding:12px 10px 11px; text-align:center; display:flex; flex-direction:column; align-items:center; gap:3px; transition:transform .15s ease, border-color .15s ease, box-shadow .2s ease}
+  .ctile--bronze{--gem:#E0A368} .ctile--gold{--gem:#FFCF70} .ctile--diamond{--gem:#9BE8FF}
+  .ctile__gem{width:26px; height:26px; margin-bottom:2px}
+  .ctile__amt{font-family:var(--display); font-weight:700; font-size:22px; line-height:1}
+  .ctile__req{font-size:10px; color:var(--ink-faint)}
+  .ctile__state{font-size:10px; font-weight:700; letter-spacing:.03em; margin-top:2px}
+  .ctile__state--locked{color:var(--ink-faint); font-weight:600}
+  .ctile.is-unlocked{cursor:pointer; border-color:color-mix(in srgb,var(--gem) 45%,var(--edge-2)); background:linear-gradient(180deg, color-mix(in srgb,var(--gem) 10%,var(--card)), var(--card))}
+  .ctile.is-unlocked .ctile__amt, .ctile.is-unlocked .ctile__state{color:var(--gem)}
+  .ctile.is-unlocked:hover{transform:translateY(-2px); box-shadow:0 10px 26px color-mix(in srgb,var(--gem) 22%,transparent)}
+  .ctile.is-current{box-shadow:0 0 0 1px var(--gem), 0 10px 26px color-mix(in srgb,var(--gem) 26%,transparent)}
+  .ctile.is-locked{opacity:.5}
+  .ctile.is-locked .ctile__gem{filter:grayscale(1)}
+  /* the next rung you're working toward — stays locked-looking (not lit up),
+     but its "X to go" reads clearly in white */
+  .ctile.is-next{opacity:1}
+  .ctile.is-next .ctile__gem{filter:grayscale(1); opacity:.5}
+  .ctile.is-next .ctile__amt, .ctile.is-next .ctile__req{opacity:.5}
+  .ctile.is-next .ctile__state--locked{color:var(--ink); font-weight:700}
+  .climb-bar{height:7px; border-radius:999px; background:rgba(255,255,255,.07); overflow:hidden; margin-top:12px}
+  .climb-bar>i{display:block; height:100%; border-radius:999px; background:var(--grad); transition:width 1s cubic-bezier(.22,1,.36,1)}
+  .climb-msg{margin:9px 2px 0; font-size:13px; color:var(--ink-dim)}
+  .climb-msg b{color:var(--ink)}
+
+  /* each section sits on its own bordered card with a brand accent stripe */
+  .rwcard{position:relative; border:1px solid var(--edge-2); border-radius:18px; background:linear-gradient(180deg,var(--panel),var(--bg-2)); padding:15px 16px 16px; overflow:hidden; margin-top:14px}
+  .rwcard::before{content:""; position:absolute; inset:0 0 auto; height:3px; background:var(--grad)}
+  .rwcard .section-h{margin:0 0 12px}
+  .rwcard--rail{padding-bottom:18px}
+
+  /* marquee showcase tile — non-interactive */
+  .opt--show{cursor:default}
+  /* claim-modal picker tile — selectable */
+  .opt--pick{cursor:pointer}
+  .opt--pick:hover{transform:translateY(-2px); border-color:color-mix(in srgb,var(--accent) 50%,var(--edge-2))}
+  .opt--pick.is-sel{border-color:var(--accent); box-shadow:0 0 0 1px var(--accent), 0 8px 20px color-mix(in srgb,var(--accent) 20%,transparent)}
+  .opt--pick.is-sel .ol{color:var(--accent)}
+
+  /* claim modal */
+  .claim-modal{position:fixed; inset:0; z-index:50; display:flex; align-items:center; justify-content:center; padding:18px}
+  .claim-backdrop{position:absolute; inset:0; background:rgba(5,8,14,.72)}
+  .claim-card{position:relative; z-index:1; width:100%; max-width:430px; background:linear-gradient(180deg,var(--panel),var(--bg-2)); border:1px solid var(--edge-2); border-radius:18px; padding:22px; text-align:center; box-shadow:0 20px 60px rgba(0,0,0,.6)}
+  .claim-amt{font-family:var(--display); font-weight:700; font-size:36px; line-height:1; margin:0 0 4px}
+  .claim-sub{color:var(--ink-dim); font-size:13px; margin:0 0 13px}
+  .claim-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:8px; max-height:44vh; overflow-y:auto; padding:2px; margin:0 0 6px}
+  .claim-fine{color:var(--ink-faint); font-size:11px; line-height:1.5; margin:12px 0 0}
+  .claim-actions{display:flex; flex-direction:column; gap:9px}
+  .claim-actions .btn{height:44px}
+  @media (max-width:520px){ .climb-tiles{gap:7px} .ctile{padding:10px 6px} .ctile__amt{font-size:18px} }
+  .opt .ol{font-size:11.5px; font-weight:600; color:var(--ink); line-height:1.15}
+  .opt .ov{font-size:10px; color:var(--ink-faint)}
+  .gemtier--active .opt{cursor:pointer}
+  .gemtier--active .opt:hover{transform:translateY(-2px); border-color:color-mix(in srgb,var(--gem) 55%,var(--edge-2))}
+  .opt.is-picked{border-color:var(--gem); box-shadow:0 0 0 1px var(--gem), 0 8px 20px var(--glow)}
+  .opt.is-picked::after{content:"✓ Picked"; position:absolute; font-size:9px}
+  .opt{position:relative}
+  .opt.is-picked .ov{color:var(--gem)}
+  .gt-foot{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:13px; flex-wrap:wrap}
+  .choose{font-size:12.5px; color:var(--ink-dim)}
+  .barwide{height:8px; border-radius:999px; background:rgba(255,255,255,.07); overflow:hidden; margin-top:11px; width:100%}
+  .barwide>i{display:block; height:100%; border-radius:999px; background:linear-gradient(90deg,color-mix(in srgb,var(--gem) 70%,#fff 0%),var(--gem)); transition:width 1s cubic-bezier(.22,1,.36,1)}
+
+  .gate{border:1px solid var(--edge-2); border-radius:16px; background:var(--panel); padding:17px 18px}
+  .gate .grow{display:flex; align-items:center; gap:9px; margin-bottom:4px}
+  .gate .grow b{font-family:var(--display); font-weight:600; font-size:15.5px}
+  .gate .tick{width:20px; height:20px; border-radius:50%; background:rgba(91,227,166,.18); color:var(--good); display:flex; align-items:center; justify-content:center; font-size:12px; flex:0 0 auto}
+  .gate p.req{color:var(--ink-dim); font-size:13px; margin:0 0 13px}
+  .handles{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px}
+  .hchip{display:inline-flex; align-items:center; gap:7px; font-size:13px; font-weight:600; border:1px solid var(--edge-2); background:rgba(255,255,255,.04); border-radius:999px; padding:6px 12px}
+  .hchip .plat{color:var(--ink-faint); font-weight:500; font-size:11px}
+  .hchip .x{cursor:pointer; color:var(--ink-faint); font-weight:700; margin-left:2px}
+  .hchip .x:hover{color:var(--danger)}
+  .addrow{display:flex; gap:9px; flex-wrap:wrap}
+  .addrow select, .addrow input{font-family:var(--body); font-size:13px; color:var(--ink); background:rgba(255,255,255,.04); border:1px solid var(--edge-2); border-radius:10px; padding:8px 11px; min-width:0}
+  .addrow select{flex:0 0 130px} .addrow input{flex:1 1 160px}
+  .addrow input::placeholder{color:var(--ink-faint)}
+
+  .how{border:1px solid var(--edge); border-radius:16px; background:var(--bg-2); padding:18px; margin-top:18px}
+  .how h2{font-family:var(--display); font-weight:600; font-size:16px; margin:0 0 13px}
+  .steps{display:grid; grid-template-columns:repeat(3,1fr); gap:12px}
+  .step .num{font-family:var(--display); font-weight:700; font-size:13px; color:var(--blue); width:26px; height:26px; border-radius:8px; border:1px solid rgba(106,174,255,.3); background:rgba(106,174,255,.08); display:flex; align-items:center; justify-content:center; margin-bottom:9px}
+  .step b{font-size:13.5px; display:block; margin-bottom:2px}
+  .step p{margin:0; color:var(--ink-dim); font-size:12.5px}
+  .fine{color:var(--ink-faint); font-size:11.5px; line-height:1.55; margin:14px 0 0; padding-top:13px; border-top:1px solid var(--edge)}
+  .foot{text-align:center; color:var(--ink-faint); font-size:12px; margin-top:20px}
+  .foot a{color:var(--blue); font-weight:600}
+  .foot a:hover{text-decoration:underline}
+
+  /* states */
+  .center{min-height:60vh; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; gap:14px; padding:20px}
+  .spinner{width:34px; height:34px; border-radius:50%; border:3px solid rgba(255,255,255,.12); border-top-color:var(--blue); animation:spin .8s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .statecard{max-width:480px; border:1px solid var(--edge-2); border-radius:18px; background:linear-gradient(180deg,var(--panel),var(--bg-2)); padding:26px 24px}
+  .statecard h2{font-family:var(--display); font-weight:700; font-size:22px; margin:0 0 8px}
+  .statecard p{color:var(--ink-dim); margin:0 0 16px}
+  .enroll{border:1px solid var(--edge-2); border-radius:18px; background:linear-gradient(180deg,var(--panel),var(--bg-2)); padding:22px; max-width:620px; margin:0 auto}
+  .enroll h2{font-family:var(--display); font-weight:700; font-size:22px; margin:0 0 4px}
+  .enroll .lead{color:var(--ink-dim); margin:0 0 18px}
+  .field{margin-bottom:16px}
+  .field label{display:block; font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--ink-faint); margin-bottom:7px}
+  .field .codein{font-family:var(--display); font-weight:700; font-size:20px; letter-spacing:.12em; text-transform:uppercase}
+  .field input{width:100%; color:var(--ink); background:rgba(255,255,255,.04); border:1px solid var(--edge-2); border-radius:11px; padding:11px 13px}
+  .toast{position:fixed; left:50%; bottom:22px; transform:translateX(-50%) translateY(20px); background:var(--card-2); border:1px solid var(--edge-2); color:var(--ink); padding:11px 16px; border-radius:12px; font-size:13.5px; box-shadow:0 10px 30px rgba(0,0,0,.4); opacity:0; pointer-events:none; transition:.25s}
+  .toast.show{opacity:1; transform:translateX(-50%) translateY(0)}
+  .devbar{display:flex; align-items:center; gap:10px; flex-wrap:wrap; border:1px dashed var(--purple); background:rgba(179,136,255,.08); border-radius:12px; padding:10px 14px; font-size:13px; color:var(--ink-dim)}
+  .devbar b{color:var(--purple)}
+  .devbar .btn{height:34px; color:var(--ink)}
+
+  @media (max-width:560px){
+    .tiles{gap:9px} .tile{padding:12px 11px} .tile .n{font-size:24px}
+    .steps{grid-template-columns:1fr} .opts{grid-template-columns:repeat(3,1fr)}
+    .gt-head{flex-wrap:wrap} .gt-status{order:3; width:100%; flex-direction:row; justify-content:space-between; align-items:center; margin-top:2px}
+  }
+  @media (max-width:400px){ .opts{grid-template-columns:repeat(2,1fr)} }
+  @media (prefers-reduced-motion:reduce){ .barwide>i{transition:none} .gembadge.shine svg{animation:none} .spinner{animation-duration:1.6s} }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <linearGradient id="gm_b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F2C089"/><stop offset="1" stop-color="#B06A2C"/></linearGradient>
+  <linearGradient id="gm_g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE9A6"/><stop offset="1" stop-color="#E0A325"/></linearGradient>
+  <linearGradient id="gm_d" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EAFBFF"/><stop offset="1" stop-color="#7DE7FF"/></linearGradient>
+  <linearGradient id="gm_e" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C6F7DD"/><stop offset="1" stop-color="#2FBE86"/></linearGradient>
+  <linearGradient id="gm_a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E7D4FF"/><stop offset="1" stop-color="#9B6BFF"/></linearGradient>
+  <linearGradient id="bx1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7DE7FF"/><stop offset="1" stop-color="#6AAEFF"/></linearGradient>
+  <linearGradient id="bx2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C6A4FF"/><stop offset="1" stop-color="#8B5CFF"/></linearGradient>
+  <linearGradient id="bx3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B388FF"/><stop offset="1" stop-color="#7DE7FF"/></linearGradient>
+  <symbol id="s-gem-b" viewBox="0 0 48 48"><polygon points="24,5 38,16 24,43 10,16" fill="url(#gm_b)"/><polygon points="24,5 38,16 10,16" fill="rgba(255,255,255,.22)"/><line x1="24" y1="5" x2="24" y2="43" stroke="rgba(255,255,255,.32)"/><line x1="10" y1="16" x2="38" y2="16" stroke="rgba(255,255,255,.32)"/></symbol>
+  <symbol id="s-gem-g" viewBox="0 0 48 48"><polygon points="24,5 38,16 24,43 10,16" fill="url(#gm_g)"/><polygon points="24,5 38,16 10,16" fill="rgba(255,255,255,.26)"/><line x1="24" y1="5" x2="24" y2="43" stroke="rgba(255,255,255,.36)"/><line x1="10" y1="16" x2="38" y2="16" stroke="rgba(255,255,255,.36)"/></symbol>
+  <symbol id="s-gem-d" viewBox="0 0 48 48"><polygon points="24,5 38,16 24,43 10,16" fill="url(#gm_d)"/><polygon points="24,5 38,16 10,16" fill="rgba(255,255,255,.4)"/><line x1="24" y1="5" x2="24" y2="43" stroke="rgba(255,255,255,.55)"/><line x1="10" y1="16" x2="38" y2="16" stroke="rgba(255,255,255,.5)"/></symbol>
+  <symbol id="s-gem-e" viewBox="0 0 48 48"><polygon points="24,5 38,16 24,43 10,16" fill="url(#gm_e)"/><polygon points="24,5 38,16 10,16" fill="rgba(255,255,255,.28)"/><line x1="24" y1="5" x2="24" y2="43" stroke="rgba(255,255,255,.4)"/><line x1="10" y1="16" x2="38" y2="16" stroke="rgba(255,255,255,.4)"/></symbol>
+  <symbol id="s-gem-a" viewBox="0 0 48 48"><polygon points="24,5 38,16 24,43 10,16" fill="url(#gm_a)"/><polygon points="24,5 38,16 10,16" fill="rgba(255,255,255,.3)"/><line x1="24" y1="5" x2="24" y2="43" stroke="rgba(255,255,255,.42)"/><line x1="10" y1="16" x2="38" y2="16" stroke="rgba(255,255,255,.42)"/></symbol>
+  <symbol id="s-card" viewBox="0 0 80 54"><rect x="7" y="9" width="66" height="37" rx="6" fill="currentColor"/><rect x="7" y="9" width="66" height="37" rx="6" fill="none" stroke="rgba(255,255,255,.3)"/><rect x="14" y="17" width="13" height="10" rx="2" fill="#FFE39A"/><rect x="14" y="33" width="32" height="3.2" rx="1.6" fill="rgba(255,255,255,.7)"/><rect x="51" y="33" width="11" height="3.2" rx="1.6" fill="rgba(255,255,255,.45)"/></symbol>
+  <symbol id="s-booster" viewBox="0 0 80 54"><rect x="30" y="6" width="22" height="42" rx="4" fill="url(#bx1)"/><rect x="30" y="6" width="22" height="42" rx="4" fill="none" stroke="rgba(255,255,255,.4)"/><path d="M30 18 L52 12" stroke="rgba(255,255,255,.45)" stroke-width="1.8"/><circle cx="41" cy="30" r="7" fill="#0B0E14" opacity=".35"/><circle cx="41" cy="30" r="7" fill="none" stroke="#fff" stroke-width="1.5"/><line x1="34" y1="30" x2="48" y2="30" stroke="#fff" stroke-width="1.5"/><circle cx="41" cy="30" r="2" fill="#fff"/></symbol>
+  <symbol id="s-hobby" viewBox="0 0 80 54"><rect x="18" y="16" width="44" height="32" rx="5" fill="url(#bx2)"/><rect x="18" y="16" width="44" height="32" rx="5" fill="none" stroke="rgba(255,255,255,.38)"/><rect x="32" y="8" width="8" height="18" rx="2" fill="#F2F6FF" transform="rotate(-14 36 17)"/><rect x="38" y="7" width="8" height="18" rx="2" fill="#E6ECFF"/><rect x="44" y="8" width="8" height="18" rx="2" fill="#F2F6FF" transform="rotate(14 48 17)"/></symbol>
+  <symbol id="s-sneaker" viewBox="0 0 80 54"><path d="M8 38 Q8 31 18 30 L33 22 Q39 19 43 24 L49 31 L66 34 Q72 35 72 40 L72 41 Q72 44 68 44 L12 44 Q8 44 8 41 Z" fill="#E7EDF8"/><path d="M8 43 L72 43 L72 46 Q72 48 69 48 L11 48 Q8 48 8 46 Z" fill="#AEB9D0"/><path d="M34 25 L45 31" stroke="#6AAEFF" stroke-width="3" stroke-linecap="round"/></symbol>
+  <symbol id="s-coin" viewBox="0 0 80 54"><circle cx="40" cy="27" r="19" fill="currentColor"/><circle cx="40" cy="27" r="19" fill="none" stroke="rgba(255,255,255,.4)" stroke-width="1.5"/><circle cx="40" cy="27" r="13" fill="none" stroke="rgba(0,0,0,.18)" stroke-width="1.5"/><path d="M40 18 l2.4 5 5.4 .6 -4 3.7 1 5.4 -4.8 -2.7 -4.8 2.7 1 -5.4 -4 -3.7 5.4 -.6 z" fill="rgba(255,255,255,.75)"/></symbol>
+  <symbol id="s-slab" viewBox="0 0 80 54"><rect x="26" y="6" width="28" height="42" rx="3" fill="rgba(255,255,255,.14)" stroke="rgba(255,255,255,.4)"/><rect x="30" y="16" width="20" height="28" rx="2" fill="url(#bx3)"/><rect x="30" y="10" width="20" height="4.5" rx="1.5" fill="#F2F6FF"/></symbol>
+  <symbol id="s-premium" viewBox="0 0 80 54"><rect x="24" y="8" width="32" height="40" rx="5" fill="url(#bx3)"/><rect x="24" y="8" width="32" height="40" rx="5" fill="none" stroke="rgba(255,255,255,.5)"/><path d="M24 20 L56 13" stroke="rgba(255,255,255,.5)" stroke-width="2.2"/><path d="M40 24 l2.6 5.4 6 .8 -4.3 4.2 1 6 -5.3-2.8 -5.3 2.8 1-6 -4.3-4.2 6-.8 z" fill="#fff" opacity=".92"/></symbol>
+  <symbol id="s-gift" viewBox="0 0 80 54"><rect x="18" y="22" width="44" height="24" rx="4" fill="currentColor"/><rect x="36" y="22" width="8" height="24" fill="rgba(0,0,0,.18)"/><rect x="16" y="16" width="48" height="9" rx="3" fill="currentColor"/><rect x="36" y="16" width="8" height="9" fill="rgba(0,0,0,.18)"/><path d="M40 16 C33 6 24 11 40 16 C47 6 56 11 40 16" fill="rgba(255,255,255,.85)"/></symbol>
+</defs></svg>
+
+<div class="wrap">
+  <div class="topbar">
+    <div class="brand"><img class="brand-logo" src="/ryli-rewards-logo.png" alt="RYLI Rewards"></div>
+    <div class="topbar-right">
+      <span class="topbar-dev" id="topbar-dev" hidden>
+        <span class="topbar-dev__lbl">🧪 Dev</span>
+        <button id="devAdd" class="btn btn--ghost btn--xs">+ Signup</button>
+        <button id="devReset" class="btn btn--ghost btn--xs">Reset</button>
+      </span>
+      <span class="plan-pill" id="plan-pill" hidden>● RYLI Pro</span>
+    </div>
+  </div>
+  <div id="root">
+    <div class="center"><div class="spinner"></div><p style="color:var(--ink-faint)">Loading your rewards…</p></div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<div class="claim-modal" id="claimModal" hidden>
+  <div class="claim-backdrop" id="claimBackdrop"></div>
+  <div class="claim-card" role="dialog" aria-modal="true">
+    <div class="claim-amt" id="claimAmt">$0</div>
+    <p class="claim-sub">Pick the gift card you want — we'll email it after you cash out.</p>
+    <div class="claim-grid" id="claimGrid"></div>
+    <div class="claim-actions">
+      <button class="btn btn--grad" id="claimConfirm" disabled>Cash out</button>
+      <button class="btn btn--ghost" id="claimCancel">Keep climbing</button>
+    </div>
+    <p class="claim-fine">Cashing out resets your climb to $0 and starts a fresh one — your free months aren't affected.</p>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var P = new URLSearchParams(location.search);
+  var LICENSE = (P.get('license')||'').trim();
+  var INSTALL = (P.get('install')||'').trim();
+  var DEV = (P.get('dev')||'').trim();
+  var PRO = P.get('pro')==='1';
+  var root = document.getElementById('root');
+  function idParams(){ return 'license='+encodeURIComponent(LICENSE)+'&install='+encodeURIComponent(INSTALL)+'&dev='+encodeURIComponent(DEV); }
+  function idBody(extra){ return Object.assign({ license:LICENSE, install:INSTALL, dev:DEV }, extra||{}); }
+  var planPill = document.getElementById('plan-pill');
+  var toast = document.getElementById('toast');
+  var DATA = null;
+
+  // ----- reward option galleries (presentation; founder fulfills manually) ---
+  // The gift-card stores a host can cash out at (one list — the amount comes from
+  // how far they climbed, not from the store).
+  var STORES = [
+    {img:'/giftcards/amazon.png',name:'Amazon'},
+    {img:'/giftcards/topps.png',name:'Topps'},
+    {img:'/giftcards/tcgplayer.png',name:'TCGplayer'},
+    {img:'/giftcards/ebay.png',name:'eBay'},
+    {img:'/giftcards/daveadams.png',name:"Dave & Adam's"},
+    {img:'/giftcards/steelcity.png',name:'Steel City'},
+    {img:'/giftcards/pokemoncenter.png',name:'Pokémon Center'},
+    {img:'/giftcards/gamestop.png',name:'GameStop'},
+    {img:'/giftcards/stockx.png',name:'StockX'},
+    {img:'/giftcards/starbucks.png',name:'Starbucks'},
+    {img:'/giftcards/walmart.png',name:'Walmart'},
+    {img:'/giftcards/target.png',name:'Target'},
+    {img:'/giftcards/visa.png',name:'Visa'},
+    {img:'/giftcards/nike.png',name:'Nike'},
+    {img:'/giftcards/adidas.png',name:'adidas'},
+    {img:'/giftcards/footlocker.png',name:'Foot Locker'},
+    {img:'/giftcards/kith.png',name:'KITH'}
+  ];
+  var STORE_IMG = {}; STORES.forEach(function(s){ STORE_IMG[s.name]=s.img; });
+  var GEM = { bronze:'s-gem-b', gold:'s-gem-g', diamond:'s-gem-d' };
+  var GEM_COLOR = { bronze:'#E0A368', gold:'#FFCF70', diamond:'#7DE7FF' };
+  // Each climb rung gets its own gem + accent color so the ladder reads as a
+  // rising sequence of rarer gems ($25→$200), not two-of-each.
+  var RUNG_LOOK = [
+    { gem:'s-gem-b', color:'#E0A368' }, // $25  bronze
+    { gem:'s-gem-e', color:'#5BE3A6' }, // $50  emerald
+    { gem:'s-gem-g', color:'#FFCF70' }, // $100 gold
+    { gem:'s-gem-a', color:'#B388FF' }, // $150 amethyst
+    { gem:'s-gem-d', color:'#7DE7FF' }  // $200 diamond
+  ];
+  var selectedStore = STORES[0].name;
+  var stopRailAutoScroll = function(){}; // set by wireScrollers; called when the host takes control
+
+  // ----- helpers -------------------------------------------------------------
+  function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+  function showToast(msg){ toast.textContent=msg; toast.classList.add('show'); clearTimeout(showToast._t); showToast._t=setTimeout(function(){toast.classList.remove('show');},2600); }
+  function api(path, opts){
+    return fetch(path, Object.assign({headers:{'content-type':'application/json'}}, opts||{})).then(function(r){ return r.json().catch(function(){return {ok:false,reason:'bad_response'};}); });
+  }
+  function normCode(v){ return String(v||'').replace(/[^a-zA-Z0-9]/g,'').toUpperCase(); }
+  function copyText(text, btn){
+    var done=function(){ var o=btn.textContent; btn.textContent='Copied ✓'; setTimeout(function(){btn.textContent=o;},1400); };
+    try{ navigator.clipboard.writeText(text).then(done, function(){ sel(text); done(); }); }catch(e){ sel(text); done(); }
+  }
+  function sel(t){ try{ var r=document.createRange(), s=window.getSelection(), tmp=document.createElement('span'); tmp.textContent=t; document.body.appendChild(tmp); r.selectNodeContents(tmp); s.removeAllRanges(); s.addRange(r); document.execCommand&&document.execCommand('copy'); s.removeAllRanges(); document.body.removeChild(tmp);}catch(e){} }
+
+  // ----- views ---------------------------------------------------------------
+  function viewGate(){
+    root.innerHTML =
+      '<div class="center"><div class="statecard">'
+      + '<h2>RYLI Rewards</h2>'
+      + '<p>Rewards are for RYLI members. Open this from the RYLI app while your Pro membership is active, and your rewards dashboard shows up here.</p>'
+      + '<a class="btn btn--grad" href="https://ryli.app/#pricing" target="_blank" rel="noopener">Get RYLI Pro</a>'
+      + '</div></div>';
+  }
+
+  // A cash-value rung tile in the climb ladder.
+  function cashTileHtml(r, i, giftProgress, unlockedAmount, nextAmount){
+    var look = RUNG_LOOK[i] || { gem:GEM[r.gem]||'s-gem-b', color:GEM_COLOR[r.gem]||'#E0A368' };
+    var isNext = !r.unlocked && r.amount===nextAmount;
+    var cls = 'ctile' + (r.unlocked ? ' is-unlocked' : ' is-locked') + (isNext ? ' is-next' : '');
+    if (r.unlocked && r.amount===unlockedAmount) cls += ' is-current';
+    var need = Math.max(0, r.count - giftProgress);
+    var state = r.unlocked
+      ? '<span class="ctile__state">Cash out</span>'
+      : '<span class="ctile__state ctile__state--locked">'+need+' to go</span>';
+    return '<div class="'+cls+'" data-amount="'+r.amount+'" style="--gem:'+look.color+'"'+(r.unlocked?' role="button" tabindex="0"':'')+'>'
+      + '<svg class="ctile__gem" aria-hidden="true"><use href="#'+look.gem+'"/></svg>'
+      + '<div class="ctile__amt">$'+r.amount+'</div>'
+      + '<div class="ctile__req">'+r.count+' signups</div>'
+      + state + '</div>';
+  }
+  // Showcase tile for the auto-scrolling marquee (non-interactive).
+  function storeTileHtml(s){
+    return '<div class="opt opt--img opt--show">'
+      + '<img class="art art--img" src="'+s.img+'" alt="'+esc(s.name)+'" loading="lazy">'
+      + '<div class="ol">'+esc(s.name)+'</div></div>';
+  }
+  // Selectable tile for the claim modal's gift-card picker.
+  function pickTileHtml(s){
+    return '<div class="opt opt--img opt--pick" data-store="'+esc(s.name)+'" role="button" tabindex="0">'
+      + '<img class="art art--img" src="'+s.img+'" alt="'+esc(s.name)+'" loading="lazy">'
+      + '<div class="ol">'+esc(s.name)+'</div></div>';
+  }
+
+  // Horizontal option scroller — arrows appear only when the row overflows (>4 items).
+  function wireScrollers(){
+    root.querySelectorAll('.opts-wrap').forEach(function(wrap){
+      var track = wrap.querySelector('.opts-track');
+      var la = wrap.querySelector('.opts-arrow--left'), ra = wrap.querySelector('.opts-arrow--right');
+      if (!track) return;
+      var SPEED = 42, period = 0, dur = 30, phase = 0; // SPEED = px/sec
+      function measure(){
+        var kids = track.children, n = kids.length >> 1; // first tile of the duplicate copy
+        period = (n && kids[n]) ? kids[n].offsetLeft - kids[0].offsetLeft : 0;
+        if (period > 4){
+          dur = period / SPEED;
+          track.style.setProperty('--mq-shift', period + 'px');
+          track.style.setProperty('--mq-dur', dur.toFixed(2) + 's');
+        }
+      }
+      measure();
+      // layout can shift as lazy card images decode — recompute distance/pace
+      track.querySelectorAll('img').forEach(function(img){ img.addEventListener('load', measure); });
+      window.addEventListener('resize', measure);
+
+      // Hover-pause is pure CSS (.opts-wrap:hover). Arrows nudge the loop
+      // forward/back by seeking the animation's phase; a card pick freezes it.
+      if (la && ra){
+        la.hidden = false; ra.hidden = false;
+        function nudge(sec){ phase = (phase + sec) % (dur || 30); track.style.animationDelay = phase.toFixed(2) + 's'; }
+        ra.addEventListener('click', function(){ nudge(-(dur || 30) * 0.2); });
+        la.addEventListener('click', function(){ nudge((dur || 30) * 0.2); });
+      }
+      stopRailAutoScroll = function(){ track.classList.add('is-stopped'); };
+    });
+  }
+
+  function handlesHtml(handles, editable){
+    var chips = (handles||[]).map(function(h,i){
+      return '<span class="hchip" data-i="'+i+'">@'+esc(h.handle)+' <span class="plat">'+esc(h.platform)+'</span>'
+        + (editable && handles.length>1 ? ' <span class="x" data-remove="'+i+'">×</span>' : '') + '</span>';
+    }).join('');
+    return chips;
+  }
+
+  function viewBoard(d){
+    var b = d.bank, cfg = d.config;
+    planPill.hidden = false;
+    var confirmed = b.confirmed;
+    // color the "Reward unlocked" number to match the unlocked rung's tile color
+    var unlockedColor = 'var(--ink)';
+    for (var ci=0; ci<b.rungs.length; ci++){ if (b.unlockedAmount && b.rungs[ci].amount===b.unlockedAmount){ unlockedColor = (RUNG_LOOK[ci]||{}).color || unlockedColor; break; } }
+    var nextAmount = b.nextRung ? b.nextRung.amount : null;
+    var cashTiles = b.rungs.map(function(r,i){ return cashTileHtml(r, i, b.giftProgress, b.unlockedAmount, nextAmount); }).join('');
+    var storeTiles = STORES.map(function(s){ return storeTileHtml(s); }).join('');
+    var storeTilesLoop = storeTiles + storeTiles; // doubled so the rail marquee-loops seamlessly
+    var topCount = b.rungs.length ? b.rungs[b.rungs.length-1].count : 1;
+    var climbPct = Math.min(100, Math.round(b.giftProgress / topCount * 100));
+    var climbMsg = b.unlockedAmount
+      ? '🎉 <b>$'+b.unlockedAmount+'</b> ready — tap it above to cash out and pick your gift card'+(b.nextRung?', or keep climbing to <b>$'+b.nextRung.amount+'</b>':'')+'.'
+      : (b.nextRung ? '<b>'+b.nextRung.need+'</b> more paid signup'+(b.nextRung.need>1?'s':'')+' → unlock your first <b>$'+b.nextRung.amount+'</b> card.' : 'Keep sharing to start your climb.');
+    // engine pips
+    var inCycle = confirmed % cfg.freeMonthEvery;
+    var pips='';
+    for (var i=0;i<cfg.freeMonthEvery;i++) pips += '<span class="pip'+(i<inCycle?' on':'')+'"></span>';
+    var toNext = cfg.freeMonthEvery - inCycle; if (toNext===0) toNext=cfg.freeMonthEvery;
+    var html =
+      '<div class="intro"><h1>Refer &amp; earn <span class="hl">free months &amp; real product</span></h1>'
+      +   '<p>Share your code on stream — viewers get '+cfg.referralPercent+'% off their first month, and you climb the ladder.</p></div>'
+      + '<div class="board-top">'
+      +   '<section class="bt-engine">'
+      +     '<div class="bt-engine__head"><span class="engine__icon">🔁</span><b>Every '+cfg.freeMonthEvery+' subs = 1 free month</b><span class="engine__count">'+b.freeMonthsEarned+' earned</span></div>'
+      +     '<p>Always running, no cap — a free month lands on your bill for every '+cfg.freeMonthEvery+' paid signups, forever.</p>'
+      +     '<div class="pips">'+pips+'<small>'+(toNext===1?'1 more signup':toNext+' more signups')+' → your next free month</small></div>'
+      +   '</section>'
+      +   '<section class="bt-setup">'
+      +     '<div class="setup-top">'
+      +       '<div class="setup-code"><div class="cs-lbl">Your code</div>'
+      +         '<div class="cs-view" id="codeView"><span class="cs-code" id="codeVal">'+esc(d.code)+'</span></div>'
+      +         '<div class="code-edit" id="codeEdit" hidden><input id="codeInput" maxlength="24" autocomplete="off" spellcheck="false" value="'+esc(d.code)+'"><button class="btn btn--grad btn--sm" id="saveCode">Save</button></div>'
+      +         '<div class="code-help" id="codeHelp"></div></div>'
+      +       '<div class="setup-right"><div class="setup-share">Share link <code id="shareLink">'+esc(d.shareUrl)+'</code></div><button class="edit-btn" id="editCode">Edit</button></div>'
+      +     '</div>'
+      +     '<div class="setup-copy"><button class="btn btn--grad btn--sm" id="copyCode">Copy code</button><button class="btn btn--ghost btn--sm" id="copyLink">Copy link</button></div>'
+      +   '</section>'
+      + '</div>'
+
+      + '<div class="tiles">'
+      +   '<div class="tile"><span class="tile__ic"><svg viewBox="0 0 96 96" fill="none" role="img" aria-label="Confirmed signups"><defs><linearGradient id="csg" x1="15" y1="12" x2="82" y2="84" gradientUnits="userSpaceOnUse"><stop stop-color="#75E5FF"/><stop offset=".55" stop-color="#7DA6FF"/><stop offset="1" stop-color="#AD83FF"/></linearGradient></defs><circle cx="38" cy="30" r="12" stroke="url(#csg)" stroke-width="5"/><path d="M15 72v-6c0-11 9-19 23-19 8 0 14 2 18 7" stroke="url(#csg)" stroke-width="5" stroke-linecap="round"/><path d="M64 21c7 1 11 6 11 12s-4 11-10 12M65 51c10 1 16 8 16 17v4" stroke="url(#csg)" stroke-width="4" stroke-linecap="round"/><circle cx="67" cy="67" r="15" fill="#19263F" stroke="url(#csg)" stroke-width="4"/><path d="m59 67 5 5 10-11" stroke="#C7F7FF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div class="tile__txt"><div class="n">'+confirmed+'</div><div class="t">Confirmed signups</div></div></div>'
+      +   '<div class="tile"><span class="tile__ic"><svg viewBox="0 0 96 96" fill="none" role="img" aria-label="Free months earned"><defs><linearGradient id="fmg" x1="15" y1="12" x2="82" y2="84" gradientUnits="userSpaceOnUse"><stop stop-color="#75E5FF"/><stop offset=".55" stop-color="#7DA6FF"/><stop offset="1" stop-color="#AD83FF"/></linearGradient></defs><rect x="15" y="22" width="66" height="59" rx="11" stroke="url(#fmg)" stroke-width="5"/><path d="M16 40h64M32 14v16M64 14v16" stroke="url(#fmg)" stroke-width="5" stroke-linecap="round"/><path d="m48 49 4.5 9.5 10.5 1.5-7.5 7.3 1.8 10.3L48 72.7l-9.3 4.9 1.8-10.3L33 60l10.5-1.5z" fill="url(#fmg)"/></svg></span><div class="tile__txt"><div class="n">'+b.freeMonthsEarned+'</div><div class="t">Free months earned</div></div></div>'
+      +   '<div class="tile"><span class="tile__ic"><svg viewBox="0 0 96 96" fill="none" role="img" aria-label="Reward unlocked"><defs><linearGradient id="rug" x1="15" y1="12" x2="82" y2="84" gradientUnits="userSpaceOnUse"><stop stop-color="#75E5FF"/><stop offset=".55" stop-color="#7DA6FF"/><stop offset="1" stop-color="#AD83FF"/></linearGradient></defs><path d="M28 16h40v15c0 15-8 26-20 26S28 46 28 31V16Z" stroke="url(#rug)" stroke-width="5" stroke-linejoin="round"/><path d="M28 23H15v7c0 12 8 19 19 19M68 23h13v7c0 12-8 19-19 19M48 57v12M34 80h28M39 69h18" stroke="url(#rug)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="m48 26 3.8 7.7 8.5 1.2-6.1 6 1.4 8.4-7.6-4-7.6 4 1.4-8.4-6.1-6 8.5-1.2z" fill="#C4EFFF"/></svg></span><div class="tile__txt"><div class="n" style="color:'+unlockedColor+'">$'+b.unlockedAmount+'</div><div class="t">Bonus rewards unlocked</div></div></div>'
+      + '</div>'
+      + (b.pending>0 ? '<p style="color:var(--ink-faint);font-size:12.5px;margin:-6px 2px 0">'+b.pending+' signup'+(b.pending>1?'s':'')+' pending — each confirms after '+cfg.clawbackDays+' days so refunds don\'t count.</p>' : '')
+
+      + '<div class="rwcard">'
+      +   '<div class="section-h"><h2>Bonus Milestone Rewards</h2><p>Cash out any unlocked level, or keep climbing for a bigger card — it resets to $0 when you cash out. Free months keep going no matter what.</p></div>'
+      +   '<div class="climb">'
+      +     '<div class="climb-tiles">'+cashTiles+'</div>'
+      +     '<div class="climb-bar"><i style="width:'+climbPct+'%"></i></div>'
+      +     '<div class="climb-msg">'+climbMsg+'</div>'
+      +   '</div>'
+      + '</div>'
+      + '<div class="rwcard rwcard--rail">'
+      +   '<div class="section-h"><h2>Gift cards to cash out for</h2><p>Reach a level, then pick any of these when you cash out.</p></div>'
+      +   '<div class="opts-wrap"><button class="opts-arrow opts-arrow--left" type="button" aria-label="Scroll left" hidden>‹</button><div class="opts"><div class="opts-track" id="storeOpts">'+storeTilesLoop+'</div></div><button class="opts-arrow opts-arrow--right" type="button" aria-label="Scroll right" hidden>›</button></div>'
+      + '</div>'
+
+      + '<section class="how"><h2>How it works</h2><div class="steps">'
+      +   '<div class="step"><div class="num">1</div><b>Share your code</b><p>Say it on stream or drop your link in your bio.</p></div>'
+      +   '<div class="step"><div class="num">2</div><b>They subscribe</b><p>A viewer uses your code and pays their first month.</p></div>'
+      +   '<div class="step"><div class="num">3</div><b>You climb</b><p>Free months apply on their own; keep stacking signups toward a bigger gift card.</p></div>'
+      + '</div>'
+      + '<p class="fine">Only signups that complete a real first payment count, and each confirms after a short holding period so refunds don\'t count. Free-month rewards apply to your next bill automatically. Gift cards are delivered by email after you claim — claiming resets your climb to $0, and your free months are never affected. Reward amounts and stores may change. RYLI may adjust the program over time.</p>'
+      + '</section>'
+      + '<div class="foot">Questions? Find us in <a href="/community" target="_blank" rel="noopener">Help &amp; Community</a>.</div>';
+
+    root.innerHTML = html;
+    wireBoard(d);
+  }
+
+  function viewEnroll(d){
+    planPill.hidden = false;
+    root.innerHTML =
+      '<div class="enroll">'
+      + '<h2>Join RYLI Rewards</h2>'
+      + '<p class="lead">Get your own referral code. Viewers who subscribe with it get '+d.config.referralPercent+'% off their first month, and you earn free months plus real product as they add up.</p>'
+      + '<div class="field"><label>Pick your code</label>'
+      +   '<input id="enrollCode" class="codein" maxlength="24" autocomplete="off" spellcheck="false" placeholder="e.g. YOURNAME">'
+      +   '<div class="code-help" id="enrollCodeHelp">Letters &amp; numbers only, 3–24 characters.</div>'
+      + '</div>'
+      + '<div class="field"><label>Your platform handle (at least one)</label>'
+      +   '<div class="handles" id="enrollHandles"></div>'
+      +   '<div class="addrow">'
+      +     '<select id="enrollPlat"><option>Whatnot</option><option>TikTok</option><option>eBay Live</option><option>Instagram</option><option>Other</option></select>'
+      +     '<input id="enrollHandleInput" placeholder="your @handle">'
+      +     '<button class="btn btn--ghost btn--sm" id="enrollAddHandle">Add</button>'
+      +   '</div>'
+      + '</div>'
+      + '<button class="btn btn--grad" id="enrollJoin" disabled style="width:100%;height:48px">Join rewards</button>'
+      + '</div>';
+    wireEnroll(d);
+  }
+
+  // ----- wiring --------------------------------------------------------------
+  function wireBoard(d){
+    document.getElementById('copyCode').addEventListener('click', function(){ copyText(d.code, this); });
+    document.getElementById('copyLink').addEventListener('click', function(){ copyText(d.shareUrl, this); });
+
+    var view=document.getElementById('codeView'), edit=document.getElementById('codeEdit'), input=document.getElementById('codeInput'),
+        help=document.getElementById('codeHelp'), codeVal=document.getElementById('codeVal'), shareLink=document.getElementById('shareLink');
+    var checkTimer=null, lastCheck='';
+    function liveCheck(){
+      var v=normCode(input.value); input.value=v;
+      if (v.length<3){ help.className='code-help bad'; help.textContent='Too short — at least 3 letters/numbers.'; return; }
+      if (v===d.code){ help.className='code-help'; help.textContent='That\'s your current code.'; return; }
+      help.className='code-help'; help.textContent='Checking…';
+      clearTimeout(checkTimer); lastCheck=v;
+      checkTimer=setTimeout(function(){
+        api('/api/rewards/check-code?code='+encodeURIComponent(v)+'&'+idParams()).then(function(r){
+          if (input.value!==v) return;
+          if (r.available){ help.className='code-help ok'; help.textContent='"'+v+'" is available ✓'; }
+          else { help.className='code-help bad'; help.textContent= r.reason==='taken' ? '"'+v+'" is taken — try another.' : 'That code isn\'t allowed.'; }
+        });
+      },320);
+    }
+    document.getElementById('editCode').addEventListener('click', function(){ view.hidden=true; edit.hidden=false; input.focus(); input.select(); });
+    input.addEventListener('input', liveCheck);
+    document.getElementById('saveCode').addEventListener('click', function(){
+      var v=normCode(input.value);
+      if (v.length<3){ showToast('Code too short'); return; }
+      if (v===d.code){ view.hidden=false; edit.hidden=true; return; }
+      this.disabled=true;
+      api('/api/rewards/code',{method:'POST',body:JSON.stringify(idBody({code:v}))}).then(function(r){
+        document.getElementById('saveCode').disabled=false;
+        if (r.ok){ d.code=r.code; d.shareUrl=r.shareUrl; codeVal.textContent=r.code; shareLink.textContent=r.shareUrl; view.hidden=false; edit.hidden=true; help.className='code-help'; help.textContent='Saved ✓'; showToast('Code updated'); }
+        else { help.className='code-help bad'; help.textContent = r.reason==='taken'?'That code is taken.':'Could not save — try another.'; }
+      });
+    });
+
+    wireScrollers();
+
+    // tap an unlocked cash level to start cashing out (card is picked in the modal)
+    root.querySelectorAll('.ctile.is-unlocked').forEach(function(t){
+      function go(){ openClaim(+t.getAttribute('data-amount'), t.style.getPropertyValue('--gem').trim()); }
+      t.addEventListener('click', go);
+      t.addEventListener('keydown', function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); go(); } });
+    });
+
+
+    // dev-only: top-bar controls to simulate referrals (persist across renders,
+    // so use onclick — idempotent — instead of stacking addEventListener)
+    if (d.isDev){
+      var td=document.getElementById('topbar-dev'); if (td) td.hidden=false;
+      var da=document.getElementById('devAdd'), dr=document.getElementById('devReset');
+      // these buttons persist across re-renders now, so re-enable them each time
+      // (disabling during a request is only to stop a double-fire)
+      if (da){ da.disabled=false; da.onclick=function(){ da.disabled=true; api('/api/rewards/dev-sim',{method:'POST',body:JSON.stringify(idBody({action:'add'}))}).then(function(){ load(); }); }; }
+      if (dr){ dr.disabled=false; dr.onclick=function(){ dr.disabled=true; api('/api/rewards/dev-sim',{method:'POST',body:JSON.stringify(idBody({action:'reset'}))}).then(function(){ load(); }); }; }
+    }
+  }
+
+  function wireHandleEditor(handles, box, plat, input, addBtn, editable, onChange){
+    function render(){ box.innerHTML=handlesHtml(handles, editable); bindRemove(); }
+    function bindRemove(){ box.querySelectorAll('[data-remove]').forEach(function(x){ x.addEventListener('click', function(){ var i=+this.getAttribute('data-remove'); if (handles.length>1){ handles.splice(i,1); render(); onChange&&onChange(handles.slice()); } }); }); }
+    function add(){ var v=input.value.trim().replace(/^@+/,''); if(!v) return; handles.push({platform:plat.value, handle:v.slice(0,48)}); input.value=''; render(); onChange&&onChange(handles.slice()); }
+    addBtn.addEventListener('click', add);
+    input.addEventListener('keydown', function(e){ if(e.key==='Enter'){ e.preventDefault(); add(); } });
+    bindRemove();
+  }
+
+  function wireEnroll(d){
+    var handles=[];
+    var codeInput=document.getElementById('enrollCode'), codeHelp=document.getElementById('enrollCodeHelp'), joinBtn=document.getElementById('enrollJoin');
+    var codeOk=false, checkTimer=null;
+    function refresh(){ joinBtn.disabled = !(codeOk && handles.length>=1); }
+    codeInput.addEventListener('input', function(){
+      var v=normCode(codeInput.value); codeInput.value=v; codeOk=false; refresh();
+      if (v.length<3){ codeHelp.className='code-help bad'; codeHelp.textContent='Too short — at least 3 letters/numbers.'; return; }
+      codeHelp.className='code-help'; codeHelp.textContent='Checking…';
+      clearTimeout(checkTimer);
+      checkTimer=setTimeout(function(){
+        api('/api/rewards/check-code?code='+encodeURIComponent(v)+'&'+idParams()).then(function(r){
+          if (normCode(codeInput.value)!==v) return;
+          if (r.available){ codeOk=true; codeHelp.className='code-help ok'; codeHelp.textContent='"'+v+'" is available ✓'; }
+          else { codeOk=false; codeHelp.className='code-help bad'; codeHelp.textContent= r.reason==='taken'?'"'+v+'" is taken — try another.':'That code isn\'t allowed.'; }
+          refresh();
+        });
+      },320);
+    });
+    wireHandleEditor(handles, document.getElementById('enrollHandles'), document.getElementById('enrollPlat'),
+      document.getElementById('enrollHandleInput'), document.getElementById('enrollAddHandle'), true, function(){ refresh(); });
+    joinBtn.addEventListener('click', function(){
+      joinBtn.disabled=true; joinBtn.textContent='Joining…';
+      api('/api/rewards/enroll',{method:'POST',body:JSON.stringify(idBody({code:normCode(codeInput.value), handles:handles}))}).then(function(r){
+        if (r.ok){ DATA=Object.assign({enrolled:true, eligible:true}, r); viewBoard(DATA); showToast('You\'re in! 🎉'); }
+        else { joinBtn.disabled=false; joinBtn.textContent='Join rewards';
+          showToast(r.reason==='taken'?'That code is taken':(r.reason==='need_handle'?'Add at least one handle':'Could not join — try again')); }
+      });
+    });
+  }
+
+  // ----- claim modal (persistent in the DOM) --------------------------------
+  var claimModal=document.getElementById('claimModal'), claimAmt=document.getElementById('claimAmt'),
+      claimGrid=document.getElementById('claimGrid'), claimConfirm=document.getElementById('claimConfirm');
+  var claimAmount=0, claimStore=null;
+  // Flow: tap an unlocked value -> this opens with the card picker -> pick -> Cash out.
+  function openClaim(amount, color){
+    claimAmount=amount; claimStore=null;
+    claimAmt.textContent='$'+amount;
+    claimAmt.style.color = color || 'var(--ink)';
+    claimConfirm.disabled=true;
+    claimGrid.innerHTML = STORES.map(function(s){ return pickTileHtml(s); }).join('');
+    claimGrid.querySelectorAll('.opt--pick').forEach(function(opt){
+      function pick(){ claimStore=opt.getAttribute('data-store'); claimGrid.querySelectorAll('.opt--pick').forEach(function(o){ o.classList.toggle('is-sel', o===opt); }); claimConfirm.disabled=false; }
+      opt.addEventListener('click', pick);
+      opt.addEventListener('keydown', function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); pick(); } });
+    });
+    claimModal.hidden=false;
+  }
+  function closeClaim(){ claimModal.hidden=true; claimAmount=0; claimStore=null; }
+  document.getElementById('claimCancel').addEventListener('click', closeClaim);
+  document.getElementById('claimBackdrop').addEventListener('click', closeClaim);
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape' && !claimModal.hidden) closeClaim(); });
+  claimConfirm.addEventListener('click', function(){
+    if(!claimAmount || !claimStore) return;
+    var btn=this; btn.disabled=true;
+    var amt=claimAmount, st=claimStore;
+    api('/api/rewards/claim',{method:'POST',body:JSON.stringify(idBody({amount:amt, store:st}))}).then(function(r){
+      btn.disabled=false;
+      if(r&&r.ok){ closeClaim(); showToast('🎉 Cashed out! We\'ll email your $'+amt+' '+st+' card.'); load(); }
+      else { showToast(r&&r.reason==='not_unlocked'?'That level isn\'t unlocked yet.':'Could not cash out — try again.'); }
+    });
+  });
+
+  // ----- boot ----------------------------------------------------------------
+  function load(){
+    api('/api/rewards?'+idParams()+'&pro='+(PRO?'1':'0')).then(function(d){
+      if (!d || !d.ok){ viewGate(); return; }
+      DATA=d;
+      if (!d.eligible){ viewGate(); return; }
+      if (!d.enrolled){ viewEnroll(d); return; }
+      viewBoard(d);
+    }).catch(function(){
+      root.innerHTML='<div class="center"><div class="statecard"><h2>Hmm, that didn\'t load</h2><p>Couldn\'t reach the rewards service. Check your connection and try again.</p><button class="btn btn--grad" onclick="location.reload()">Retry</button></div></div>';
+    });
+  }
+  load();
+})();
+</script>
+</body>
+</html>

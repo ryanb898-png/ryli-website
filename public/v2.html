@@ -1,0 +1,1639 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<!-- OpenAI (ChatGPT) pixel -->
+<script>!function(w,d,s,u){if(w.oaiq)return;var q=function(){q.q.push(arguments)};q.q=[];w.oaiq=q;var j=d.createElement(s);j.async=1;j.src=u;var f=d.getElementsByTagName(s)[0];f.parentNode.insertBefore(j,f)}(window,document,"script","https://bzrcdn.openai.com/sdk/oaiq.min.js");oaiq("init",{pixelId:"StZb8h2pJ6Rucs163K6cM9",debug:false});</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<!-- STAGING PREVIEW of the homepage redesign. Kept out of search while under
+     review so it can't compete with the real index.html for ranking. When
+     approved, this file's <main> replaces index.html's and this meta comes off. -->
+<meta name="robots" content="noindex, nofollow" />
+<title>RYLI — OBS Overlay &amp; AI Co-Host for Whatnot, Breakers &amp; Streamers</title>
+<meta name="description" content="The OBS overlay &amp; AI co-host for Whatnot sellers and card breakers — live leaderboards, pro breaker boards, show automations, and a voice co-host. Runs with OBS on Twitch, YouTube, TikTok &amp; eBay Live." />
+<meta name="keywords" content="Whatnot overlay, OBS overlay, live selling software, card breaks, sports card breakers, breaker board, Whatnot seller tools, TikTok Shop Live, eBay Live, Fanatics Live, Twitch overlay, YouTube live selling, AI co-host, live auction overlay, stream overlay" />
+<link rel="canonical" href="https://ryli.app/" />
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="RYLI" />
+<meta property="og:title" content="RYLI — OBS Overlay &amp; AI Co-Host for Whatnot, Breakers &amp; Streamers" />
+<meta property="og:description" content="The OBS overlay &amp; AI co-host for Whatnot sellers and card breakers — live leaderboards, pro breaker boards, show automations, and a voice co-host. Runs with OBS on Twitch, YouTube, TikTok &amp; eBay Live." />
+<meta property="og:url" content="https://ryli.app/" />
+<meta property="og:image" content="https://ryli.app/assets/images/og-cover-v2.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="RYLI — the OBS overlay and AI voice co-host for live sellers and streamers" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="RYLI — OBS Overlay &amp; AI Co-Host for Whatnot, Breakers &amp; Streamers" />
+<meta name="twitter:description" content="The OBS overlay &amp; AI co-host for Whatnot sellers and card breakers — live leaderboards, pro breaker boards, show automations, and a voice co-host. Runs with OBS on Twitch, YouTube, TikTok &amp; eBay Live." />
+<meta name="twitter:image" content="https://ryli.app/assets/images/og-cover-v2.png" />
+
+<link rel="icon" type="image/x-icon" href="assets/favicon/favicon.ico" />
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon/favicon-32x32.png" />
+<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon/favicon-16x16.png" />
+<link rel="apple-touch-icon" href="assets/favicon/apple-touch-icon.png" />
+<link rel="manifest" href="assets/favicon/site.webmanifest" />
+<meta name="theme-color" content="#0D1117" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;700&family=Inter:wght@400;500;600;700;800&display=swap" />
+<link rel="stylesheet" href="styles.css" />
+<!-- Polar checkout embed — identical to production. -->
+<script src="https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.1/dist/embed.global.js" defer data-auto-init></script>
+
+<style>
+/* ======================================================================
+   FIXED-DEVICE HERO. A still iPhone (the real bezel PNG) whose screen runs a
+   looping, auto-playing feature demo; the floating callouts, the on-screen
+   moments and the caption all advance together on one shared timeline. Built
+   fresh under scoped .herodemo / .hd__ / .wn__ names so nothing here can touch
+   index.html or styles.css. The screen demo is a web STAND-IN for now — the
+   recorded RYLI-over-Runway footage drops into .hd__screen later as a <video>
+   and the same timeline re-times to its real beats.
+   ====================================================================== */
+.herodemo { position: relative; overflow: hidden; padding: 34px 0 40px; }
+.herodemo::before { content:""; position:absolute; inset:0; z-index:0; pointer-events:none;
+  background:
+    radial-gradient(42% 42% at 82% 16%, rgba(106,174,255,.22), transparent 70%),
+    radial-gradient(52% 46% at 10% 74%, rgba(179,136,255,.16), transparent 70%); }
+.herodemo::after { content:""; position:absolute; inset:0; z-index:0; pointer-events:none; opacity:.55;
+  background:
+    linear-gradient(74deg, transparent 47.6%, rgba(106,174,255,.12) 48.4%, transparent 49.2%),
+    linear-gradient(66deg, transparent 61%, rgba(125,231,255,.09) 61.7%, transparent 62.4%); }
+
+.hd__grid { position: relative; z-index: 2; max-width: 1500px; margin: 0 auto; padding: 0 18px;
+  display: grid; grid-template-columns: 1fr; gap: 10px; align-items: center; }
+
+/* ---------- left column (fixed brand + conversion anchors) ---------- */
+.hd__wordmark { display: inline-flex; align-items: baseline; font-family: var(--display); font-weight: 700;
+  font-size: clamp(30px, 8vw, 50px); line-height: 1; letter-spacing: 1px; }
+.hd__wordmark b { color: #fff; font-weight: 700; }
+.hd__wordmark i { font-style: normal; background: var(--gradient); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.hd__kicker { display:inline-flex; align-items:center; gap:9px; font-size:13px; font-weight:600; letter-spacing:.4px;
+  color: var(--ink-dim); padding:7px 14px 7px 11px; border:1px solid var(--line); border-radius:999px;
+  background: linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.01)); }
+.hd__kicker-dot { width:7px; height:7px; border-radius:50%; background: var(--gradient); box-shadow:0 0 10px rgba(106,174,255,.6); }
+
+/* ===== v2 redesigned sections ===== */
+.v2sec { padding: clamp(64px, 9vw, 120px) 0; position: relative; }
+.v2sec--tint { background: linear-gradient(180deg, rgba(106,174,255,.035), transparent 40%); }
+.v2eyebrow { display:inline-flex; align-items:center; gap:10px; font-size:12.5px; font-weight:700; letter-spacing:1.2px;
+  text-transform:uppercase; color: var(--ink-dim); margin-bottom:18px; }
+.v2eyebrow .icon-badge { width:30px; height:30px; font-size:15px; }
+.v2eyebrow .pro-chip { font-size:10px; letter-spacing:.6px; padding:3px 7px; border-radius:6px; color:#cbb8ff;
+  background: rgba(179,136,255,.14); border:1px solid rgba(179,136,255,.4); }
+/* app screenshot in a browser/app frame */
+.app-frame { border-radius: var(--radius-lg); overflow:hidden; border:1px solid var(--line); box-shadow: var(--shadow); background:#0b0f17; }
+.app-frame__bar { display:flex; align-items:center; gap:7px; padding:11px 15px; background: rgba(255,255,255,.035); border-bottom:1px solid var(--line); }
+.app-frame__bar > span { width:10px; height:10px; border-radius:50%; background: rgba(255,255,255,.16); }
+.app-frame__bar em { font-style:normal; font-size:12px; color: var(--ink-faint); margin-left:12px; letter-spacing:.3px; }
+.app-frame img { width:100%; height:auto; display:block; }
+.feature__media.app-frame { background:#0b0f17; }
+/* CTA cluster */
+.v2cta { margin-top:30px; display:flex; flex-direction:column; gap:11px; align-items:flex-start; }
+.v2cta__row { display:flex; gap:12px; flex-wrap:wrap; align-items:center; }
+.v2cta__sub { font-size:13px; color: var(--ink-faint); }
+.v2cta__ghost { font-size:14px; font-weight:600; color: var(--ink-dim); text-decoration:none; }
+.v2cta__ghost:hover { color: var(--ink); }
+/* floating stat chips */
+.v2chips { display:flex; gap:10px; flex-wrap:wrap; margin-top:22px; }
+.v2chip { display:flex; align-items:baseline; gap:7px; padding:9px 14px; border-radius:12px; border:1px solid var(--line);
+  background: rgba(255,255,255,.03); }
+.v2chip b { font-family: var(--display); font-size:19px; color:#fff; }
+.v2chip span { font-size:12px; color: var(--ink-faint); letter-spacing:.3px; }
+
+/* ===== feature carousel ===== */
+.sc2 { margin-top: 10px; }
+.sc2__stage { position:relative; }
+/* minimal nav: arrows + dots, with the autoplay progress riding the active dot */
+.sc2__nav { display:flex; align-items:center; justify-content:center; gap:16px; margin-top: 34px; }
+.sc2__dots { display:flex; align-items:center; gap:9px; }
+.sc2dot { -webkit-appearance:none; appearance:none; border:none; background:none; padding:8px 2px; margin:0; cursor:pointer; display:flex; align-items:center; }
+.sc2dot i { display:block; width:9px; height:9px; border-radius:50%; background: var(--line-hot); position:relative; overflow:hidden;
+  transition: width .35s var(--ease-out), border-radius .35s var(--ease-out), background .3s; }
+.sc2dot:hover i { background: var(--ink-faint); }
+.sc2dot.is-active i { width:40px; border-radius:5px; background: rgba(255,255,255,.14); }
+.sc2dot.is-active i::after { content:""; position:absolute; left:0; top:0; bottom:0; width:0; border-radius:5px; background: var(--gradient); }
+.sc2dot.is-active.run i::after { animation: sc2prog var(--sc2dur, 7000ms) linear forwards; }
+.sc2__dots.is-paused .sc2dot.is-active.run i::after { animation-play-state: paused; }
+@keyframes sc2prog { from { width:0; } to { width:100%; } }
+.sc2__arrow { -webkit-appearance:none; appearance:none; width:40px; height:40px; flex:0 0 auto; border-radius:50%; border:1px solid var(--line);
+  background: rgba(255,255,255,.03); color: var(--ink-dim); font-size:22px; line-height:1; cursor:pointer; display:flex; align-items:center; justify-content:center;
+  transition: border-color .25s, color .25s, background .25s; }
+.sc2__arrow:hover { border-color: var(--line-hot); color: var(--ink); background: rgba(255,255,255,.06); }
+/* mobile-only swipe affordance — pulsing chevrons on the active slide's media */
+.is-mobile-device .sc2panel__media { position: relative; }
+.sc2swipehint { position:absolute; inset:0; z-index:7; pointer-events:none; display:none; }
+.is-mobile-device .sc2panel.is-active .sc2swipehint { display:block; }
+.sc2swipehint__a { position:absolute; top:50%; width:34px; height:34px; border-radius:50%;
+  background:rgba(8,12,20,.52); border:1px solid rgba(255,255,255,.22); box-shadow:0 4px 14px rgba(0,0,0,.4);
+  -webkit-backdrop-filter:blur(3px); backdrop-filter:blur(3px);
+  color:#eaf6ff; font:700 22px/34px var(--body); text-align:center; transform:translateY(-50%); }
+.sc2swipehint__a--l { left:9px; animation:swipeNudgeL 1.6s ease-in-out infinite; }
+.sc2swipehint__a--r { right:9px; animation:swipeNudgeR 1.6s ease-in-out infinite; }
+@keyframes swipeNudgeL { 0%,100%{ transform:translateY(-50%) translateX(0); opacity:.5; } 50%{ transform:translateY(-50%) translateX(-4px); opacity:.95; } }
+@keyframes swipeNudgeR { 0%,100%{ transform:translateY(-50%) translateX(0); opacity:.5; } 50%{ transform:translateY(-50%) translateX(4px); opacity:.95; } }
+.sc2panel { display:grid; grid-template-columns: 1.35fr 1fr; gap: 42px; align-items:center; }
+.sc2panel:not(.is-active) { display:none; }
+.sc2panel.is-active { animation: sc2fade .45s var(--ease-out) both; }
+@keyframes sc2fade { from { opacity:0; transform: translateY(12px); } to { opacity:1; transform:none; } }
+.sc2panel__media img { width:100%; height:auto; display:block; }
+.sc2vid { width:100%; height:auto; display:block; background:#0b0f17; }
+
+/* ---- animated Insights demo ---- */
+.idemo { background:#0b0f17; }
+.idemo__body { padding: 22px 24px 24px; }
+.idemo__top { display:flex; align-items:flex-start; justify-content:space-between; gap:16px; }
+.idemo__eyebrow { font-size:11px; letter-spacing:1.4px; text-transform:uppercase; color: var(--ink-faint); font-weight:700; margin-bottom:8px; }
+.idemo__big { font-family: var(--display); font-weight:700; font-size: clamp(34px, 4.4vw, 52px); line-height:1;
+  background: var(--gradient); -webkit-background-clip:text; background-clip:text; color:transparent; }
+.idemo__sub { font-size:13px; color: var(--ink-dim); margin-top:8px; }
+.idemo__delta { font-size:13px; font-weight:700; color:#5df0c2; background: rgba(93,240,194,.12); border:1px solid rgba(93,240,194,.3);
+  padding:7px 11px; border-radius:10px; white-space:nowrap; }
+.idemo__delta span { color: var(--ink-faint); font-weight:500; display:block; font-size:10.5px; margin-top:2px; }
+.idemo__chart { width:100%; height: clamp(150px, 20vw, 210px); margin:18px 0 6px; display:block; overflow:visible; }
+.idemo__tiles { display:grid; grid-template-columns: repeat(4, 1fr); gap:12px; margin-top:18px; }
+.idemo__tile { background: rgba(255,255,255,.045); border:1px solid var(--line); border-radius:13px; padding:15px 14px 13px; text-align:left; }
+.idemo__tile b { font-family: var(--display); font-weight:700; font-size:25px; line-height:1; color:#fff; display:block; letter-spacing:.3px; white-space:nowrap; }
+.idemo__tile b .idemo__num { display:inline; font-size:inherit; font-family:inherit; color:inherit; -webkit-text-fill-color:currentColor; }
+.idemo__tile > span { display:block; font-size:12px; color: var(--ink-dim); letter-spacing:.2px; margin-top:8px; }
+
+/* ---- Recon poach-DM demo ---- */
+.rdemo__wrap { position:relative; aspect-ratio: 16 / 9; overflow:hidden; background:#07090f; }
+.rdemo__shot { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position: 50% 50%;
+  transform: scale(1.52); transform-origin: 50% 60%; }
+.rdemo__rowhi { position:absolute; z-index:2; border-radius:8px; pointer-events:none;
+  background: linear-gradient(90deg, rgba(106,174,255,.24), rgba(179,136,255,.10)); border:1px solid rgba(106,174,255,.55);
+  box-shadow:0 0 22px rgba(106,174,255,.3); opacity:0; transition: opacity .3s var(--ease-out); }
+.rdemo__rowhi.on { opacity:1; }
+.rdemo__ring { position:absolute; width:46px; height:46px; border-radius:50%; border:3px solid var(--cyan); z-index:4; pointer-events:none;
+  opacity:0; transform: translate(-50%,-50%) scale(.3); }
+.rdemo__ring.pulse { animation: rring .55s ease-out; }
+@keyframes rring { 0%{ opacity:.9; transform:translate(-50%,-50%) scale(.3);} 100%{ opacity:0; transform:translate(-50%,-50%) scale(1.6);} }
+.rdemo__cursor { position:absolute; width:26px; height:34px; z-index:5; pointer-events:none; opacity:0;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='34' viewBox='0 0 26 34'%3E%3Cpath d='M3 1 L3 25 L9 19 L13 29 L17 27 L13 18 L22 18 Z' fill='white' stroke='%230b0f18' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center/contain;
+  filter: drop-shadow(0 2px 3px rgba(0,0,0,.6));
+  transition: left .75s cubic-bezier(.4,0,.2,1), top .75s cubic-bezier(.4,0,.2,1), opacity .3s, transform .12s; }
+.rdemo__cursor.in { opacity:1; }
+.rdemo__cursor.press { transform: scale(.85); }
+.rdemo__dm { position:absolute; right:3.5%; bottom:5%; width:64%; max-width:360px; z-index:6;
+  background: linear-gradient(180deg, rgba(22,30,48,.98), rgba(10,15,26,.99)); border:1px solid var(--line-hot);
+  border-radius:14px; padding:14px 15px; box-shadow:0 22px 54px rgba(0,0,0,.6);
+  opacity:0; transform: translateY(16px) scale(.98); transition: opacity .45s var(--ease-out), transform .45s var(--ease-out); }
+.rdemo__dm.in { opacity:1; transform:none; }
+.rdemo__dm-head { display:flex; align-items:center; gap:10px; }
+.rdemo__ava { width:36px; height:36px; border-radius:50%; flex:0 0 auto; display:flex; align-items:center; justify-content:center;
+  font-family:var(--display); font-weight:700; color:#fff; background: linear-gradient(135deg,#6AAEFF,#B388FF); }
+.rdemo__who b { font-size:14px; color:#fff; display:block; line-height:1.1; }
+.rdemo__who em { font-style:normal; font-size:11px; color:var(--ink-faint); }
+.rdemo__dm-msg { margin:12px 0 13px; font-size:13px; line-height:1.45; color:var(--ink); min-height:54px; }
+.rdemo__caret { display:inline-block; width:2px; height:14px; background:var(--cyan); margin-left:1px; vertical-align:-2px; animation: rblink 1s steps(1) infinite; }
+@keyframes rblink { 50% { opacity:0; } }
+.rdemo__send { font:700 12.5px/1 var(--body); color:#fff; border:none; border-radius:9px; padding:10px 15px;
+  background: var(--gradient); cursor:default; transition: transform .2s; }
+.rdemo__send.sent { background: rgba(93,240,194,.16); color:#5df0c2; box-shadow: inset 0 0 0 1px rgba(93,240,194,.4); }
+
+/* ---- Automated-tasks demo ---- */
+.adem__wrap { padding: 22px 24px 24px; }
+.adem__ryli { display:flex; align-items:center; gap:13px; padding-bottom:16px; border-bottom:1px solid var(--line); margin-bottom:16px; }
+.adem__orb { width:44px; height:44px; border-radius:50%; flex:0 0 auto;
+  background: radial-gradient(circle at 34% 30%, #cdecff, #6AAEFF 48%, #B388FF); animation: adorb 2.4s ease-in-out infinite; }
+@keyframes adorb { 0%,100%{ box-shadow:0 0 0 0 rgba(106,174,255,.5);} 50%{ box-shadow:0 0 0 11px rgba(106,174,255,0);} }
+.adem__who b { font-family:var(--display); font-size:18px; color:#fff; display:block; line-height:1.1; }
+.adem__who em { font-style:normal; font-size:12px; color:var(--ink-faint); }
+.adem__wave { margin-left:auto; display:flex; align-items:center; gap:3px; height:24px; }
+.adem__wave i { width:3px; height:7px; border-radius:2px; background: var(--cyan); animation: adwave 1s ease-in-out infinite; }
+.adem__wave i:nth-child(2){animation-delay:.12s} .adem__wave i:nth-child(3){animation-delay:.24s}
+.adem__wave i:nth-child(4){animation-delay:.36s} .adem__wave i:nth-child(5){animation-delay:.18s} .adem__wave i:nth-child(6){animation-delay:.3s}
+@keyframes adwave { 0%,100%{height:6px} 50%{height:22px} }
+.adem__feed { position:relative; height:252px; overflow:hidden; -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 7%, #000 92%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0, #000 7%, #000 92%, transparent 100%); }
+.adem__feed-inner { display:flex; flex-direction:column; gap:10px; transition: transform .55s var(--ease-out); }
+.adem__job { display:flex; align-items:center; gap:12px; background: rgba(255,255,255,.03); border:1px solid var(--line);
+  border-radius:12px; padding:12px 14px; opacity:0; transform: translateX(-12px); transition: opacity .4s var(--ease-out), transform .4s var(--ease-out); }
+.adem__job.show { opacity:1; transform:none; }
+.adem__ic { width:36px; height:36px; border-radius:9px; flex:0 0 auto; display:flex; align-items:center; justify-content:center; font-size:17px;
+  background: rgba(106,174,255,.14); border:1px solid rgba(106,174,255,.3); }
+.adem__txt b { font-size:13.5px; color:#fff; display:block; line-height:1.15; }
+.adem__txt em { font-style:normal; font-size:12px; color:var(--ink-dim); }
+.adem__chk { margin-left:auto; width:25px; height:25px; border-radius:50%; flex:0 0 auto; display:flex; align-items:center; justify-content:center;
+  font-size:13px; color:#5df0c2; background: rgba(93,240,194,.14); border:1px solid rgba(93,240,194,.38);
+  opacity:0; transform: scale(.4); transition: opacity .3s var(--ease-out), transform .3s var(--ease-out); }
+.adem__job.done .adem__chk { opacity:1; transform:none; }
+.sc2panel__copy h3 { font-family: var(--display); font-size: clamp(23px, 2.6vw, 32px); line-height:1.08; margin-bottom:14px; }
+.sc2panel__copy .desc { margin-bottom: 18px; max-width:46ch; }
+.sc2__cta { margin-top: 46px; display:flex; gap:18px; align-items:center; justify-content:center; flex-wrap:wrap; }
+@media (max-width: 900px){
+  .sc2panel { grid-template-columns: 1fr; gap: 26px; }
+  .sc2panel__copy { order: 2; }
+  .sc2tab { padding:10px 13px 12px; }
+  .sc2tab__txt em { display:none; }
+}
+@media (max-width: 580px){
+  .idemo__tiles { grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top:14px; }
+  .idemo__tile { padding:13px 13px 12px; }
+  .idemo__tile b { font-size:23px; }
+}
+
+
+/* ===== showcase: FREE badge + stage for overlay recordings ===== */
+.v2eyebrow .free-chip { font-size:10px; letter-spacing:.6px; padding:3px 7px; border-radius:6px; color:#9fe9ff;
+  background: rgba(125,231,255,.12); border:1px solid rgba(125,231,255,.42); }
+.sc2stage { position:relative; border-radius: var(--radius-lg); overflow:hidden; border:1px solid var(--line);
+  background: radial-gradient(130% 120% at 50% 0%, rgba(106,174,255,.09), #0a0e16 62%); box-shadow: var(--shadow);
+  aspect-ratio: 16/10; display:flex; align-items:center; justify-content:center; }
+.sc2stage__bg { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:.45; }
+.sc2vid--bare { width:90%; height:auto; background:none; filter: drop-shadow(0 18px 40px rgba(0,0,0,.5)); }
+.sc2vid--overlay { position:relative; z-index:2; width:84%; height:auto; background:none; filter: drop-shadow(0 20px 44px rgba(0,0,0,.6)); }
+.sc2stage--breaker::after { content:""; position:absolute; inset:0; z-index:1;
+  background: linear-gradient(180deg, rgba(10,14,22,.3), rgba(10,14,22,.66)); }
+
+/* ===== ThermalFlow scene: a monitor wired to the printer; a sale lands -> a label prints ===== */
+.tfscene { position:relative; border-radius: var(--radius-lg); overflow:hidden; border:1px solid var(--line);
+  background: radial-gradient(135% 125% at 32% 2%, rgba(106,174,255,.11), #090d15 64%); box-shadow: var(--shadow); aspect-ratio: 16/10; }
+.tfscene__inner { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; gap:3%; padding:8% 6%; }
+.tfmon { position:relative; width:52%; max-width:420px; }
+.tfmon__screen { position:relative; border-radius:10px; overflow:hidden; background: linear-gradient(162deg,#13203a,#0a0f1a);
+  border:1px solid rgba(255,255,255,.1); box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 16px 32px rgba(0,0,0,.5); aspect-ratio: 16/11; }
+.tfmon__bar { display:flex; align-items:center; gap:8px; padding:9px 12px; font:700 11px/1 var(--body); color: var(--ink-dim);
+  border-bottom:1px solid rgba(255,255,255,.07); background: rgba(255,255,255,.02); }
+.tfmon__orb { width:13px; height:13px; border-radius:50%; flex:0 0 auto; background: radial-gradient(circle at 34% 30%, #cdecff, #6AAEFF 50%, #B388FF); }
+.tfmon__bar > span { flex:1; }
+.tfmon__live { color:#ff6b6b; font-size:9px; letter-spacing:.5px; }
+.tfmon__sale { position:relative; padding:14px 16px 16px; }
+.tfmon__lot { font:700 10.5px/1 var(--body); letter-spacing:1px; text-transform:uppercase; color: var(--ink-faint); }
+.tfmon__lot b { color: var(--cyan); }
+.tfmon__item { font:600 13px/1.3 var(--body); color: var(--ink); margin:7px 0 13px; min-height:17px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.tfmon__row { display:flex; align-items:baseline; justify-content:space-between; gap:10px; }
+.tfmon__buyer { font:700 15px/1 var(--display); color:#fff; letter-spacing:.3px; }
+.tfmon__price { font:800 27px/1 var(--display); background: var(--gradient); -webkit-background-clip:text; background-clip:text; color:transparent; }
+.tfmon__sold { position:absolute; top:11px; right:14px; font:800 12px/1 var(--display); letter-spacing:1.4px; color:#06281d;
+  background:#5df0c2; padding:5px 9px; border-radius:7px; transform: rotate(7deg) scale(.5); opacity:0; }
+.tfmon.is-sold .tfmon__sold { animation: tfsold .55s var(--ease-out) forwards; }
+@keyframes tfsold { 0%{opacity:0; transform:rotate(13deg) scale(.4);} 55%{opacity:1; transform:rotate(7deg) scale(1.12);} 100%{opacity:1; transform:rotate(7deg) scale(1);} }
+.tfmon__neck { width:16px; height:16px; margin:-1px auto 0; background: linear-gradient(180deg,#273044,#141a26); }
+.tfmon__foot { width:46%; height:8px; margin:0 auto; border-radius:0 0 7px 7px; background: linear-gradient(180deg,#2a3346,#10151e); box-shadow:0 10px 18px rgba(0,0,0,.4); }
+.tfscene__cable { position:absolute; left:46%; top:46%; width:22%; height:auto; z-index:1; overflow:visible; }
+.tfscene__cable-base { fill:none; stroke: rgba(125,231,255,.32); stroke-width:3; stroke-linecap:round; }
+.tfscene__cable-pulse { fill:none; stroke:#cfeeff; stroke-width:4; stroke-linecap:round; filter:url(#tfcGlow); opacity:0; }
+.tfscene__printer { position:relative; z-index:2; align-self:center; }
+.tfscene__printer .tf { transform: scale(.92); transform-origin: center; filter: drop-shadow(0 18px 24px rgba(0,0,0,.55)); }
+.tfscene__printer .tf::after { opacity:.8; }
+
+/* ===== Themes & face cam: a jumbotron that cycles through the real theme palettes ===== */
+.sc2stage--themes { align-items:stretch; }
+.thd { width:100%; display:flex; flex-direction:column; justify-content:center; gap:18px; padding:7% 9%; }
+.thd__jumbo { position:relative; border-radius:14px; overflow:hidden; border:2px solid var(--thc,#6AAEFF);
+  background: linear-gradient(180deg, rgba(10,14,22,.55), rgba(8,11,18,.92)); box-shadow: 0 0 30px var(--thglow, rgba(106,174,255,.35));
+  transition: border-color .7s var(--ease-out), box-shadow .7s var(--ease-out); display:flex; align-items:center; gap:16px; padding:16px 20px; }
+.thd__cam { width:20%; min-width:72px; aspect-ratio:4/3; border-radius:10px; flex:0 0 auto; position:relative; overflow:hidden;
+  background: linear-gradient(135deg,#2a3348,#11161f); border:1px solid rgba(255,255,255,.12); }
+.thd__cam-dot { position:absolute; left:8px; top:8px; width:7px; height:7px; border-radius:50%; background:#ff4d4d; box-shadow:0 0 6px #ff4d4d; }
+.thd__cam::after { content:"YOUR CAM"; position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+  font:700 8.5px/1 var(--body); letter-spacing:1px; color: var(--ink-faint); }
+.thd__hud { flex:1; min-width:0; }
+.thd__hud-top { display:flex; align-items:baseline; gap:9px; flex-wrap:wrap; }
+.thd__crown { font-size:17px; }
+.thd__amt { font:800 clamp(24px,3.2vw,34px)/1 var(--display); color: var(--thc,#6AAEFF); transition: color .7s; }
+.thd__user { font:600 12px/1 var(--body); color: var(--ink-dim); }
+.thd__hud-bar { margin-top:11px; height:8px; border-radius:5px; background: rgba(255,255,255,.08); overflow:hidden; }
+.thd__hud-bar i { display:block; height:100%; width:66%; border-radius:5px; background: linear-gradient(90deg, var(--thc,#6AAEFF), var(--thc2,#B388FF)); transition: background .7s; }
+.thd__swatches { display:flex; gap:8px; justify-content:center; flex-wrap:wrap; }
+.thd__sw { -webkit-appearance:none; appearance:none; border:1px solid var(--line); background: rgba(255,255,255,.03); border-radius:10px;
+  padding:7px 9px 8px; cursor:default; display:flex; flex-direction:column; align-items:center; gap:6px; transition: border-color .3s, transform .3s, background .3s; }
+.thd__sw::before { content:""; width:26px; height:7px; border-radius:4px; background: linear-gradient(90deg, var(--c1), var(--c2)); }
+.thd__sw span { font:700 9.5px/1 var(--body); color: var(--ink-faint); }
+.thd__sw.is-active { border-color: var(--line-hot); transform: translateY(-2px); background: rgba(106,174,255,.09); }
+.thd__sw.is-active span { color: var(--ink); }
+
+/* mobile: stack the ThermalFlow monitor above the printer so the screen reads clearly */
+@media (max-width: 760px){
+  .tfscene { aspect-ratio: auto; }
+  .tfscene__inner { position:static; flex-direction:column; align-items:center; gap:16px; padding:24px 16px; }
+  .tfmon { width:88%; max-width:340px; }
+  .tfmon__item { font-size:12.5px; white-space:normal; }
+  .tfscene__cable { display:none; }
+  .tfscene__printer .tf { transform: scale(.8); transform-origin:center top; }
+}
+
+/* ===== Reactive overlay: the real jumbotron clip, recolored, with the host face cam ===== */
+.sc2stage--overlay { align-items:center; }
+.rov2 { width:100%; display:flex; flex-direction:column; justify-content:center; gap:20px; padding:6% 7%; }
+.rov2__frame { position:relative; display:flex; justify-content:center; }
+.rov2__jt { position:relative; width:88%; border-radius:14px; overflow:hidden; box-shadow:0 18px 50px rgba(0,0,0,.5); }
+.rov2__vid { width:100%; height:auto; display:block; background:#05070c; transition: filter .7s var(--ease-out); }
+.rov2__swatches { display:flex; gap:9px; justify-content:center; flex-wrap:wrap; }
+.rov2__sw { -webkit-appearance:none; appearance:none; border:1px solid var(--line); background: rgba(255,255,255,.03); border-radius:10px; padding:7px 11px 8px; cursor:default; display:inline-flex; align-items:center; gap:7px; font:700 11px/1 var(--body); color: var(--ink-faint); transition: border-color .3s, transform .3s, background .3s, color .3s; }
+.rov2__sw i { width:22px; height:9px; border-radius:4px; background: linear-gradient(90deg, var(--c1), var(--c2)); flex:0 0 auto; }
+.rov2__sw.is-active { border-color: var(--line-hot); transform: translateY(-2px); background: rgba(106,174,255,.09); color: var(--ink); }
+
+/* ===== Talk to Ryli: a hands-free voice Q&A ===== */
+.sc2stage--voice { align-items:center; }
+.vq { width:100%; display:flex; flex-direction:column; gap:16px; padding:8% 9%; }
+.vq__q { align-self:flex-end; max-width:80%; background: rgba(106,174,255,.14); border:1px solid rgba(106,174,255,.32);
+  border-radius:15px 15px 4px 15px; padding:12px 15px; font:600 14px/1.4 var(--body); color:#fff; min-height:22px; }
+.vq__cursor { color: var(--cyan); animation: rblink 1s steps(1) infinite; }
+.vq__q.done .vq__cursor { display:none; }
+.vq__ryli { display:flex; gap:12px; align-items:flex-start; opacity:0; transform: translateY(8px); transition: opacity .4s, transform .4s; }
+.vq__ryli.in { opacity:1; transform:none; }
+.vq__orb { width:40px; height:40px; border-radius:50%; flex:0 0 auto; background: radial-gradient(circle at 34% 30%, #cdecff, #6AAEFF 48%, #B388FF); }
+.vq__ryli.in .vq__orb { animation: adorb 1.8s ease-in-out infinite; }
+.vq__a { background: linear-gradient(180deg, rgba(22,30,48,.92), rgba(10,15,26,.96)); border:1px solid var(--line-hot);
+  border-radius:4px 15px 15px 15px; padding:12px 15px; max-width:84%; }
+.vq__a b { font:700 12px/1 var(--display); color: var(--cyan); display:block; margin-bottom:6px; }
+.vq__a-txt { font:500 14px/1.45 var(--body); color: var(--ink); }
+.vq__a-txt strong { color:#fff; }
+.vq__wave { display:flex; align-items:center; gap:3px; height:16px; margin-top:11px; }
+.vq__wave i { width:3px; height:6px; border-radius:2px; background: var(--cyan); }
+.vq__ryli.in .vq__wave i { animation: adwave 1s ease-in-out infinite; }
+.vq__wave i:nth-child(2){animation-delay:.1s} .vq__wave i:nth-child(3){animation-delay:.2s} .vq__wave i:nth-child(4){animation-delay:.32s}
+.vq__wave i:nth-child(5){animation-delay:.16s} .vq__wave i:nth-child(6){animation-delay:.26s} .vq__wave i:nth-child(7){animation-delay:.38s}
+
+/* ---- Everything RYLI does (best-sellers grid) ---- */
+.caps-grid { display:grid; grid-template-columns: repeat(3, 1fr); gap:18px; margin-top:6px; }
+.cap { display:flex; gap:15px; align-items:flex-start; padding:22px 22px 24px; border-radius:var(--radius-lg);
+  background: linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.012)); border:1px solid var(--line);
+  transition: transform var(--dur-2) var(--ease-out), border-color var(--dur-2), box-shadow var(--dur-2); }
+.cap:hover { transform: translateY(-4px); border-color: var(--line-hot); box-shadow: var(--lift); }
+.cap__ic { flex:0 0 auto; width:46px; height:46px; border-radius:13px; display:flex; align-items:center; justify-content:center; font-size:22px;
+  background: rgba(106,174,255,.12); border:1px solid rgba(106,174,255,.28); }
+.cap__body h3 { font-family:var(--display); font-size:21px; font-weight:700; color:#fff; margin:3px 0 7px; line-height:1.08; letter-spacing:.2px; display:flex; align-items:center; gap:9px; flex-wrap:wrap; }
+.cap__body p { font-size:13.5px; line-height:1.52; color:var(--ink-dim); margin:0; }
+.cap__tag { font:800 10px/1 var(--body); letter-spacing:.8px; padding:4px 7px 3px; border-radius:6px; color:var(--purple); background:rgba(179,136,255,.14); border:1px solid rgba(179,136,255,.32); }
+.cap__tag--free { color:var(--cyan); background:rgba(125,231,255,.1); border-color:rgba(125,231,255,.3); }
+@media (max-width: 900px){ .caps-grid { grid-template-columns: repeat(2, 1fr); gap:14px; } }
+@media (max-width: 560px){ .caps-grid { grid-template-columns: 1fr; gap:12px; } }
+.final-cta__row { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-top:4px; }
+.hd__h1 { font-family: var(--display); font-weight: 700; line-height: .96; letter-spacing: .5px;
+  font-size: clamp(40px, 8.4vw, 74px); margin-top: 14px; }
+.hd__h1 i { font-style: normal; background: var(--gradient); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.hd__lede { color: var(--ink-dim); font-size: clamp(15px, 2.1vw, 18px); line-height: 1.5; margin-top: 16px; max-width: 30em; }
+.hd__ctas { margin-top: 22px; display: flex; gap: 12px; flex-wrap: wrap; align-items:center; }
+.hd__ctas .btn-primary { font-size: 16px; padding: 16px 30px; }
+/* Pro = the encouraged choice: bigger, glowing */
+.hd__cta-pro { box-shadow: 0 12px 34px rgba(106,174,255,0.42); }
+.hd__cta-pro:hover { box-shadow: 0 18px 46px rgba(106,174,255,0.55); }
+/* Download = present but quieter than Pro */
+.hd__ctas .btn-dl { font-size: 14px; padding: 13px 20px; }
+.btn-dl { background: rgba(255,255,255,0.02); border:1px solid var(--line); color: var(--ink-dim); }
+.btn-dl:hover { border-color: var(--line-hot); background: rgba(255,255,255,0.05); color: var(--ink); }
+.winmark { width:15px; height:15px; flex:0 0 auto; }
+.hd__ctanote { margin-top: 14px; font-size: 13px; line-height: 1.5; color: var(--ink-faint); max-width: 34em; }
+.hd__ctanote b { color: var(--ink-dim); font-weight: 700; }
+.final-cta__row .btn-primary { font-size: 16px; padding: 16px 30px; }
+.final-cta__row .btn-dl { font-size: 14px; padding: 13px 22px; }
+.final-cta__note { margin-top: 14px; font-size: 13px; line-height: 1.5; color: var(--ink-faint); }
+
+/* ---------- Pricing: make Pro the obvious destination ---------- */
+#pricing .price-card.pro {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 1.5px rgba(106,174,255,0.55), 0 26px 64px rgba(106,174,255,0.24);
+  background:
+    radial-gradient(140% 90% at 50% -15%, rgba(106,174,255,0.12), transparent 62%),
+    rgba(255,255,255,0.028);
+  transform: translateY(-8px);
+}
+#pricing .price-card.pro .tier-label { color: var(--blue); }
+#pricing .pro-oneliner { color:#fff; font-size:15.5px; font-weight:600; line-height:1.45; margin:16px 0 2px; }
+#pricing .pro-lead { color: var(--ink-dim); font-size:13px; font-weight:700; letter-spacing:.3px; text-transform:uppercase; margin:16px 0 0; }
+#pricing .price-card.pro .checklist { margin-top:12px; }
+#pricing .price-card.pro .checklist li strong { color:#fff; font-weight:700; }
+#pricing .price-card.pro .btn-primary { font-size:16px; box-shadow:0 14px 40px rgba(106,174,255,0.45); }
+#pricing .price-card.pro .btn-primary:hover { box-shadow:0 18px 52px rgba(106,174,255,0.6); }
+/* Free: still useful, but clearly the lighter "get started" option */
+#pricing .price-card:not(.pro) { opacity:.9; }
+#pricing .price-card:not(.pro) h3 { color: var(--ink-dim); }
+#pricing .price-card:not(.pro) .amount { font-size:38px; color: var(--ink-dim); }
+#pricing .price-card:not(.pro) .checklist { gap:9px; margin-top:16px; }
+#pricing .price-card:not(.pro) .checklist li { font-size:13.5px; }
+#pricing .price-card:not(.pro) .btn-outline { background:transparent; border-color:var(--line); color:var(--ink-dim); font-size:14px; padding:13px 22px; font-weight:600; }
+#pricing .price-card:not(.pro) .btn-outline:hover { color:var(--ink); border-color:var(--line-hot); }
+#pricing .price-card:not(.pro) .btn-outline .winmark { opacity:.75; }
+@media (max-width: 760px){ #pricing .price-card.pro { transform:none; } }
+
+/* ---------- Live in under 5 minutes: connected step flow ---------- */
+#how-it-works .setup-flow { display:grid; grid-template-columns:repeat(4,1fr); gap:0; max-width:1000px; margin:8px auto 0; }
+#how-it-works .setup-step { position:relative; text-align:center; padding:0 16px; }
+#how-it-works .setup-step:not(:last-child)::after {
+  content:""; position:absolute; top:28px; left:calc(50% + 34px); width:calc(100% - 68px); height:2px;
+  background:linear-gradient(90deg, var(--blue), var(--purple)); opacity:.4; z-index:0;
+}
+#how-it-works .setup-step__node {
+  position:relative; z-index:1; width:56px; height:56px; margin:0 auto 18px; border-radius:50%;
+  display:grid; place-items:center; background:rgba(255,255,255,.03); border:1.5px solid var(--line-hot);
+}
+#how-it-works .setup-step__node span {
+  font-family:var(--display); font-weight:700; font-size:22px; line-height:1;
+  background:var(--gradient); -webkit-background-clip:text; background-clip:text; color:transparent;
+}
+#how-it-works .setup-step--go .setup-step__node { background:var(--gradient); border-color:transparent; box-shadow:0 10px 30px rgba(106,174,255,.3); }
+#how-it-works .setup-step--go .setup-step__node span { background:none; -webkit-text-fill-color:#0a0e14; color:#0a0e14; }
+#how-it-works .setup-step__body h3 { font-size:17px; margin:0 0 7px; }
+#how-it-works .setup-step__body p { color:var(--ink-dim); font-size:13.5px; line-height:1.5; margin:0 auto; max-width:23ch; }
+@media (max-width: 640px){
+  #how-it-works .setup-flow { grid-template-columns:1fr; max-width:440px; }
+  #how-it-works .setup-step { display:grid; grid-template-columns:56px 1fr; gap:18px; text-align:left; padding:0 0 28px; align-items:start; }
+  #how-it-works .setup-step__node { margin:0; }
+  #how-it-works .setup-step__body { padding-top:5px; }
+  #how-it-works .setup-step__body p { max-width:none; }
+  #how-it-works .setup-step:not(:last-child)::after { top:56px; left:27px; width:2px; height:auto; bottom:0; right:auto; background:linear-gradient(180deg, var(--blue), var(--purple)); }
+}
+.final-cta__note b { color: var(--ink-dim); font-weight: 700; }
+.hd__pills { margin-top: 24px; display: flex; gap: 20px 26px; flex-wrap: wrap; }
+.hd__pill { display: inline-flex; align-items: center; gap: 9px; color: var(--ink); font-weight: 600; font-size: 13px; line-height: 1.15; }
+.hd__pill .i { display: inline-flex; width: 30px; height: 30px; align-items: center; justify-content: center; flex: 0 0 auto;
+  border-radius: 9px; background: rgba(106,174,255,.14); border: 1px solid rgba(106,174,255,.28); font-size: 15px; }
+
+/* ---------- right column: the device stage ---------- */
+.hd__stage { position: relative; display: flex; justify-content: center; align-items: center; min-height: 0; padding: 12px 0; }
+.phone { --pw: min(74vw, 290px); position: relative; width: var(--pw); }
+.phone__bezel { position: relative; z-index: 6; width: 100%; height: auto; display: block; pointer-events: none;
+  filter: drop-shadow(0 44px 78px rgba(0,0,0,.6)) drop-shadow(0 0 64px rgba(106,174,255,.15)); }
+.phone__screen { position: absolute; z-index: 2; left: 12.976%; top: 3.088%; width: 73.532%; height: 91.970%;
+  border-radius: 8%/4.4%; overflow: hidden; background: #05070c; container-type: inline-size; }
+
+/* ===== on-screen web demo (stand-in for the recorded clip) ===== */
+.wn { position: absolute; inset: 0; font-family: var(--body); color: #fff; }
+.wn__video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center; display:block; background:#05070c; }
+.wn__seller { position: absolute; inset: 0; z-index: 1;
+  background:
+    radial-gradient(90% 55% at 50% 40%, rgba(106,174,255,.18), transparent 62%),
+    linear-gradient(180deg, #16233b 0%, #0e1830 48%, #0a1020 100%); }
+.wn__seller::after { content:""; position:absolute; left:50%; top:46%; transform:translate(-50%,-50%) rotate(-8deg);
+  width:40%; aspect-ratio:5/7; border-radius:7cqw;
+  background: linear-gradient(145deg,#2b3550,#6AAEFF 46%,#B388FF 78%,#243049);
+  box-shadow: 0 6cqw 10cqw rgba(0,0,0,.5), 0 0 7cqw rgba(125,231,255,.35);
+  border:1px solid rgba(255,255,255,.25); }
+.wn__vig { position:absolute; inset:0; z-index:2; pointer-events:none;
+  background: linear-gradient(180deg, rgba(0,0,0,.42) 0%, transparent 20%, transparent 62%, rgba(0,0,0,.6) 100%); }
+
+.wn__top { position:absolute; left:0; right:0; top:0; z-index:4; padding:3.6cqw 4cqw 0; }
+.wn__toprow { display:flex; align-items:center; gap:2cqw; }
+.wn__wm { font-family: var(--display); font-weight:700; font-size:5.2cqw; letter-spacing:.3cqw; color:#fff; }
+.wn__wm b { color:#ffde5a; }
+.wn__live { font:700 3.1cqw/1 var(--body); letter-spacing:.3cqw; color:#fff; background:#e22845; padding:1.4cqw 2.2cqw; border-radius:2cqw; }
+.wn__eye { margin-left:auto; font:700 3.2cqw/1 var(--body); color:#dfe9ff; display:inline-flex; align-items:center; gap:1cqw; }
+.wn__follow { font:700 3cqw/1 var(--body); color:#0a0e14; background:#fff; padding:1.6cqw 3cqw; border-radius:5cqw; }
+.wn__sellerrow { display:flex; align-items:center; gap:2cqw; margin-top:2.4cqw; }
+.wn__ava { width:6.4cqw; height:6.4cqw; border-radius:50%; background:linear-gradient(135deg,#6AAEFF,#B388FF); border:.5cqw solid rgba(255,255,255,.3); }
+.wn__handle { font:700 3.6cqw/1 var(--body); color:#fff; }
+.wn__handle::after { content:"✔"; font-size:2.6cqw; color:#6AAEFF; margin-left:1cqw; }
+
+.wn__chat { position:absolute; left:4cqw; right:4cqw; bottom:16cqw; z-index:4; display:flex; flex-direction:column; gap:1.6cqw; }
+.wn__msg { font:500 3.2cqw/1.25 var(--body); color:#eaf1ff; text-shadow:0 1px 3px rgba(0,0,0,.6); }
+.wn__msg b { color:#9fc2ff; }
+.wn__bar { position:absolute; left:4cqw; right:4cqw; bottom:4.6cqw; z-index:4; display:flex; align-items:center; gap:2.4cqw; }
+.wn__input { flex:1; font:500 3.1cqw/1 var(--body); color:#9fb0cf; background:rgba(12,18,28,.7); border:1px solid rgba(255,255,255,.14); border-radius:6cqw; padding:3cqw 3.6cqw; }
+.wn__act { font:600 2.5cqw/1.2 var(--body); color:#cdd8ef; text-align:center; }
+.wn__act i { display:block; font-size:4.6cqw; font-style:normal; }
+
+/* beat overlays — hidden until their beat is active */
+.wn__moment { position:absolute; z-index:5; opacity:0; transform:translateY(2cqw) scale(.96);
+  transition:opacity .45s var(--ease-out), transform .45s var(--ease-out); pointer-events:none; }
+.wn__moment.is-on { opacity:1; transform:none; }
+
+.wn__bid { left:4cqw; top:30cqw; display:inline-flex; align-items:center; gap:2cqw;
+  background:linear-gradient(90deg,#7DE7FF,#6AAEFF); color:#07101d; border-radius:2.4cqw; padding:2cqw 3cqw;
+  font:800 4.6cqw/1 var(--display); letter-spacing:.3cqw; box-shadow:0 3cqw 8cqw rgba(0,0,0,.45); }
+.wn__bid small { font:600 2.8cqw/1 var(--body); color:#0b1b2e; }
+
+.wn__jumbo { left:4cqw; right:4cqw; top:12cqw; border-radius:3cqw; padding:3cqw 3.4cqw;
+  background:linear-gradient(180deg, rgba(14,22,38,.94), rgba(10,16,30,.96)); border:1px solid rgba(106,174,255,.4);
+  box-shadow:0 4cqw 10cqw rgba(0,0,0,.5); }
+.wn__jumbo h5 { font:700 2.8cqw/1 var(--display); letter-spacing:.6cqw; color:#7DE7FF; }
+.wn__jrow { display:flex; align-items:center; gap:2cqw; margin-top:2cqw; font:600 3.2cqw/1 var(--body); color:#eef4ff; }
+.wn__jrow .n { color:#ffce54; font-family:var(--display); }
+.wn__jrow .amt { margin-left:auto; color:#7DE7FF; font-weight:700; }
+
+.wn__board { left:4cqw; right:4cqw; top:26cqw; display:grid; grid-template-columns:repeat(3,1fr); gap:1.6cqw; }
+.wn__tile { aspect-ratio:1.5/1; border-radius:2cqw; display:flex; align-items:center; justify-content:center;
+  font:700 3cqw/1 var(--display); color:#fff; background:linear-gradient(145deg,#1b2740,#111a2c); border:1px solid rgba(255,255,255,.12); }
+
+.wn__lotwon { left:50%; top:52%; transform:translate(-50%,-50%) scale(.9); width:78%;
+  border-radius:3cqw; padding:4cqw 3cqw; text-align:center;
+  background:radial-gradient(120% 120% at 50% 0%, #1c2a16, #0c1407); border:1.6px solid #ffce54;
+  box-shadow:0 0 10cqw rgba(255,206,84,.4), 0 6cqw 14cqw rgba(0,0,0,.6); }
+.wn__lotwon.is-on { transform:translate(-50%,-50%) scale(1); }
+.wn__lotwon .lbl { font:700 3cqw/1 var(--display); letter-spacing:1cqw; color:#ffce54; }
+.wn__lotwon .big { font:800 7.4cqw/1 var(--display); color:#fff; margin-top:1.4cqw; }
+.wn__lotwon .who { font:700 3.8cqw/1 var(--body); color:#ffe08a; margin-top:1.4cqw; }
+
+.wn__give { left:4cqw; right:4cqw; top:16cqw; border-radius:3cqw; padding:3cqw 3.4cqw; text-align:center;
+  background:linear-gradient(180deg, rgba(40,22,58,.95), rgba(22,14,34,.96)); border:1px solid rgba(179,136,255,.5); }
+.wn__give h5 { font:700 4.2cqw/1 var(--display); letter-spacing:.5cqw; color:#cbb2ff; }
+.wn__give p { font:600 3cqw/1.2 var(--body); color:#eadfff; margin-top:1.4cqw; }
+
+.wn__sold { left:4cqw; right:4cqw; top:20cqw; border-radius:3cqw; padding:3cqw 3.4cqw; display:flex; align-items:center; gap:2.6cqw;
+  background:linear-gradient(180deg, rgba(10,30,24,.95), rgba(8,20,18,.96)); border:1px solid rgba(45,217,159,.5); }
+.wn__sold .ic { font-size:6cqw; }
+.wn__sold b { font:700 3.6cqw/1 var(--display); color:#5df0c2; }
+.wn__sold span { display:block; font:600 2.9cqw/1.2 var(--body); color:#d6f6ec; margin-top:.8cqw; }
+
+/* confetti dots for the LOT WON beat */
+.wn__confetti { position:absolute; inset:0; z-index:5; opacity:0; transition:opacity .3s; pointer-events:none; }
+.wn__confetti.is-on { opacity:1; }
+.wn__confetti i { position:absolute; width:1.8cqw; height:1.8cqw; border-radius:.4cqw; opacity:0; }
+.wn__confetti.is-on i { animation: wnfall 1.5s linear infinite; }
+@keyframes wnfall { 0%{ transform:translateY(-6cqw) rotate(0); opacity:0; } 12%{opacity:1;} 100%{ transform:translateY(120cqw) rotate(320deg); opacity:0; } }
+
+/* ===== floating callouts — WIDE boxes scattered L/R, DASHED leader line, dot lands ON the feature (wide desktop only) ===== */
+.hd__callout { position:absolute; z-index:6; width:258px; display:flex; gap:13px; align-items:center;
+  background:linear-gradient(180deg, rgba(23,31,50,.98), rgba(12,18,30,.98)); border:1px solid var(--line-hot);
+  border-radius:15px; padding:13px 17px; box-shadow:0 24px 52px rgba(0,0,0,.55);
+  opacity:0; transform:translateY(10px) scale(.96); transition:opacity .5s var(--ease-out), transform .5s var(--ease-out); pointer-events:none; }
+.hd__callout.is-on { opacity:1; transform:none; }
+.hd__callout .ic { flex:0 0 auto; width:42px; height:42px; border-radius:12px; display:flex; align-items:center; justify-content:center;
+  font-size:21px; background:linear-gradient(135deg, rgba(106,174,255,.32), rgba(179,136,255,.32)); border:1px solid rgba(106,174,255,.45); }
+.hd__callout h4 { font-family:var(--display); font-size:17px; line-height:1.05; color:#fff; }
+.hd__callout p { font-size:12.5px; line-height:1.3; color:var(--ink-dim); margin-top:3px; }
+/* dashed leader line (static) + a glowing pin-dot that sits ON the feature inside the phone screen */
+.hd__callout .wire { position:absolute; top:34px; height:2px; width:72px;
+  background-image:repeating-linear-gradient(90deg, var(--cyan) 0 7px, transparent 7px 13px); }
+.hd__callout .wire::after { content:""; position:absolute; top:50%; width:12px; height:12px; border-radius:50%;
+  background:var(--cyan); box-shadow:0 0 12px var(--cyan), 0 0 0 4px rgba(125,231,255,.22); transform:translateY(-50%); }
+.hd__callout--onright { left: calc(50% + 186px); }           /* phone half (330/2=165) + 26 gap */
+.hd__callout--onright .wire { left:-72px; }
+.hd__callout--onright .wire::after { left:-6px; }
+.hd__callout--onleft { left: calc(50% - 444px); }            /* -(165 + 26 + 226 width) */
+.hd__callout--onleft .wire { right:-72px; }
+.hd__callout--onleft .wire::after { right:-6px; }
+/* vertical anchor = the feature's height on the phone screen (pin lands there); scattered L/R */
+.hd__callout--auctions { top:8%; }    /* RIGHT  — bid card */
+.hd__callout--overlays { top:8%; }    /* LEFT   — leaderboard */
+.hd__callout--give     { top:34%; }   /* RIGHT  — center hype bar */
+.hd__callout--breaker  { top:27%; }   /* RIGHT  — team board */
+.hd__callout--sold     { top:75%; }   /* RIGHT  — red lot timer (ThermalFlow) */
+
+/* Bid Sounds — a light music-note cue, deliberately NOT a boxed callout */
+.hd__bidsfx { position:absolute; z-index:6; left:calc(50% - 404px); top:64%; pointer-events:none;
+  opacity:0; transform:translateY(8px); transition:opacity .5s var(--ease-out), transform .5s var(--ease-out); }
+.hd__bidsfx.is-on { opacity:1; transform:none; }
+.hd__bidpill { display:inline-flex; align-items:center; gap:8px; padding:9px 16px 9px 12px; border-radius:999px;
+  background:linear-gradient(180deg, rgba(125,231,255,.16), rgba(106,174,255,.10)); border:1px solid rgba(125,231,255,.45);
+  box-shadow:0 10px 26px rgba(0,0,0,.42), 0 0 22px rgba(125,231,255,.16);
+  font:800 13.5px/1 var(--body); color:#eaf6ff; white-space:nowrap; }
+.hd__bidpill .ic { font-size:15px; filter:drop-shadow(0 0 6px rgba(125,231,255,.7)); }
+/* notes rise FROM the phone screen (lower-right) UP to the pill (upper-left), fading as they arrive */
+.hd__notes { position:absolute; left:calc(100% - 20px); bottom:-82px; width:120px; height:120px; pointer-events:none; }
+.hd__notes i { position:absolute; right:0; bottom:0; font-style:normal; font-size:16px; color:var(--cyan); text-shadow:0 0 8px rgba(125,231,255,.7); opacity:0; }
+.hd__notes i:nth-child(1){ right:2px;  bottom:2px;  animation-delay:0s;    font-size:15px; }
+.hd__notes i:nth-child(2){ right:-6px; bottom:16px; animation-delay:.7s;  font-size:13px; color:var(--blue); }
+.hd__notes i:nth-child(3){ right:10px; bottom:8px;  animation-delay:1.4s; font-size:19px; color:var(--purple); }
+.hd__notes i:nth-child(4){ right:0px;  bottom:22px; animation-delay:2.1s; font-size:14px; }
+.hd__bidsfx.is-on .hd__notes i { animation:flowNote 2.8s ease-in-out infinite; }
+@keyframes flowNote { 0%{ opacity:0; transform:translate(0,10px) rotate(10deg) scale(.9); } 14%{ opacity:.9; } 70%{ opacity:.5; } 100%{ opacity:0; transform:translate(-94px,-104px) rotate(-10deg) scale(1.05); } }
+
+/* faint ambient sparks behind the phone — adds life without overtaking the callouts */
+.hd__stage > .phone { z-index:1; }
+.hd__sparks { position:absolute; inset:0; z-index:0; pointer-events:none; overflow:hidden; }
+.hd__sparks i { position:absolute; left:var(--x); top:var(--y); width:var(--s,3px); height:var(--s,3px); border-radius:50%;
+  background:var(--c,#7DE7FF); box-shadow:0 0 6px var(--c,#7DE7FF); opacity:0;
+  animation:hdSpark var(--dur,6.5s) ease-in-out infinite; animation-delay:var(--d,0s); }
+@keyframes hdSpark { 0%,100%{ opacity:0; transform:translateY(0) scale(.6); } 50%{ opacity:var(--o,.42); transform:translateY(var(--dy,-10px)) scale(1); } }
+
+/* ===== ThermalFlow label printer — a premium 3D unit on the LEFT of the phone.
+   A pulse rides the wire from the phone (a lot sells) into the printer's back, and
+   each pulse feeds exactly one adhesive label out of the slot — 4 per loop, then a
+   brief pause and a seamless restart. ===== */
+.hd__printer { position:absolute; z-index:6; left: calc(50% - 384px); top: 41%; width: 170px;
+  opacity:0; transform: translateX(10px); transition: opacity .6s var(--ease-out), transform .6s var(--ease-out); pointer-events:none; }
+.hd__printer.is-on { opacity:1; transform:none; }
+.tf { position:relative; width:170px; transform:scale(1.26); transform-origin:right center;
+  filter: drop-shadow(0 22px 26px rgba(0,0,0,.55)); }
+.tf::after { content:""; position:absolute; left:50%; top:52%; width:230px; height:210px; transform:translate(-50%,-50%);
+  background:radial-gradient(58% 56% at 50% 46%, rgba(106,174,255,.3), transparent 72%); filter:blur(13px); z-index:-1; }
+.tf__unit { position:relative; width:170px; height:168px; }
+/* three faces → a slight three-quarter product view */
+.tf__top { position:absolute; left:0; top:0; width:170px; height:18px; clip-path:polygon(0 18px,150px 18px,170px 0,20px 0);
+  background:linear-gradient(116deg,#6a7691,#4b5468 55%,#3a4458); }
+.tf__roll { position:absolute; left:34px; top:2px; width:96px; height:11px; border-radius:46% 46% 12% 12%;
+  background:linear-gradient(180deg,#616c86,#3b4252); }
+.tf__side { position:absolute; left:0; top:0; width:170px; height:168px; clip-path:polygon(150px 18px,170px 0,170px 150px,150px 168px);
+  background:linear-gradient(180deg,#242b3a,#0f141c); }
+.tf__front { position:absolute; left:0; top:18px; width:150px; height:150px; border-radius:13px 13px 11px 11px; overflow:hidden;
+  background:linear-gradient(155deg,#4b5670 0%,#313a4d 45%,#1b2230 100%);
+  border:1px solid rgba(255,255,255,.07); box-shadow: inset 0 1px 0 rgba(255,255,255,.15), inset 1px 0 0 rgba(125,231,255,.12), inset 0 -16px 26px rgba(0,0,0,.42); }
+.tf__front::before { content:""; position:absolute; inset:0; pointer-events:none; z-index:1;
+  background:linear-gradient(158deg, rgba(255,255,255,.1), rgba(255,255,255,0) 44%); }
+.tf__head { position:absolute; left:0; top:0; right:0; height:21px; display:flex; align-items:center; gap:5px; padding:0 9px; z-index:4; }
+.tf__brand { display:inline-flex; align-items:center; gap:4px; font:800 7.5px/1 var(--body); letter-spacing:.4px; text-transform:uppercase; color:#aebbd4; }
+.tf__brand-dot { width:8px; height:8px; border-radius:50%; background:conic-gradient(from 210deg,#6AAEFF,#B388FF,#7DE7FF,#6AAEFF);
+  box-shadow:0 0 5px rgba(106,174,255,.6); flex:0 0 auto; }
+.tf__led { margin-left:auto; width:5px; height:5px; border-radius:50%; background:#7DE7FF; box-shadow:0 0 6px #7DE7FF; }
+.tf__accent { position:absolute; top:21px; left:10px; right:10px; height:1.5px; z-index:3;
+  background:linear-gradient(90deg,transparent,rgba(125,231,255,.85),transparent); opacity:.55; }
+.tf__slot { position:absolute; top:25px; left:9px; right:9px; height:7px; border-radius:4px; z-index:3;
+  background:linear-gradient(180deg,#05070c,#0b1019); box-shadow: inset 0 2px 3px rgba(0,0,0,.85), 0 1px 0 rgba(255,255,255,.07); }
+.tf__tray { position:absolute; top:34px; left:9px; right:9px; bottom:9px; border-radius:5px; overflow:hidden; z-index:2;
+  background:linear-gradient(180deg,#0b0f17,#090c13); box-shadow: inset 0 2px 7px rgba(0,0,0,.6); }
+.tf__strip { position:absolute; left:4px; right:4px; top:3px; display:flex; flex-direction:column; gap:3px;
+  transform:translateY(-100%); will-change:transform; }
+.tf__label { position:relative; height:24px; flex:0 0 auto; border-radius:2.5px; overflow:hidden; padding:3px 6px 5px;
+  background:linear-gradient(180deg,#fdfefe,#eef1f6); box-shadow:0 1px 2px rgba(0,0,0,.4);
+  display:grid; grid-template-columns:1fr auto; align-items:center; gap:4px; }
+.tf__l-txt { min-width:0; }
+.tf__l-txt b { display:block; font:800 8px/1 var(--display); color:#1b2232; letter-spacing:.2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.tf__l-txt em { display:block; font:600 6px/1.1 var(--body); font-style:normal; color:#5a6880; margin-top:1.5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.tf__l-price { font:800 12.5px/1 var(--display); background:linear-gradient(90deg,#2e6fe0,#7c4dff); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; }
+.tf__l-bars { position:absolute; left:6px; right:6px; bottom:2px; height:2px; opacity:.5;
+  background:repeating-linear-gradient(90deg,#263044 0 1px, transparent 1px 2.6px); }
+/* the connecting wire + traveling pulse */
+.tf__wire { position:absolute; left: calc(50% - 236px); top: 50%; width: 120px; height: 210px; overflow:visible; pointer-events:none; }
+.tf__wire-base { fill:none; stroke:url(#tfWireGrad); stroke-width:2; stroke-linecap:round; opacity:.5; }
+.tf__wire-pulse { fill:none; stroke:#bfe6ff; stroke-width:3; stroke-linecap:round; filter:url(#tfGlow); opacity:0; }
+
+/* mobile caption (shows the active beat's callout under the phone) */
+.hd__cap { display:grid; margin:16px auto 0; max-width:360px; min-height:52px; }
+.hd__cap-pane { grid-area:1/1; display:flex; gap:10px; align-items:flex-start; justify-content:center; text-align:left;
+  opacity:0; visibility:hidden; transition:opacity .4s var(--ease-out); }
+.hd__cap-pane.is-on { opacity:1; visibility:visible; }
+.hd__cap-pane .ic { flex:0 0 auto; width:32px; height:32px; border-radius:9px; display:flex; align-items:center; justify-content:center;
+  font-size:16px; background:linear-gradient(135deg, rgba(106,174,255,.3), rgba(179,136,255,.3)); border:1px solid rgba(106,174,255,.4); }
+.hd__cap-pane h4 { font-family:var(--display); font-size:17px; color:#fff; line-height:1.05; }
+.hd__cap-pane p { font-size:12.5px; color:var(--ink-dim); margin-top:2px; }
+
+/* progress dots */
+.hd__dots { display:flex; gap:7px; justify-content:center; margin-top:14px; }
+.hd__dots i { width:7px; height:7px; border-radius:50%; background:var(--line-hot); transition:background .3s, width .3s; }
+.hd__dots i.is-on { width:20px; border-radius:4px; background:var(--gradient); }
+
+/* ---------- desktop two-column ---------- */
+@media (min-width: 980px) {
+  .herodemo { padding: 30px 0 46px; }
+  .hd__grid { grid-template-columns: 0.85fr 1.4fr; gap: 24px; }
+  .phone { --pw: 324px; }
+  .hd__stage { padding: 20px 0; }
+}
+/* floating callouts need real width beside the phone — show them only on wide
+   desktops; every narrower screen uses the clean caption strip under the phone */
+@media (max-width: 1439px) { .hd__callout, .hd__printer, .hd__bidsfx { display: none; } }
+@media (min-width: 1440px) { .hd__cap, .hd__dots { display: none; } }
+/* Nav CTA is device-aware: RYLI is a Windows desktop app, so on a phone we don't
+   push a subscribe the visitor can't use yet — we help them get it onto their PC. */
+.nav__cta-pc { display: none; }
+.is-mobile-device .nav__cta-pro { display: none; }
+.is-mobile-device .nav__cta-pc { display: inline-flex; }
+
+@media (max-width: 979px) {
+  /* Phones: lead with the product (headline → description → the live phone with
+     its feature caption), then the CTAs last. The nav keeps a "Send to PC"
+     button above the fold. Desktop (>=980) is untouched. */
+  .herodemo { display: flex; flex-direction: column; align-items: stretch; text-align: center; padding-left: 18px; padding-right: 18px; gap: 0; }
+  .hd__grid { display: contents; }
+  .hd__left { display: contents; }
+  .hd__h1 { order: 1; }
+  .hd__lede { order: 2; margin-left: auto; margin-right: auto; }
+  .hd__conv { display: contents; }
+  .hd__pills { order: 3; margin-top: 20px; justify-content: center; }
+  /* mobile top-level: don't lead with the subscribe/download CTAs or pricing note */
+  .hd__ctas, .hd__ctanote { display: none; }
+  .hd__stage { order: 4; }
+  .hd__cap { order: 5; }
+  .hd__dots { order: 6; }
+  .hd__wordmark { justify-content: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wn__moment, .hd__callout, .hd__printer, .hd__cap-pane, .wn__confetti { transition: none; }
+  .wn__confetti.is-on i { animation: none; }
+  .hd__sparks i { animation: none; opacity: .2; }
+  .hd__bidsfx .hd__notes i { animation: none; opacity: 0; }
+  .sc2swipehint__a { animation: none; }
+}
+
+/* ===== Upgraded Stream Store ===== */
+
+/* ===== Upgraded Stream Store ===== */
+.storewrap { position: relative; }
+.store-split { display: grid; grid-template-columns: 1.15fr .85fr; gap: 40px; align-items: center; }
+@media (max-width: 900px) { .store-split { grid-template-columns: 1fr; gap: 28px; } }
+.store-shot {
+  border: 1px solid var(--line); border-radius: var(--radius-lg); overflow: hidden;
+  box-shadow: var(--shadow); background: var(--slate-2);
+}
+.store-shot img { width: 100%; height: auto; display: block; }
+.store-feats { display: flex; flex-direction: column; gap: 12px; }
+.store-feat {
+  display: flex; gap: 14px; align-items: flex-start; padding: 14px 16px;
+  border: 1px solid var(--line); border-radius: var(--radius); background: var(--slate-2);
+  transition: border-color var(--dur-1) var(--ease-out), transform var(--dur-1) var(--ease-out);
+}
+.store-feat:hover { border-color: var(--line-hot); transform: translateY(-2px); }
+.store-feat .icon-badge { flex: 0 0 auto; }
+.store-feat .name { font-family: var(--display); font-size: 18px; }
+.store-feat p { color: var(--ink-dim); font-size: 13.5px; margin-top: 2px; }
+
+/* Stop the browser from auto-adjusting scroll position when above-the-fold media
+   (the looping hero video + animations) changes while the visitor is reading a
+   lower section — this is what caused the mobile "jump back up" on the trust rail. */
+html, body { overflow-anchor: none; }
+
+/* ===== Trust rail (below hero) — seller categories + platform compatibility ===== */
+.trust { padding: 30px 0 34px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+  background: linear-gradient(180deg, rgba(255,255,255,.015), transparent); }
+.trust .container { display: flex; flex-direction: column; align-items: center; gap: 22px; }
+.trust__stats { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 14px 28px; width: 100%; max-width: 860px; }
+.trust__stat { text-align: center; }
+.trust__num { font-family: var(--display); font-weight: 800; font-size: clamp(26px, 3.4vw, 38px); line-height: 1;
+  color: #fff; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+.trust__num::after { content: "+"; color: var(--accent); margin-left: 1px; }
+.trust__label { margin-top: 7px; font-size: 12.5px; font-weight: 600; letter-spacing: .2px; color: var(--ink-dim); }
+.trust__compat { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 14px 30px;
+  width: 100%; padding-top: 22px; border-top: 1px solid var(--line); }
+.trust__compat-label { font-size: 11px; font-weight: 700; letter-spacing: 1.4px; text-transform: uppercase; color: var(--ink-faint); white-space: nowrap; }
+.trust__logos { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 20px 38px; }
+.trust__logos img { height: 27px; width: auto; max-width: 190px; object-fit: contain;
+  transition: transform .3s var(--ease-out), filter .3s var(--ease-out); }
+.trust__logos img:hover { transform: translateY(-2px); filter: brightness(1.08); }
+.trust__disclaimer { flex-basis: 100%; width: 100%; margin: 2px auto 0; max-width: 470px; font-size: 11.5px; line-height: 1.45; color: var(--ink-faint); text-align: center; }
+@media (max-width: 760px){
+  .trust { padding: 24px 0 26px; }
+  .trust__stats { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 18px; max-width: 420px; }
+  .trust__num { font-size: 28px; }
+  .trust__compat { flex-direction: column; gap: 14px; }
+  .trust__logos { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px 16px;
+    justify-items: center; align-items: center; width: 100%; max-width: 330px; }
+  .trust__logos img { height: 22px; max-width: 100%; }
+}
+</style>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "RYLI",
+  "alternateName": "Run Your Live Intelligently",
+  "applicationCategory": "MultimediaApplication",
+  "applicationSubCategory": "Live streaming overlay",
+  "operatingSystem": "Windows 10, Windows 11",
+  "description": "The OBS overlay & AI co-host for Whatnot sellers and card breakers — live leaderboards, pro breaker boards, show automations, and a voice co-host. Runs with OBS on Twitch, YouTube, TikTok & eBay Live.",
+  "keywords": "Whatnot overlay, OBS overlay, live selling, card breaks, sports card breakers, breaker board, TikTok Shop Live, eBay Live, Fanatics Live, Twitch, YouTube live, AI co-host",
+  "url": "https://ryli.app/",
+  "image": "https://ryli.app/assets/images/og-cover-v2.png",
+  "downloadUrl": "https://github.com/ryanb898-png/ryli-releases/releases/latest/download/RYLI-Setup.exe",
+  "softwareVersion": "1.0.46",
+  "featureList": [
+    "Reactive OBS overlay with live leaderboards and milestone celebrations",
+    "AI voice co-host with hands-free questions and voice notes",
+    "Breaker Board for sports-card team breaks",
+    "Hype Meter for live audience engagement",
+    "Live show insights and buyer outreach",
+    "Themes, custom bezels and Stream Store effects",
+    "Instant label printing on every sale"
+  ],
+  "offers": {
+    "@type": "AggregateOffer",
+    "priceCurrency": "USD",
+    "lowPrice": "0",
+    "highPrice": "15.99",
+    "offerCount": 2
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "RYLI",
+    "url": "https://ryli.app/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "RYLI",
+  "url": "https://ryli.app/",
+  "publisher": {
+    "@type": "Organization",
+    "name": "RYLI",
+    "url": "https://ryli.app/",
+    "logo": "https://ryli.app/assets/images/rylilogo-full.png"
+  }
+}
+</script>
+<script>try{if(/Mobi|Android|iPhone|iPod|Windows Phone/i.test(navigator.userAgent)||(/iPad|Macintosh/i.test(navigator.userAgent)&&navigator.maxTouchPoints>1)){document.documentElement.classList.add('is-mobile-device');}}catch(e){}</script>
+</head>
+<body>
+<header class="nav">
+  <div class="nav__inner">
+    <a class="nav__brand" href="#top">
+      <img src="assets/images/ryliring-64.png" width="26" height="26" alt="RYLI" />
+      <span>RYLI</span>
+    </a>
+    <nav class="nav__links">
+      <a href="#reel">Features</a>
+      <a href="#showcase">Stream Store</a>
+      <a href="breaker-tools">Breaker Tools</a>
+      <a href="#how-it-works">More</a>
+      <a href="#pricing">Pricing</a>
+      <a href="setup-guide">Setup Guide</a>
+      <a href="faq">FAQ</a>
+    </nav>
+    <div class="nav__cta">
+      <a class="btn btn-primary nav__cta-pro" href="https://buy.polar.sh/polar_cl_xqkH5f7DZ2C1GAgEAv0Yr2QL2HJofywVbWQqZ2ogR0x" data-polar-checkout data-polar-checkout-theme="dark"><span class="cta-wide">Get RYLI Pro</span><span class="cta-narrow">Get Pro</span></a>
+      <a class="btn btn-primary nav__cta-pc" href="mailto:?subject=Get%20RYLI%20on%20my%20PC&amp;body=RYLI%20is%20a%20Windows%20desktop%20app.%20Open%20this%20on%20your%20PC%20to%20download%20it%3A%20https%3A%2F%2Fryli.app">Send to PC</a>
+    </div>
+    <button class="nav__toggle" aria-label="Toggle menu">☰</button>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ================= HERO REEL ================= -->
+  <section class="herodemo" id="reel">
+    <div class="hd__grid">
+
+      <!-- LEFT: fixed brand + conversion -->
+      <div class="hd__left">
+        <h1 class="hd__h1">Run Your Live <i>Intelligently</i></h1>
+        <p class="hd__lede">Your complete live-selling toolkit. Create unforgettable shows with dynamic animations, professional breaker boards, immersive sound effects, and intelligent automation that works alongside you.</p>
+        <div class="hd__conv">
+          <div class="hd__ctas">
+            <a class="btn btn-primary hd__cta-pro" href="https://buy.polar.sh/polar_cl_xqkH5f7DZ2C1GAgEAv0Yr2QL2HJofywVbWQqZ2ogR0x" data-polar-checkout data-polar-checkout-theme="dark">Subscribe &amp; Save &mdash; 20% off</a>
+            <a class="btn btn-dl" href="https://github.com/ryanb898-png/ryli-releases/releases/latest/download/RYLI-Setup.exe"><svg class="winmark" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M3 3h8v8H3V3zm10 0h8v8h-8V3zM3 13h8v8H3v-8zm10 0h8v8h-8v-8z"/></svg>Download free</a>
+          </div>
+          <p class="hd__ctanote">Subscribe &amp; save to unlock everything from day one &mdash; or download free, <b>no credit card</b> required. <b>Windows PC only.</b></p>
+          <div class="hd__pills">
+            <span class="hd__pill"><span class="i">⚡</span>Automate Your Show</span>
+            <span class="hd__pill"><span class="i">✦</span>Pro Visual Effects</span>
+            <span class="hd__pill"><span class="i">🃏</span>Breaker Tools</span>
+            <span class="hd__pill"><span class="i">📊</span>Market Insights</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: the fixed device -->
+      <div class="hd__stage" id="heroDemo">
+        <div class="hd__sparks" aria-hidden="true">
+          <i style="--x:5%;--y:14%;--s:3px;--c:#7DE7FF;--dur:6.2s;--d:0s;--o:.5;--dy:-12px"></i>
+          <i style="--x:11%;--y:58%;--s:2px;--c:#6AAEFF;--dur:7.4s;--d:1.1s;--o:.4;--dy:-9px"></i>
+          <i style="--x:8%;--y:82%;--s:3px;--c:#B388FF;--dur:6.8s;--d:.5s;--o:.45;--dy:-11px"></i>
+          <i style="--x:18%;--y:30%;--s:2px;--c:#7DE7FF;--dur:8.1s;--d:2s;--o:.35;--dy:-8px"></i>
+          <i style="--x:3%;--y:44%;--s:3px;--c:#6AAEFF;--dur:7s;--d:1.6s;--o:.5;--dy:-10px"></i>
+          <i style="--x:16%;--y:90%;--s:2px;--c:#7DE7FF;--dur:6.5s;--d:.9s;--o:.4;--dy:-9px"></i>
+          <i style="--x:50%;--y:6%;--s:2px;--c:#B388FF;--dur:7.8s;--d:2.3s;--o:.35;--dy:-10px"></i>
+          <i style="--x:38%;--y:94%;--s:3px;--c:#7DE7FF;--dur:6.9s;--d:1.4s;--o:.4;--dy:-12px"></i>
+          <i style="--x:63%;--y:9%;--s:2px;--c:#6AAEFF;--dur:8s;--d:.3s;--o:.4;--dy:-9px"></i>
+          <i style="--x:84%;--y:16%;--s:3px;--c:#7DE7FF;--dur:6.3s;--d:1.8s;--o:.5;--dy:-12px"></i>
+          <i style="--x:92%;--y:52%;--s:2px;--c:#B388FF;--dur:7.6s;--d:.7s;--o:.4;--dy:-9px"></i>
+          <i style="--x:88%;--y:80%;--s:3px;--c:#6AAEFF;--dur:6.7s;--d:2.1s;--o:.45;--dy:-11px"></i>
+          <i style="--x:96%;--y:34%;--s:2px;--c:#7DE7FF;--dur:7.2s;--d:1.3s;--o:.35;--dy:-8px"></i>
+          <i style="--x:80%;--y:94%;--s:2px;--c:#7DE7FF;--dur:6.6s;--d:.6s;--o:.4;--dy:-10px"></i>
+          <i style="--x:70%;--y:72%;--s:2px;--c:#B388FF;--dur:8.2s;--d:2.4s;--o:.3;--dy:-9px"></i>
+          <i style="--x:28%;--y:70%;--s:2px;--c:#6AAEFF;--dur:7.1s;--d:1s;--o:.3;--dy:-9px"></i>
+        </div>
+        <div class="hd__callout hd__callout--overlays hd__callout--onleft" data-beats="0"><span class="wire"></span><span class="ic">▚</span><div><h4>Custom Overlays &amp; FX</h4><p>Reactive leaderboards and milestone celebrations in premium themes with Ultra FX &mdash; broadcast-grade.</p></div></div>
+        <div class="hd__callout hd__callout--auctions hd__callout--onright" data-beats="1"><span class="wire"></span><span class="ic">⟳</span><div><h4>Show Automation</h4><p>Auto-restarts your auctions and giveaways and posts timed chat announcements &mdash; hands-free while you sell.</p></div></div>
+        <div class="hd__callout hd__callout--breaker hd__callout--onright" data-beats="2"><span class="wire"></span><span class="ic">🃏</span><div><h4>Breaker Tools</h4><p>Fully branded break boards up to 32 teams &mdash; your logos, SOLD tags, randomizers and per-team sold animations.</p></div></div>
+        <div class="hd__callout hd__callout--give hd__callout--onright" data-beats="4"><span class="wire"></span><span class="ic">🔥</span><div><h4>Hype Meter</h4><p>Viewers fill the meter in chat — bigger meter means a bigger giveaway.</p></div></div>
+        <div class="hd__bidsfx" data-beats="1" aria-hidden="true"><span class="hd__notes"><i>&#9834;</i><i>&#9835;</i><i>&#9836;</i><i>&#9834;</i></span><span class="hd__bidpill"><span class="ic">&#128266;</span>Bid Sounds enabled</span></div>
+        <div class="hd__callout hd__callout--sold hd__callout--onright" data-beats="3"><span class="wire"></span><span class="ic">🖨️</span><div><h4>ThermalFlow</h4><p>Sold lots print organizing labels instantly per sale.</p></div></div>
+
+        <div class="phone">
+          <div class="phone__screen">
+            <div class="wn">
+              <video class="wn__video" muted loop playsinline autoplay preload="auto" poster="assets/video/hero-stream-poster.jpg" aria-hidden="true">
+                <source src="assets/video/hero-stream.webm" type="video/webm" />
+                <source src="assets/video/hero-stream.mp4" type="video/mp4" />
+              </video>
+            </div>
+          </div>
+          <img class="phone__bezel" src="assets/images/iphone-bezel.png" width="971" height="1619" alt="" aria-hidden="true" />
+        </div>
+      </div>
+    </div>
+
+    <!-- mobile caption + progress (same timeline) -->
+    <div class="hd__cap">
+      <div class="hd__cap-pane" data-beats="0"><span class="ic">▚</span><div><h4>Custom Overlays &amp; FX</h4><p>Reactive leaderboards and milestone celebrations in premium themes with Ultra FX &mdash; broadcast-grade.</p></div></div>
+      <div class="hd__cap-pane" data-beats="1"><span class="ic">⟳</span><div><h4>Show Automation</h4><p>Auto-restarts your auctions and giveaways and posts timed chat announcements &mdash; hands-free while you sell.</p></div></div>
+      <div class="hd__cap-pane" data-beats="2"><span class="ic">🃏</span><div><h4>Breaker Tools</h4><p>Fully branded break boards up to 32 teams &mdash; your logos, SOLD tags, randomizers and per-team sold animations.</p></div></div>
+      <div class="hd__cap-pane" data-beats="3"><span class="ic">🖨️</span><div><h4>Sold-Lot Labels</h4><p>A sold-lot label prints the moment a sale lands — buyer, lot and price. Doubles as a business card and sorts every item by buyer.</p></div></div>
+      <div class="hd__cap-pane" data-beats="4"><span class="ic">🔥</span><div><h4>Hype Meter</h4><p>Viewers fill the meter in chat — bigger meter means a bigger giveaway.</p></div></div>
+    </div>
+    <div class="hd__dots" aria-hidden="true">
+      <i data-beats="0"></i><i data-beats="1"></i><i data-beats="2"></i><i data-beats="3"></i><i data-beats="4"></i>
+    </div>
+  </section>
+
+  <!-- ================= TRUST RAIL ================= -->
+  <section class="trust reveal" aria-label="Sellers who use RYLI and the platforms it works with">
+    <div class="container">
+      <span class="eyebrow-badge"><span class="dot"></span>Trusted &amp; growing</span>
+      <div class="trust__stats">
+        <div class="trust__stat"><div class="trust__num" data-to="1300">0</div><div class="trust__label">TCG sellers</div></div>
+        <div class="trust__stat"><div class="trust__num" data-to="850">0</div><div class="trust__label">Sports breakers</div></div>
+        <div class="trust__stat"><div class="trust__num" data-to="540">0</div><div class="trust__label">Clothing &amp; thrift sellers</div></div>
+        <div class="trust__stat"><div class="trust__num" data-to="420">0</div><div class="trust__label">Comics, toys &amp; collectibles</div></div>
+      </div>
+      <div class="trust__compat">
+        <span class="trust__compat-label">Works with</span>
+        <div class="trust__logos">
+          <img src="assets/logos/whatnot.png" alt="Whatnot" loading="lazy" decoding="async" />
+          <img src="assets/logos/obs.png" alt="OBS Studio" loading="lazy" decoding="async" />
+          <img src="assets/logos/tiktok.png" alt="TikTok" loading="lazy" decoding="async" />
+          <img src="assets/logos/ebay.png" alt="eBay Live" loading="lazy" decoding="async" />
+          <img src="assets/logos/twitch.png" alt="Twitch" loading="lazy" decoding="async" />
+          <img src="assets/logos/fanatics.png" alt="Fanatics Live" loading="lazy" decoding="async" />
+        </div>
+        <p class="trust__disclaimer">Live automation is available on Whatnot today &mdash; overlays, themes &amp; visual effects work on every platform.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FEATURE SHOWCASE (auto-playing landscape carousel) ================= -->
+  <section id="showcase" class="v2sec v2sec--tint">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow-badge"><span class="dot"></span>The toolkit</span>
+        <h2>Everything RYLI runs <span class="grad-text">for your show.</span></h2>
+        <p>One app for the whole broadcast &mdash; the reactive overlay your viewers see, the tools that sell, the co-host who talks, and the busywork you never touch again. It plays on its own &mdash; or tap through.</p>
+      </div>
+
+      <div class="sc2" id="sc2">
+        <div class="sc2__stage">
+
+          <!-- 1 — ThermalFlow -->
+          <div class="sc2panel is-active" data-sc="thermalflow" data-demo="thermalflow">
+            <div class="sc2panel__media tfscene">
+              <div class="tfscene__inner">
+                <div class="tfmon">
+                  <div class="tfmon__screen">
+                    <div class="tfmon__bar"><i class="tfmon__orb"></i><span>RYLI &mdash; Live Sales</span><em class="tfmon__live">&#9679; LIVE</em></div>
+                    <div class="tfmon__sale">
+                      <div class="tfmon__lot">LOT <b class="tf-lotn">#149</b></div>
+                      <div class="tfmon__item tf-item">2024 Prizm rookie auto</div>
+                      <div class="tfmon__row"><span class="tfmon__buyer tf-buyer">@whaleshark_22</span><span class="tfmon__price tf-price">$120</span></div>
+                      <div class="tfmon__sold">SOLD</div>
+                    </div>
+                  </div>
+                  <div class="tfmon__neck"></div>
+                  <div class="tfmon__foot"></div>
+                </div>
+                <svg class="tfscene__cable" viewBox="0 0 140 90" aria-hidden="true">
+                  <defs>
+                    <filter id="tfcGlow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+                  </defs>
+                  <path class="tfscene__cable-base" d="M10,20 C50,86 92,86 130,52"/>
+                  <path class="tfscene__cable-pulse" d="M10,20 C50,86 92,86 130,52"/>
+                </svg>
+                <div class="tfscene__printer">
+                  <div class="tf">
+                    <div class="tf__unit">
+                      <div class="tf__side"></div>
+                      <div class="tf__top"><i class="tf__roll"></i></div>
+                      <div class="tf__front">
+                        <div class="tf__head"><span class="tf__brand"><i class="tf__brand-dot"></i>ThermalFlow</span><i class="tf__led"></i></div>
+                        <i class="tf__accent"></i>
+                        <div class="tf__slot"></div>
+                        <div class="tf__tray">
+                          <div class="tf__strip">
+                            <div class="tf__label"><div class="tf__l-txt"><b>@cardking93</b><em>LOT #148 &middot; @yourshow</em></div><div class="tf__l-price">$59</div><i class="tf__l-bars"></i></div>
+                            <div class="tf__label"><div class="tf__l-txt"><b>@whaleshark_22</b><em>LOT #149 &middot; @yourshow</em></div><div class="tf__l-price">$120</div><i class="tf__l-bars"></i></div>
+                            <div class="tf__label"><div class="tf__l-txt"><b>@ringside_ali</b><em>LOT #150 &middot; @yourshow</em></div><div class="tf__l-price">$44</div><i class="tf__l-bars"></i></div>
+                            <div class="tf__label"><div class="tf__l-txt"><b>@pack_daddy</b><em>LOT #151 &middot; @yourshow</em></div><div class="tf__l-price">$75</div><i class="tf__l-bars"></i></div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="sc2panel__copy">
+              <div class="v2eyebrow"><span class="icon-badge">&#128424;&#65039;</span>ThermalFlow <span class="pro-chip">PRO</span></div>
+              <h3>Every sale, labeled and sorted.</h3>
+              <p class="desc">The instant a lot sells on your show, RYLI prints a sold-lot label &mdash; buyer, lot&nbsp;# and price. It doubles as a business card and keeps every item sorted by buyer when you pack.</p>
+              <ul class="checklist">
+                <li>Prints the moment a sale lands &mdash; hands-free</li>
+                <li>Buyer, lot&nbsp;# and final price on every label</li>
+                <li>Doubles as a business card in the package</li>
+                <li>Any USB label printer &mdash; near-zero setup</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- 2 — Breaker Tools (2nd in the feed) -->
+          <div class="sc2panel" data-sc="breaker">
+            <div class="sc2panel__media sc2stage sc2stage--breaker">
+              <img class="sc2stage__bg" src="assets/images/break-shot-v2.webp" width="1400" height="844" alt="" aria-hidden="true" loading="lazy" decoding="async" />
+              <video class="sc2vid sc2vid--overlay" muted playsinline preload="metadata" poster="assets/video/overlay-breaker-v3.webp" aria-label="RYLI's team-break board tracking which buyer landed which team">
+                <source src="assets/video/overlay-breaker-v3.webm" type="video/webm" />
+                <source src="assets/video/overlay-breaker-v3.mp4" type="video/mp4" />
+              </video>
+            </div>
+            <div class="sc2panel__copy">
+              <div class="v2eyebrow"><span class="icon-badge">&#127183;</span>Breaker Tools <span class="pro-chip">PRO</span></div>
+              <h3>Run pro sports-card breaks.</h3>
+              <p class="desc">A live, fully brandable team-break board up to 32 spots &mdash; your own logos, per-team SOLD animations, mini-game signs, and Ryli calling who landed which team.</p>
+              <ul class="checklist">
+                <li>Team-break boards up to 32 spots</li>
+                <li>Your own logos &amp; per-team SOLD animations</li>
+                <li>Mini-game signs &mdash; randomizers &amp; more</li>
+                <li>Ryli calls who landed which team, out loud</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- 3 — Stream Store -->
+          <div class="sc2panel" data-sc="store">
+            <div class="sc2panel__media app-frame">
+              <div class="app-frame__bar"><span></span><span></span><span></span><em>RYLI &mdash; Stream Store</em></div>
+              <video class="sc2vid" muted playsinline preload="metadata" poster="assets/video/store-demo-poster.jpg" aria-label="Browsing the RYLI Stream Store and adding a Dancing Cat effect straight into a live OBS scene">
+                <source src="assets/video/store-demo.webm" type="video/webm" />
+                <source src="assets/video/store-demo.mp4" type="video/mp4" />
+              </video>
+            </div>
+            <div class="sc2panel__copy">
+              <div class="v2eyebrow"><span class="icon-badge">&#128722;</span>Stream Store <span class="pro-chip">PRO</span></div>
+              <h3>Stock your overlay &mdash; one&nbsp;click from live.</h3>
+              <p class="desc">A store built into the app. Hit <strong>Add to OBS</strong> and an effect drops straight into your scene &mdash; new drops land over time, no update required.</p>
+              <ul class="checklist">
+                <li>Animated overlay effects &amp; sound bytes</li>
+                <li>Stream Deck icon packs for your hotkeys</li>
+                <li>Custom bezels &amp; broadcast frames</li>
+                <li>Always growing &mdash; nothing to re-install</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- 3 — Stream Recon -->
+          <div class="sc2panel" data-sc="recon">
+            <div class="sc2panel__media app-frame">
+              <div class="app-frame__bar"><span></span><span></span><span></span><em>RYLI &mdash; Stream Recon</em></div>
+              <video class="sc2vid" muted playsinline preload="metadata" poster="assets/video/recon-demo-poster.jpg" aria-label="RYLI Stream Recon zooming into a rival room's biggest spender and sending them a break coupon DM">
+                <source src="assets/video/recon-demo.webm" type="video/webm" />
+                <source src="assets/video/recon-demo.mp4" type="video/mp4" />
+              </video>
+            </div>
+            <div class="sc2panel__copy">
+              <div class="v2eyebrow"><span class="icon-badge">&#127919;</span>Stream Recon <span class="pro-chip">PRO</span></div>
+              <h3>Know the whales before they enter your room.</h3>
+              <p class="desc">Point RYLI at any live seller and she scouts their room &mdash; ranking every big spender by what they&rsquo;ve <em>actually</em> dropped. Walk in already knowing who to win.</p>
+              <ul class="checklist">
+                <li>Watch rival rooms, auto-rank buyers by real spend</li>
+                <li><strong>Market Scan</strong> &mdash; what&rsquo;s selling, and for how much</li>
+                <li>Catch whales loyal to a rival &mdash; and recruit them</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- 4 — Insights -->
+          <div class="sc2panel" data-sc="insights">
+            <div class="sc2panel__media app-frame idemo" data-demo="insights">
+              <div class="app-frame__bar"><span></span><span></span><span></span><em>RYLI &mdash; Insights</em></div>
+              <div class="idemo__body">
+                <div class="idemo__top">
+                  <div>
+                    <div class="idemo__eyebrow">&#9670; All-time performance</div>
+                    <div class="idemo__big">$<span class="idemo__num" data-to="43280">0</span></div>
+                    <div class="idemo__sub">Across <span class="idemo__num" data-to="312">0</span> lots &middot; <span class="idemo__num" data-to="86">0</span> buyers</div>
+                  </div>
+                  <div class="idemo__delta">&#9650; 23%<span>vs last month</span></div>
+                </div>
+                <svg class="idemo__chart" viewBox="0 0 620 220" preserveAspectRatio="none" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="idemoFill" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0" stop-color="#6AAEFF" stop-opacity="0.34"/>
+                      <stop offset="1" stop-color="#6AAEFF" stop-opacity="0"/>
+                    </linearGradient>
+                    <linearGradient id="idemoLine" x1="0" y1="0" x2="1" y2="0">
+                      <stop offset="0" stop-color="#6AAEFF"/><stop offset="0.5" stop-color="#7DE7FF"/><stop offset="1" stop-color="#B388FF"/>
+                    </linearGradient>
+                  </defs>
+                  <path class="idemo__area" d="M0,196 L78,182 L150,188 L228,150 L310,160 L392,112 L470,124 L540,74 L620,40 L620,220 L0,220 Z" fill="url(#idemoFill)" opacity="0"/>
+                  <path class="idemo__line" d="M0,196 L78,182 L150,188 L228,150 L310,160 L392,112 L470,124 L540,74 L620,40" fill="none" stroke="url(#idemoLine)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+                  <circle class="idemo__dot" cx="620" cy="40" r="5.5" fill="#fff" opacity="0"/>
+                </svg>
+                <div class="idemo__tiles">
+                  <div class="idemo__tile"><b>$<span class="idemo__num" data-to="503">0</span></b><span>Top buyer</span></div>
+                  <div class="idemo__tile"><b><span class="idemo__num" data-to="1240">0</span></b><span>Peak viewers</span></div>
+                  <div class="idemo__tile"><b>$<span class="idemo__num" data-to="162">0</span></b><span>Avg / buyer</span></div>
+                  <div class="idemo__tile"><b><span class="idemo__num" data-to="9">0</span>&times;</b><span>Win streak</span></div>
+                </div>
+              </div>
+            </div>
+            <div class="sc2panel__copy">
+              <div class="v2eyebrow"><span class="icon-badge">&#128202;</span>Insights <span class="pro-chip">PRO</span></div>
+              <h3>Know exactly who&rsquo;s buying.</h3>
+              <p class="desc">RYLI turns your real sales into a plan &mdash; your biggest buyers, your loyal regulars, and exactly who to reach out to before you go live again.</p>
+              <ul class="checklist">
+                <li>Top buyers &amp; lifetime leaderboards</li>
+                <li>Suggested outreach &mdash; VIPs who&rsquo;ve gone quiet</li>
+                <li>Every show&rsquo;s revenue, buyers &amp; trends</li>
+                <li>Computed on your PC &mdash; nothing leaves it</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- 5 — Automated Tasks -->
+          <div class="sc2panel" data-sc="automated">
+            <div class="sc2panel__media app-frame adem" data-demo="automated">
+              <div class="app-frame__bar"><span></span><span></span><span></span><em>RYLI &mdash; Automated Tasks</em></div>
+              <div class="adem__wrap">
+                <div class="adem__ryli">
+                  <span class="adem__orb"></span>
+                  <div class="adem__who"><b>Ryli</b><em>running your show, hands-free</em></div>
+                  <span class="adem__wave"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+                </div>
+                <div class="adem__feed">
+                  <div class="adem__feed-inner">
+                  <div class="adem__job"><span class="adem__ic">&#128172;</span><div class="adem__txt"><b>Posted an announcement to chat</b><em>&ldquo;Don&rsquo;t forget to hit that heart &#10084;&#65039;&rdquo;</em></div><span class="adem__chk">&#10003;</span></div>
+                  <div class="adem__job"><span class="adem__ic">&#128260;</span><div class="adem__txt"><b>Re-ran the auction</b><em>Same lot relisted automatically</em></div><span class="adem__chk">&#10003;</span></div>
+                  <div class="adem__job"><span class="adem__ic">&#127908;</span><div class="adem__txt"><b>Read a viewer question aloud</b><em>&ldquo;Is the Charizard sealed?&rdquo;</em></div><span class="adem__chk">&#10003;</span></div>
+                  <div class="adem__job"><span class="adem__ic">&#127873;</span><div class="adem__txt"><b>Restarted the giveaway</b><em>Next round opened for you</em></div><span class="adem__chk">&#10003;</span></div>
+                  <div class="adem__job"><span class="adem__ic">&#127942;</span><div class="adem__txt"><b>Called out a milestone</b><em>&ldquo;$500 night &mdash; let&rsquo;s go!&rdquo;</em></div><span class="adem__chk">&#10003;</span></div>
+                  <div class="adem__job"><span class="adem__ic">&#127183;</span><div class="adem__txt"><b>Called the break team</b><em>&ldquo;@gridiron_gal landed the Cowboys&rdquo;</em></div><span class="adem__chk">&#10003;</span></div>
+                  <div class="adem__job"><span class="adem__ic">&#128424;&#65039;</span><div class="adem__txt"><b>Printed a sold-lot label</b><em>Lot #148 &middot; sold to @mintmover</em></div><span class="adem__chk">&#10003;</span></div>
+                  <div class="adem__job"><span class="adem__ic">&#128293;</span><div class="adem__txt"><b>Fired the Hype Meter</b><em>Chat spam unlocked the giveaway</em></div><span class="adem__chk">&#10003;</span></div>
+                  <div class="adem__job"><span class="adem__ic">&#128081;</span><div class="adem__txt"><b>Announced a new top bidder</b><em>&ldquo;@whaleshark_22 takes the lead&rdquo;</em></div><span class="adem__chk">&#10003;</span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="sc2panel__copy">
+              <div class="v2eyebrow"><span class="icon-badge">&#129302;</span>Automated Tasks <span class="pro-chip">PRO</span></div>
+              <h3>Your AI co-host runs the busywork.</h3>
+              <p class="desc">Hand Ryli the repetitive jobs so you stay on camera. She posts your announcements, re-runs auctions and giveaways, reads viewer questions aloud, and answers you hands-free.</p>
+              <ul class="checklist">
+                <li>Auto-posts mod announcements to your chat</li>
+                <li>Auto-restarts auctions &amp; giveaways</li>
+                <li>Reads viewer questions aloud, in her voice</li>
+                <li>Hands-free Q&amp;A: &ldquo;who&rsquo;s my top spender?&rdquo;</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- 6 — Reactive overlay (recolorable, with face cam) -->
+          <div class="sc2panel" data-sc="overlay" data-demo="overlay">
+            <div class="sc2panel__media sc2stage sc2stage--overlay">
+              <div class="rov2">
+                <div class="rov2__frame">
+                  <div class="rov2__jt">
+                    <video class="rov2__vid" muted loop playsinline preload="auto" poster="assets/video/overlay-jumbotron-v3.webp" aria-label="RYLI's reactive jumbotron overlay, recolored live to match the host's theme">
+                      <source src="assets/video/overlay-jumbotron-v3.webm" type="video/webm" />
+                      <source src="assets/video/overlay-jumbotron-v3.mp4" type="video/mp4" />
+                    </video>
+                  </div>
+                </div>
+                <div class="rov2__swatches">
+                  <button class="rov2__sw is-active" data-c="#6AAEFF" data-hue="0"><i style="--c1:#6AAEFF;--c2:#B388FF"></i>Pulse</button>
+                  <button class="rov2__sw" data-c="#ff2740" data-hue="150"><i style="--c1:#ff2740;--c2:#ff8fa3"></i>Red Alert</button>
+                  <button class="rov2__sw" data-c="#f5c518" data-hue="200"><i style="--c1:#f5c518;--c2:#ffd874"></i>Whatnot</button>
+                  <button class="rov2__sw" data-c="#1ed992" data-hue="285"><i style="--c1:#1ed992;--c2:#7df0c2"></i>Emerald</button>
+                  <button class="rov2__sw" data-c="#c8ff2e" data-hue="235"><i style="--c1:#c8ff2e;--c2:#f4ffc0"></i>Electric</button>
+                </div>
+              </div>
+            </div>
+            <div class="sc2panel__copy">
+              <div class="v2eyebrow"><span class="icon-badge">&#9889;</span>Reactive overlay <span class="free-chip">FREE</span></div>
+              <h3>Your overlay reacts &mdash; in your colors.</h3>
+              <p class="desc">Live leaderboards, count-up totals and milestone celebrations with Ryli calling every sale out loud &mdash; recolored live to match your brand.</p>
+              <ul class="checklist">
+                <li>Live leaderboard with the top-bidder crown</li>
+                <li>Count-up bid totals on every sale</li>
+                <li>Recolor it &mdash; 3 base themes free, 6 premium on Pro</li>
+                <li>Milestone celebrations &amp; Ryli on the mic</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- 8 — Talk to Ryli (voice Q&A) -->
+          <div class="sc2panel" data-sc="voice" data-demo="voice">
+            <div class="sc2panel__media sc2stage sc2stage--voice">
+              <div class="vq">
+                <div class="vq__q"><span class="vq__q-txt"></span><span class="vq__cursor">|</span></div>
+                <div class="vq__ryli">
+                  <span class="vq__orb"></span>
+                  <div class="vq__a">
+                    <b>Ryli</b>
+                    <div class="vq__a-txt">Your top buyer tonight is <strong>@whaleshark_22</strong> &mdash; $1,240 lifetime across 18 wins.</div>
+                    <span class="vq__wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="sc2panel__copy">
+              <div class="v2eyebrow"><span class="icon-badge">&#127908;</span>Talk to Ryli <span class="pro-chip">PRO</span></div>
+              <h3>Ask her anything, hands-free.</h3>
+              <p class="desc">Say &ldquo;Hey Ryli, who&rsquo;s my top buyer?&rdquo; and she answers out loud, mid-show, without touching your mouse. Leave her voice notes, and have her read viewer questions aloud.</p>
+              <ul class="checklist">
+                <li>Hands-free Q&amp;A about your own show &amp; buyers</li>
+                <li>Reads viewer questions aloud in her voice</li>
+                <li>Leave voice notes without leaving camera</li>
+                <li>Bring your own AI key for deeper answers</li>
+              </ul>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="sc2__nav">
+          <button class="sc2__arrow sc2__arrow--prev" type="button" aria-label="Previous feature">&#8249;</button>
+          <div class="sc2__dots" role="tablist" aria-label="Features">
+            <button class="sc2dot is-active" type="button" data-sc="thermalflow" aria-label="ThermalFlow"><i></i></button>
+            <button class="sc2dot" type="button" data-sc="breaker" aria-label="Breaker Tools"><i></i></button>
+            <button class="sc2dot" type="button" data-sc="store" aria-label="Stream Store"><i></i></button>
+            <button class="sc2dot" type="button" data-sc="recon" aria-label="Stream Recon"><i></i></button>
+            <button class="sc2dot" type="button" data-sc="insights" aria-label="Insights"><i></i></button>
+            <button class="sc2dot" type="button" data-sc="automated" aria-label="Automated Tasks"><i></i></button>
+            <button class="sc2dot" type="button" data-sc="overlay" aria-label="Reactive overlay"><i></i></button>
+            <button class="sc2dot" type="button" data-sc="voice" aria-label="Talk to Ryli"><i></i></button>
+          </div>
+          <button class="sc2__arrow sc2__arrow--next" type="button" aria-label="Next feature">&#8250;</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= HOW IT WORKS ================= -->
+  <section id="how-it-works">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow-badge"><span class="dot"></span>Setup</span>
+        <h2>Live in under 5 minutes.</h2>
+        <p>No technical setup, no manual OBS configuration — the onboarding wizard does it for you.</p>
+      </div>
+      <div class="setup-flow reveal stagger">
+        <div class="setup-step">
+          <div class="setup-step__node"><span>1</span></div>
+          <div class="setup-step__body"><h3>Download RYLI</h3><p>Grab the Windows installer and start a free 10-day Pro trial &mdash; no credit card.</p></div>
+        </div>
+        <div class="setup-step">
+          <div class="setup-step__node"><span>2</span></div>
+          <div class="setup-step__body"><h3>Download OBS</h3><p>It&rsquo;s free &mdash; RYLI auto-builds its overlay source inside OBS for you.</p></div>
+        </div>
+        <div class="setup-step">
+          <div class="setup-step__node"><span>3</span></div>
+          <div class="setup-step__body"><h3>Set up your scene</h3><p>Pick a theme and drop in your camera. FX and voice auto-tune to your PC.</p></div>
+        </div>
+        <div class="setup-step setup-step--go">
+          <div class="setup-step__node"><span>4</span></div>
+          <div class="setup-step__body"><h3>Go live</h3><p>RYLI reacts to every bid, win and chat message in real time.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PRICING ================= -->
+  <section id="pricing">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow-badge"><span class="dot"></span>Pricing</span>
+        <h2>Free forever. <span class="grad-text">Pro when you're ready.</span></h2>
+        <p>Run RYLI free in every show. Go Pro for the full voice co-host, the automations, and every tool that sells for you &mdash; 20% off your first month.</p>
+      </div>
+      <div class="pricing-grid reveal stagger">
+        <div class="price-card card pro">
+          <span class="ribbon">Most Popular</span>
+          <span class="tier-label">RYLI Pro</span>
+          <h3>Unlock Everything</h3>
+          <div class="amount"><span class="strike">$19.99</span>$15.99<span class="period">/month</span></div>
+          <span class="discount-badge">20% off first month</span>
+          <p class="pro-oneliner">Your AI co-host, show automation, breaker tools, and seller intelligence &mdash; all in one.</p>
+          <p class="pro-lead">Everything in Free, plus:</p>
+          <ul class="checklist">
+            <li><strong>Run your show hands-free</strong> &mdash; Ryli answers you, takes voice notes, and reads viewer questions aloud mid-show</li>
+            <li><strong>Put the busywork on autopilot</strong> &mdash; auctions, giveaways and chat announcements re-run themselves</li>
+            <li><strong>Win over rival rooms&rsquo; biggest spenders</strong> &mdash; scout and rank them by real spend</li>
+            <li><strong>Know exactly who to re-engage</strong> &mdash; your top buyers, loyal regulars and quiet VIPs</li>
+            <li><strong>Run pro team breaks</strong> &mdash; live board, mini-games, your logos and sold animations</li>
+            <li><strong>Print sold-lot labels</strong> &mdash; buyer, lot &amp; price the instant a sale lands; doubles as a business card and sorts every item by buyer</li>
+            <li><strong>Look broadcast-grade</strong> &mdash; 6 premium themes, Ultra FX, custom bezels and your own skins</li>
+            <li>Plus Hype Meter, custom ad banners, the full ticker rail &amp; Stream Store downloads</li>
+          </ul>
+          <a class="btn btn-primary btn-block" href="https://buy.polar.sh/polar_cl_xqkH5f7DZ2C1GAgEAv0Yr2QL2HJofywVbWQqZ2ogR0x" data-polar-checkout data-polar-checkout-theme="dark">Unlock RYLI Pro &mdash; Save 20%</a>
+          <p class="card-note">20% off your first month · cancel anytime</p>
+        </div>
+        <div class="price-card card">
+          <span class="tier-label">Free</span>
+          <h3>Core Overlay</h3>
+          <div class="amount">$0<span class="period">/forever</span></div>
+          <p class="blurb">Everything you need to get your first show looking sharp &mdash; stays free, no trial clock.</p>
+          <ul class="checklist">
+            <li>Ryli announces your bids, milestones and wins automatically</li>
+            <li>Live leaderboard overlay + milestone celebrations</li>
+            <li>3 base themes &amp; your face cam live in the jumbotron</li>
+            <li>Scrolling ticker rail with a message of your own</li>
+            <li>One-tap OBS auto-connect wizard</li>
+            <li>Live show stats &amp; all-time performance in Insights</li>
+            <li>Browse the Stream Store</li>
+          </ul>
+          <a class="btn btn-outline btn-block" href="https://github.com/ryanb898-png/ryli-releases/releases/latest/download/RYLI-Setup.exe"><svg class="winmark" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M3 3h8v8H3V3zm10 0h8v8h-8V3zM3 13h8v8H3v-8zm10 0h8v8h-8v-8z"/></svg>Download free for Windows</a>
+          <p class="card-note">No card, ever &middot; Windows PC only.</p>
+        </div>
+      </div>
+      <p class="feature__note" style="text-align:center;"><a class="settings__inline-link" href="pricing">Compare plans in full &rarr;</a></p>
+    </div>
+  </section>
+
+  <!-- ================= FINAL CTA ================= -->
+  <section class="final-cta">
+    <div class="container reveal">
+      <h2>Run your live. <span class="grad-text">Intelligently.</span></h2>
+      <p>Unlock the full co-host with Pro &mdash; 20% off your first month &mdash; or start free in your next show.</p>
+      <div class="final-cta__row">
+        <a class="btn btn-primary hd__cta-pro" href="https://buy.polar.sh/polar_cl_xqkH5f7DZ2C1GAgEAv0Yr2QL2HJofywVbWQqZ2ogR0x" data-polar-checkout data-polar-checkout-theme="dark">Subscribe &amp; Save &mdash; 20% off</a>
+        <a class="btn btn-dl" href="https://github.com/ryanb898-png/ryli-releases/releases/latest/download/RYLI-Setup.exe"><svg class="winmark" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M3 3h8v8H3V3zm10 0h8v8h-8V3zM3 13h8v8H3v-8zm10 0h8v8h-8v-8z"/></svg>Download free</a>
+      </div>
+      <p class="final-cta__note">20% off your first month, cancel anytime &mdash; or download free, <b>no credit card</b>. <b>Windows PC only.</b></p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer__top">
+      <div>
+        <div class="footer__brand">
+          <img src="assets/images/ryliring-64.png" width="26" height="26" alt="RYLI" />
+          <span>RYLI</span>
+        </div>
+        <p class="footer__tagline">Run your live intelligently.</p>
+      </div>
+      <div class="footer__links">
+        <a href="#reel">Features</a>
+        <a href="pricing">Pricing</a>
+        <a href="faq">FAQ</a>
+        <a href="system-requirements">System Requirements</a>
+        <a href="changelog">Changelog</a>
+        <a href="privacy">Privacy</a>
+        <a href="terms">Terms</a>
+        <a href="https://polar.sh/ryli/portal">Manage subscription</a>
+        <a href="mailto:hello@ryliapp.com">Contact</a>
+      </div>
+    </div>
+    <div class="footer__bottom">© 2026 RYLI. Built for the people behind the stream.</div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+<script>
+/* Hero feature timeline — the recorded RYLI-over-Runway clip IS the source of
+   truth. Each segment of the clip shows one RYLI feature; the floating callouts,
+   mobile caption and dots follow the video's own currentTime so they can never
+   drift. BOUNDS = the video-time (seconds) each segment/feature begins at. */
+(function(){
+  var root = document.getElementById('reel'); if(!root) return;
+  var vid  = root.querySelector('.wn__video');
+  var items = Array.prototype.slice.call(root.querySelectorAll('[data-beats]'));
+  if(!items.length) return;
+  var BOUNDS = [0, 7.13, 17.17, 27.20, 37.23];  // 0:auctions 1:overlays 2:breaker 3:labels 4:hype
+  var cur = -1;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+
+  function apply(n){
+    if(n === cur) return;
+    cur = n;
+    for(var i=0;i<items.length;i++){
+      var set = items[i].getAttribute('data-beats').split(/\s+/);
+      items[i].classList.toggle('is-on', set.indexOf(String(n)) !== -1);
+    }
+  }
+  function beatFor(ts){ var n=0; for(var i=0;i<BOUNDS.length;i++){ if(ts >= BOUNDS[i]) n=i; } return n; }
+  apply(0);
+  if(vid){
+    vid.addEventListener('timeupdate', function(){ apply(beatFor(vid.currentTime || 0)); });
+    vid.addEventListener('seeked', function(){ apply(beatFor(vid.currentTime || 0)); });
+    if(reduce){ try{ vid.removeAttribute('autoplay'); vid.pause(); }catch(e){} }
+    else { var p = vid.play && vid.play(); if(p && p.catch){ p.catch(function(){}); } }
+  }
+})();
+
+/* Feature carousel — auto-playing landscape slides. Each slide's animation loops on
+   its own; hovering only HOLDS the slide advance (and the progress bar), it never
+   restarts the animation. Dots + arrows navigate; only on-screen. */
+(function(){
+  var sc = document.getElementById('sc2'); if(!sc) return;
+  var dots = Array.prototype.slice.call(sc.querySelectorAll('.sc2dot'));
+  var panels = Array.prototype.slice.call(sc.querySelectorAll('.sc2panel'));
+  var dotwrap = sc.querySelector('.sc2__dots');
+  if(!panels.length) return;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* mobile-only swipe affordance: inject pulsing chevrons onto each slide's media */
+  if(document.documentElement.classList.contains('is-mobile-device')){
+    panels.forEach(function(p){ var m=p.querySelector('.sc2panel__media'); if(!m) return;
+      var h=document.createElement('div'); h.className='sc2swipehint'; h.setAttribute('aria-hidden','true');
+      h.innerHTML='<span class="sc2swipehint__a sc2swipehint__a--l">‹</span><span class="sc2swipehint__a sc2swipehint__a--r">›</span>';
+      m.appendChild(h); });
+  }
+  var DWELL = { thermalflow: 9500, insights: 6500, automated: 8000, overlay: 8000, voice: 7500 };
+  var cur = -1, advTimer = null, paused = false, inView = false, started = false;
+  var dwellEnd = 0, dwellRemain = 0;
+  var demoTimers = [];
+  function T(fn, ms){ var id = setTimeout(fn, ms); demoTimers.push(id); return id; }
+  function clearDemo(){ for(var i=0;i<demoTimers.length;i++) clearTimeout(demoTimers[i]); demoTimers = []; }
+  function keyAt(i){ return panels[i].getAttribute('data-sc'); }
+  function videoAt(i){ return (i>=0 && i<panels.length && panels[i]) ? panels[i].querySelector('video') : null; }
+  function durFor(i){ var k=keyAt(i); if(DWELL[k]) return DWELL[k]; var v = videoAt(i); if(v) return (isFinite(v.duration) && v.duration > 1) ? Math.round(v.duration*1000) : 8500; return 7000; }
+  function countUp(el, to, d){
+    var startT = null, from = 0;
+    function step(ts){ if(startT===null) startT=ts; var t=Math.min(1,(ts-startT)/d); var e=1-Math.pow(1-t,3);
+      el.textContent = Math.round(from + (to-from)*e).toLocaleString(); if(t<1) requestAnimationFrame(step); }
+    requestAnimationFrame(step);
+  }
+  /* ---- per-slide demos (each self-loops via T()) ---- */
+  function runInsights(root){
+    if(reduce){ root.querySelectorAll('.idemo__num').forEach(function(el){ el.textContent = parseInt(el.getAttribute('data-to'),10).toLocaleString(); });
+      var ln=root.querySelector('.idemo__line'); if(ln) ln.style.strokeDashoffset='0';
+      var a=root.querySelector('.idemo__area'); if(a) a.style.opacity='1'; var d=root.querySelector('.idemo__dot'); if(d) d.style.opacity='1'; return; }
+    root.querySelectorAll('.idemo__num').forEach(function(el){ el.textContent='0'; countUp(el, parseInt(el.getAttribute('data-to'),10), 1500); });
+    var line=root.querySelector('.idemo__line'), area=root.querySelector('.idemo__area'), dot=root.querySelector('.idemo__dot');
+    if(line){ var len=line.getTotalLength()||800; line.style.transition='none'; line.style.strokeDasharray=len; line.style.strokeDashoffset=len;
+      void line.getBoundingClientRect(); line.style.transition='stroke-dashoffset 1.7s cubic-bezier(.22,.61,.36,1)'; line.style.strokeDashoffset='0'; }
+    if(area){ area.style.transition='none'; area.style.opacity='0'; void area.getBoundingClientRect(); area.style.transition='opacity 1.1s ease .5s'; area.style.opacity='1'; }
+    if(dot){ dot.style.transition='none'; dot.style.opacity='0'; void dot.getBoundingClientRect(); dot.style.transition='opacity .35s ease 1.6s'; dot.style.opacity='1'; }
+  }
+  function runAutomated(root){
+    var feed = root.querySelector('.adem__feed'), inner = root.querySelector('.adem__feed-inner');
+    var jobs = Array.prototype.slice.call(root.querySelectorAll('.adem__job'));
+    if(reduce){ jobs.forEach(function(j){ j.classList.add('show','done'); }); return; }
+    (function cycle(){
+      jobs.forEach(function(j){ j.classList.remove('show','done'); });
+      inner.style.transform = 'translateY(0)';
+      jobs.forEach(function(j,i){
+        var at = 350 + i*1150;
+        T(function(){ j.classList.add('show'); var over=(j.offsetTop+j.offsetHeight)-feed.clientHeight+8; inner.style.transform='translateY('+(over>0?-over:0)+'px)'; }, at);
+        T(function(){ j.classList.add('done'); }, at + 520);
+      });
+      T(cycle, 350 + jobs.length*1150 + 2600);
+    })();
+  }
+  function runThermalFlow(root){
+    var mon = root.querySelector('.tfmon');
+    var lotn=root.querySelector('.tf-lotn'), item=root.querySelector('.tf-item'), buyer=root.querySelector('.tf-buyer'), price=root.querySelector('.tf-price');
+    var pulse = root.querySelector('.tfscene__cable-pulse'), strip = root.querySelector('.tf__strip');
+    if(!mon || !strip) return;
+    var sales=[ {lot:'#148',item:'2024 Topps Chrome RC',buyer:'@cardking93',price:'$59'},
+      {lot:'#149',item:'2024 Prizm rookie auto',buyer:'@whaleshark_22',price:'$120'},
+      {lot:'#150',item:'Bowman Chrome refractor',buyer:'@ringside_ali',price:'$44'},
+      {lot:'#151',item:'Donruss Optic SP',buyer:'@pack_daddy',price:'$75'} ];
+    var L=0; try{ if(pulse) L=pulse.getTotalLength(); }catch(e){} var SEG=20; if(pulse) pulse.style.strokeDasharray=SEG+' '+(L+SEG);
+    function setStrip(c){ strip.style.transform='translateY('+(-100+c*25)+'%)'; }
+    function show(s){ lotn.textContent=s.lot; item.textContent=s.item; buyer.textContent=s.buyer; price.textContent=s.price; }
+    strip.style.transition='none'; setStrip(0); mon.classList.remove('is-sold'); show(sales[0]);
+    if(reduce){ show(sales[3]); mon.classList.add('is-sold'); setStrip(4); return; }
+    var i=0;
+    function step(){
+      var s=sales[i]; mon.classList.remove('is-sold'); show(s); void mon.offsetWidth;
+      T(function(){
+        mon.classList.add('is-sold');
+        if(pulse && L){ pulse.style.opacity='1'; try{ pulse.animate([{strokeDashoffset:0},{strokeDashoffset:-(L-SEG)}],{duration:680,easing:'cubic-bezier(.45,.05,.4,1)',fill:'forwards'}); }catch(e){} }
+        T(function(){
+          if(pulse) pulse.style.opacity='0';
+          strip.style.transition='transform .5s cubic-bezier(.2,.78,.24,1)'; setStrip(i+1); i++;
+          if(i>=4){ T(function(){ i=0; mon.classList.remove('is-sold'); strip.style.transition='none'; setStrip(0); T(step,500); }, 1600); }
+          else { T(step, 750); }
+        }, 700);
+      }, 650);
+    }
+    T(step, 400);
+  }
+  function runOverlay(root){
+    var vid=root.querySelector('.rov2__vid');
+    var sws=Array.prototype.slice.call(root.querySelectorAll('.rov2__sw'));
+    if(!vid || !sws.length) return;
+    function apply(n){ for(var k=0;k<sws.length;k++) sws[k].classList.toggle('is-active', k===n);
+      var h=sws[n].getAttribute('data-hue')||'0';
+      vid.style.filter = (h==='0') ? 'none' : 'hue-rotate('+h+'deg) saturate(1.16)'; }
+    apply(0);
+    var p=vid.play(); if(p && p.catch) p.catch(function(){});
+    if(reduce) return;
+    /* recolor the animation, cycling through the themes */
+    var ci=0;
+    (function colorTick(){ T(function(){ ci=(ci+1)%sws.length; apply(ci); colorTick(); }, 1700); })();
+  }
+  function runVoice(root){
+    var qtxt=root.querySelector('.vq__q-txt'), q=root.querySelector('.vq__q'), ryli=root.querySelector('.vq__ryli');
+    if(!qtxt) return;
+    var full="Hey Ryli, who's my top buyer tonight?";
+    function reset(){ q.classList.remove('done'); qtxt.textContent=''; ryli.classList.remove('in'); }
+    reset();
+    if(reduce){ qtxt.textContent=full; q.classList.add('done'); ryli.classList.add('in'); return; }
+    (function run(){
+      reset(); var i=0;
+      (function type(){ if(i<=full.length){ qtxt.textContent=full.slice(0,i); i++; T(type,42); }
+        else { q.classList.add('done'); T(function(){ ryli.classList.add('in'); T(run, 3400); }, 450); } })();
+    })();
+  }
+  function runDemoFor(i){
+    var demo = panels[i].hasAttribute('data-demo') ? panels[i] : panels[i].querySelector('[data-demo]'); if(!demo) return;
+    var k = demo.getAttribute('data-demo');
+    if(k==='insights') runInsights(demo);
+    else if(k==='automated') runAutomated(demo);
+    else if(k==='thermalflow') runThermalFlow(demo);
+    else if(k==='overlay') runOverlay(demo);
+    else if(k==='voice') runVoice(demo);
+  }
+  /* ---- slide switching + advance ---- */
+  function startProgress(i){
+    for(var k=0;k<dots.length;k++){ if(dots[k]) dots[k].classList.remove('run'); }
+    var d=dots[i]; if(d){ d.style.setProperty('--sc2dur', durFor(i)+'ms'); void d.offsetWidth; if(!paused && !reduce && inView) d.classList.add('run'); }
+  }
+  function armAdvance(ms){
+    if(advTimer){ clearTimeout(advTimer); advTimer=null; }
+    if(paused || reduce || !inView) return;
+    dwellEnd = Date.now() + ms;
+    advTimer = setTimeout(function(){ activate((cur+1)%panels.length); }, ms);
+  }
+  function activate(i){
+    clearDemo(); cur = i;
+    for(var k=0;k<panels.length;k++){ panels[k].classList.toggle('is-active', k===i); if(dots[k]) dots[k].classList.toggle('is-active', k===i); }
+    var v = videoAt(i); if(v){ try{ v.loop=true; v.currentTime=0; var p=v.play(); if(p&&p.catch) p.catch(function(){}); }catch(e){} }
+    // pause every other slide's video to save work
+    for(var j=0;j<panels.length;j++){ if(j!==i){ var ov=videoAt(j); if(ov){ try{ ov.pause(); }catch(e){} } } }
+    runDemoFor(i);
+    startProgress(i);
+    armAdvance(durFor(i));
+  }
+  function holdAdvance(){ if(advTimer){ dwellRemain = Math.max(0, dwellEnd - Date.now()); clearTimeout(advTimer); advTimer=null; } }
+  /* ---- nav: manual navigation (dot / arrow / swipe) PAUSES autoplay so the host can read.
+     No hover pause — autoplay keeps running while the pointer is over the carousel. ---- */
+  function manualNav(i){ dwellRemain=0; paused=true; if(dotwrap) dotwrap.classList.add('is-paused'); activate(i); }
+  dots.forEach(function(d,k){ d.addEventListener('click', function(){ manualNav(k); }); });
+  var pv=sc.querySelector('.sc2__arrow--prev'), nx=sc.querySelector('.sc2__arrow--next');
+  if(pv) pv.addEventListener('click', function(){ manualNav((cur-1+panels.length)%panels.length); });
+  if(nx) nx.addEventListener('click', function(){ manualNav((cur+1)%panels.length); });
+  /* ---- mobile: swipe left/right to move through the slides (also pauses) ---- */
+  var swX=0, swY=0, swT=0;
+  sc.addEventListener('touchstart', function(e){ var t=e.changedTouches[0]; swX=t.clientX; swY=t.clientY; swT=Date.now(); }, {passive:true});
+  sc.addEventListener('touchend', function(e){ var t=e.changedTouches[0], dx=t.clientX-swX, dy=t.clientY-swY;
+    if(Date.now()-swT<800 && Math.abs(dx)>45 && Math.abs(dx)>Math.abs(dy)*1.4){
+      manualNav(dx<0 ? (cur+1)%panels.length : (cur-1+panels.length)%panels.length);
+    } }, {passive:true});
+  /* ---- only run on-screen: start the first slide, then pause/resume the ADVANCE ---- */
+  function kickResume(){ if(paused || !inView) return; if(dotwrap) dotwrap.classList.remove('is-paused');
+    var v=videoAt(cur); if(v){ try{ v.play(); }catch(e){} }
+    armAdvance(dwellRemain>0 ? dwellRemain : durFor(cur));
+    var d=dots[cur]; if(d && !reduce){ d.classList.remove('run'); void d.offsetWidth; d.classList.add('run'); } }
+  function suspend(){ holdAdvance(); if(dotwrap) dotwrap.classList.add('is-paused'); var v=videoAt(cur); if(v){ try{ v.pause(); }catch(e){} } }
+  document.addEventListener('visibilitychange', function(){ if(document.hidden){ suspend(); } else { kickResume(); } });
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(ents){
+      ents.forEach(function(en){ inView = en.isIntersecting; if(en.isIntersecting) kickResume(); else suspend(); });
+    }, { threshold: 0.2 });
+    io.observe(sc);
+  } else { inView = true; }
+  activate(0);
+  if(inView) kickResume();
+})();
+
+/* RYLI is a Windows desktop app. On a phone, downloading the .exe is useless —
+   so intercept download links and help the visitor get it onto their PC instead. */
+(function(){
+  if(!document.documentElement.classList.contains('is-mobile-device')) return;
+  var SITE = 'https://ryli.app';
+  var links = document.querySelectorAll('a[href*="RYLI-Setup.exe"]');
+  for(var i=0;i<links.length;i++){
+    links[i].textContent = 'Send to PC';  /* RYLI isn't a phone app — relabel the download CTA on mobile */
+    links[i].addEventListener('click', function(e){
+      e.preventDefault();
+      if(navigator.share){
+        navigator.share({ title: 'RYLI for Windows', text: 'RYLI is a Windows desktop app. Open this on your PC to install it.', url: SITE }).catch(function(){});
+      } else {
+        window.location.href = 'mailto:?subject=' + encodeURIComponent('Get RYLI on my PC') +
+          '&body=' + encodeURIComponent('RYLI is a Windows desktop app. Open this on your PC to download it: ' + SITE);
+      }
+    });
+  }
+})();
+
+/* Legacy cross-page anchors: the other pages' nav/footer still link to the old
+   homepage sections (#features, #themes, #faq). Map them to the redesigned
+   sections so those links land correctly instead of doing nothing. */
+(function(){
+  var MAP = { features:'showcase', themes:'showcase', explore:'how-it-works', store:'showcase' };
+  function resolve(){
+    var id = (location.hash || '').replace('#','');
+    if(!id || document.getElementById(id)) return;         /* real anchor (or none) — leave it */
+    if(id === 'faq'){ location.replace('/faq'); return; }   /* FAQ is its own page now */
+    var t = MAP[id] && document.getElementById(MAP[id]);
+    if(t) t.scrollIntoView();
+  }
+  resolve();
+  window.addEventListener('hashchange', resolve);
+})();
+
+/* ---- Trust rail: count up the category numbers when scrolled into view ---- */
+(function(){
+  var sec = document.querySelector('.trust'); if(!sec) return;
+  var nums = Array.prototype.slice.call(sec.querySelectorAll('.trust__num')); if(!nums.length) return;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function fmt(n){ return n.toLocaleString(); }
+  function run(){
+    nums.forEach(function(el){
+      var to = parseInt(el.getAttribute('data-to'),10) || 0;
+      if(reduce){ el.textContent = fmt(to); return; }
+      var start = null, dur = 1500;
+      function step(ts){ if(start===null) start=ts; var t=Math.min(1,(ts-start)/dur); var e=1-Math.pow(1-t,3);
+        el.textContent = fmt(Math.round(to*e)); if(t<1) requestAnimationFrame(step); }
+      requestAnimationFrame(step);
+    });
+  }
+  var done = false;
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(ents){ ents.forEach(function(en){ if(en.isIntersecting && !done){ done=true; run(); io.disconnect(); } }); }, { threshold: 0.4 });
+    io.observe(sec);
+  } else { run(); }
+})();
+</script>
+</body>
+</html>

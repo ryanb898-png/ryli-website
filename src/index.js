@@ -1,3 +1,5 @@
+import * as rewards from './rewards.js';
+
 /**
  * ryli.app Worker entry point.
  *
@@ -1744,7 +1746,7 @@ async function handleFeatureComment(request, env) {
 }
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
     if (url.pathname === '/api/ping') return handlePing(request, env);
     if (url.pathname === '/api/visit') return handleVisit(request, env);
@@ -1759,9 +1761,27 @@ export default {
     if (url.pathname === '/api/features/vote') return handleFeatureVote(request, env);
     if (url.pathname === '/api/features/comment') return handleFeatureComment(request, env);
     if (url.pathname === '/api/features/admin') return handleFeatureAdmin(request, env);
+    // --- RYLI Rewards (host referral program) — see src/rewards.js ---
+    if (url.pathname === '/api/rewards') return rewards.handleGet(request, env);
+    if (url.pathname === '/api/rewards/enroll') return rewards.handleEnroll(request, env);
+    if (url.pathname === '/api/rewards/code') return rewards.handleSetCode(request, env);
+    if (url.pathname === '/api/rewards/check-code') return rewards.handleCheckCode(request, env);
+    if (url.pathname === '/api/rewards/resolve-code') return rewards.handleResolveCode(request, env);
+    if (url.pathname === '/api/rewards/handles') return rewards.handleHandles(request, env);
+    if (url.pathname === '/api/rewards/claim') return rewards.handleClaim(request, env);
+    if (url.pathname === '/api/rewards/dev-sim') return rewards.handleDevSim(request, env);
+    if (url.pathname === '/api/rewards-admin') return rewards.handleAdmin(request, env);
+    if (url.pathname === '/api/rewards-admin/mark-sent') return rewards.handleAdminMarkSent(request, env);
+    if (url.pathname === '/api/rewards-admin/remove') return rewards.handleAdminRemove(request, env);
+    if (url.pathname === '/api/polar/webhook') return rewards.handleWebhook(request, env, ctx);
     // Anything else reaching this script has no matching static file
     // (real pages are served automatically without ever invoking this
     // handler) — hand it to the asset server for the site's real 404 page.
     return env.ASSETS.fetch(request);
+  },
+  // Daily cron: confirm matured referrals and apply/alert rewards, so a host
+  // never has to reopen the page for their free months to land.
+  async scheduled(event, env, ctx) {
+    ctx.waitUntil(rewards.runDaily(env).catch((e) => console.error('rewards daily failed:', e && (e.message || String(e)))));
   },
 };

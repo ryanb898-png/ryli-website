@@ -1510,3 +1510,23 @@ input:focus-visible {
      asking us not to do, so the navigation goes back to a plain load. */
   @view-transition { navigation: none; }
 }
+
+/* Referral share-link banner — injected by script.js above the sticky nav when
+   a viewer arrives from a host's ?code= link. Scrolls away as the page scrolls
+   (the nav is sticky and sits below it). */
+.ref-banner {
+  position: relative;
+  z-index: 60;
+  background: linear-gradient(90deg, #6AAEFF, #7DA6FF 45%, #B388FF);
+  color: #0b1220;
+  text-align: center;
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 1.45;
+  padding: 11px 16px;
+}
+.ref-banner strong { font-weight: 800; }
+.ref-banner__gift { margin-right: 2px; }
+@media (max-width: 560px) {
+  .ref-banner { font-size: 13px; padding: 10px 14px; }
+}

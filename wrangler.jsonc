@@ -35,5 +35,13 @@
   // allocation and only bills (cheaply) past that. env.AI.run(model, {messages}).
   "ai": {
     "binding": "AI"
+  },
+
+  // Daily cron drives the RYLI Rewards engine (src/rewards.js runDaily): it
+  // confirms referrals past their 15-day clawback window and applies/alerts
+  // free months + milestones, so rewards land even if a host never reopens
+  // the page. Noon UTC daily.
+  "triggers": {
+    "crons": ["0 12 * * *"]
   }
 }

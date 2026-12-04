@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<!-- OpenAI (ChatGPT) pixel -->
+<script>!function(w,d,s,u){if(w.oaiq)return;var q=function(){q.q.push(arguments)};q.q=[];w.oaiq=q;var j=d.createElement(s);j.async=1;j.src=u;var f=d.getElementsByTagName(s)[0];f.parentNode.insertBefore(j,f)}(window,document,"script","https://bzrcdn.openai.com/sdk/oaiq.min.js");oaiq("init",{pixelId:"StZb8h2pJ6Rucs163K6cM9",debug:false});</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<!-- Staging page for the redesign — remove this robots line at launch. -->
+<meta name="robots" content="noindex,follow" />
+<title>FAQ — RYLI</title>
+<meta name="description" content="Answers about RYLI: how it works with OBS, whether your viewers need anything, data privacy, Whatnot and Twitch support, running on Mac, Breaker Tools, and what happens after your free trial." />
+<link rel="canonical" href="https://ryli.app/faq" />
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="RYLI" />
+<meta property="og:title" content="FAQ — RYLI" />
+<meta property="og:description" content="How RYLI works with OBS, privacy, Whatnot & Twitch support, Mac via Parallels, Breaker Tools, and what happens after your free trial." />
+<meta property="og:url" content="https://ryli.app/faq" />
+<meta property="og:image" content="https://ryli.app/assets/images/og-cover-v2.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="RYLI — the OBS overlay and AI voice co-host for live sellers and streamers" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="FAQ — RYLI" />
+<meta name="twitter:description" content="How RYLI works with OBS, privacy, Whatnot & Twitch support, Mac via Parallels, Breaker Tools, and what happens after your free trial." />
+<meta name="twitter:image" content="https://ryli.app/assets/images/og-cover-v2.png" />
+
+<link rel="icon" type="image/x-icon" href="assets/favicon/favicon.ico" />
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon/favicon-32x32.png" />
+<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon/favicon-16x16.png" />
+<link rel="apple-touch-icon" href="assets/favicon/apple-touch-icon.png" />
+<link rel="manifest" href="assets/favicon/site.webmanifest" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;700&family=Inter:wght@400;500;600;700;800&display=swap" />
+<link rel="stylesheet" href="styles.css" />
+
+<style>
+  .faqpage { padding: 118px 0 40px; }
+  .faqpage__head { max-width: 760px; margin: 0 auto 34px; text-align: center; }
+  .faqpage__head h1 { font-family: var(--display); font-weight: 700; font-size: clamp(38px, 6vw, 60px); line-height: 1.02; letter-spacing: .3px; margin: 14px 0 12px; }
+  .faqpage__head p { color: var(--ink-dim); font-size: 17px; line-height: 1.55; max-width: 620px; margin: 0 auto; }
+  .faqcat { max-width: 820px; margin: 0 auto 30px; }
+  .faqcat__label { display: flex; align-items: center; gap: 10px; font: 800 12px/1 var(--body); letter-spacing: 1.4px; text-transform: uppercase; color: var(--ink-faint); margin: 0 0 12px 4px; }
+  .faqcat__label::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+  .faqpage .faq-item { background: linear-gradient(180deg, rgba(255,255,255,.035), rgba(255,255,255,.012)); border: 1px solid var(--line); border-radius: var(--radius); margin-bottom: 10px; padding: 2px 20px; transition: border-color var(--dur-2); }
+  .faqpage .faq-item[open] { border-color: var(--line-hot); }
+  .faqcta { max-width: 820px; margin: 44px auto 0; text-align: center; padding: 34px 28px; border-radius: var(--radius-lg); border: 1px solid var(--line); background: var(--gradient-soft); }
+  .faqcta h2 { font-family: var(--display); font-weight: 700; font-size: 30px; margin: 0 0 8px; }
+  .faqcta p { color: var(--ink-dim); margin: 0 0 18px; }
+  .faqcta__row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="nav__inner">
+    <a class="nav__brand" href="index.html#top">
+      <img src="assets/images/ryliring-64.png" width="26" height="26" alt="RYLI" />
+      <span>RYLI</span>
+    </a>
+    <nav class="nav__links">
+      <a href="index.html#features">Features</a>
+      <a href="engagement">Engagement</a>
+      <a href="breaker-tools">Breaker Tools</a>
+      <a href="pricing">Pricing</a>
+      <a href="setup-guide">Setup Guide</a>
+      <a href="faq" aria-current="page">FAQ</a>
+    </nav>
+    <div class="nav__cta">
+      <a class="btn btn-primary" href="https://github.com/ryanb898-png/ryli-releases/releases/latest/download/RYLI-Setup.exe"><span class="cta-wide">Download Now</span><span class="cta-narrow">Get RYLI</span></a>
+    </div>
+    <button class="nav__toggle" aria-label="Toggle menu">☰</button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="faqpage">
+    <div class="container">
+      <div class="faqpage__head">
+        <span class="eyebrow-badge"><span class="dot"></span>Questions, answered</span>
+        <h1>Before you go live.</h1>
+        <p>Everything hosts ask before their first show with RYLI. Still stuck? <a href="mailto:hello@ryliapp.com">Email us</a> — a real person answers.</p>
+      </div>
+
+      <div class="faqcat">
+        <div class="faqcat__label">Getting started</div>
+        <details class="faq-item" open>
+          <summary>Does RYLI replace OBS?<span></span></summary>
+          <div class="faq-body">No. RYLI is a desktop companion that works alongside OBS. It gives you live show data, a voice co-host, and a browser-source overlay for your existing stream setup — you keep using OBS exactly as you do today.</div>
+        </details>
+        <details class="faq-item">
+          <summary>How long does setup take?<span></span></summary>
+          <div class="faq-body">About five minutes. Download RYLI and OBS, and the onboarding wizard auto-creates the RYLI overlay source in OBS for you, auto-tunes visual quality and voice to your PC, and gets you live — no manual OBS configuration.</div>
+        </details>
+        <details class="faq-item">
+          <summary>Is there a complete setup guide?<span></span></summary>
+          <div class="faq-body">Yes — our <a href="setup-guide">Complete Setup Guide</a> walks you through OBS, adding a phone camera with DroidCam, and layering RYLI on top, start to finish. No experience required.</div>
+        </details>
+        <details class="faq-item">
+          <summary>Do my viewers need to install anything?<span></span></summary>
+          <div class="faq-body">No. Your audience just sees the overlay in your broadcast, same as any other on-screen graphic. RYLI runs entirely on your own computer.</div>
+        </details>
+      </div>
+
+      <div class="faqcat">
+        <div class="faqcat__label">Platforms &amp; privacy</div>
+        <details class="faq-item">
+          <summary>Is my show data private?<span></span></summary>
+          <div class="faq-body">Yes. Everything runs locally on your PC. RYLI automatically detects and only logs your own stream — if you raid out or watch someone else's show, logging pauses until your show is back, so your data never mixes with anyone else's.</div>
+        </details>
+        <details class="faq-item">
+          <summary>Is RYLI Whatnot-only?<span></span></summary>
+          <div class="faq-body">No &mdash; but what you get depends on where you go live. RYLI&rsquo;s overlay is an OBS browser source, so your themes, camera frame, jumbotron cards, sounds and Ryli&rsquo;s voice work on Twitch, YouTube, TikTok or anywhere else OBS sends your stream. What is Whatnot-only today is the <strong>live data</strong>: bids, sales, leaderboards, Insights and Breaker Tools all read from your own Whatnot show. Reading Twitch chat and events is the next connection we are building. Choose &ldquo;I stream, but don&rsquo;t sell live&rdquo; during setup and the sales pages stay out of your way.</div>
+        </details>
+        <details class="faq-item">
+          <summary>Does RYLI work on Twitch?<span></span></summary>
+          <div class="faq-body">Your overlay does, today. RYLI is an OBS browser source, so your themes, bezel, camera frame, jumbotron cards, sound packs, ticker and Ryli&rsquo;s voice all run on Twitch exactly as they do anywhere else. What RYLI cannot do yet is read Twitch chat and events, so leaderboards and celebrations have nothing live to react to. That connection is what we are building next. Pick &ldquo;I stream, but don&rsquo;t sell live&rdquo; in setup and the selling pages disappear.</div>
+        </details>
+        <details class="faq-item">
+          <summary>Does RYLI run on Mac?<span></span></summary>
+          <div class="faq-body">Yes — through <strong>Parallels Desktop</strong>, and hosts are already streaming that way. RYLI is a Windows app, so on a Mac it runs inside Parallels while OBS stays native on macOS. RYLI recognises when it's running in Parallels and finds OBS across that boundary on its own, so it's the same one button everyone else presses. Full walkthrough in the <a href="setup-guide.html#parallels">Mac section of the setup guide</a>. A native Apple build is on the roadmap, not available yet.</div>
+        </details>
+      </div>
+
+      <div class="faqcat">
+        <div class="faqcat__label">Features</div>
+        <details class="faq-item">
+          <summary>What are Breaker Tools?<span></span></summary>
+          <div class="faq-body">A live board for team breaks, on your stream. Pick a league and every spot arrives with the real team names and colours, or build your own list. As the break runs, each spot shows who landed it &mdash; so nobody has to ask who has the Cowboys. You get mini-game signs for Stash or Pass, See 2 Pick 1, Pick Your Team and Random Team, your own team logos on the tiles, and Ryli calling the team out loud the moment a spot settles. Pro, in beta, and it reads your break from your own Whatnot show.</div>
+        </details>
+        <details class="faq-item">
+          <summary>What is Stream Recon?<span></span></summary>
+          <div class="faq-body">Point RYLI at any live seller and she scouts their room, ranking every big spender by what they&rsquo;ve actually dropped. Walk into your own show already knowing who the whales are — and reach out to them with a message of your own. Pro feature.</div>
+        </details>
+        <details class="faq-item">
+          <summary>Do I need a label printer for ThermalFlow?<span></span></summary>
+          <div class="faq-body">Only if you want to use it. ThermalFlow is optional and off by default. When it&rsquo;s on and you&rsquo;ve connected a USB label printer, RYLI prints a shipping label — buyer, item and price — the instant a lot sells. Everything else works with no printer at all.</div>
+        </details>
+      </div>
+
+      <div class="faqcat">
+        <div class="faqcat__label">Plans &amp; billing</div>
+        <details class="faq-item">
+          <summary>How much is RYLI Pro?<span></span></summary>
+          <div class="faq-body">$15.99 / month, with 20% off your first month. The core overlay stays free forever with no trial clock — Pro unlocks Ryli&rsquo;s voice co-host, Breaker Tools, Stream Recon, the automations, premium themes and more. See the full breakdown on the <a href="pricing">pricing page</a>.</div>
+        </details>
+        <details class="faq-item">
+          <summary>What happens after my free trial?<span></span></summary>
+          <div class="faq-body">Your core overlay — themes, leaderboards, milestone celebrations, the announcer, and your all-time/live Insights stats — stays free forever. Your camera feed in the jumbotron is free too. Pro-only features (talking to Ryli, your Top buyers &amp; Suggested outreach boards, premium themes, Ultra FX, premium voices, custom banners, auto auctions and giveaways, label printing) require a subscription to keep using after the 10-day trial.</div>
+        </details>
+        <details class="faq-item">
+          <summary>Can I cancel anytime?<span></span></summary>
+          <div class="faq-body">Yes. Manage or cancel your subscription anytime from your <a href="https://polar.sh/ryli/portal">subscription portal</a> — no lock-in, no cancellation fees. Your core overlay keeps working free after you cancel.</div>
+        </details>
+      </div>
+
+      <div class="faqcta">
+        <h2>Still have a question?</h2>
+        <p>Grab RYLI free and try it in your next show, or send us a note — a real person answers.</p>
+        <div class="faqcta__row">
+          <a class="btn btn-primary" href="https://buy.polar.sh/polar_cl_xqkH5f7DZ2C1GAgEAv0Yr2QL2HJofywVbWQqZ2ogR0x" data-polar-checkout data-polar-checkout-theme="dark">Start RYLI Pro</a>
+          <a class="btn btn-outline" href="mailto:hello@ryliapp.com">Email us</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer__top">
+      <div>
+        <div class="footer__brand">
+          <img src="assets/images/ryliring-64.png" width="26" height="26" alt="RYLI" />
+          <span>RYLI</span>
+        </div>
+        <p class="footer__tagline">Run your live intelligently.</p>
+      </div>
+      <div class="footer__links">
+        <a href="index.html#features">Features</a>
+        <a href="pricing">Pricing</a>
+        <a href="faq">FAQ</a>
+        <a href="system-requirements">System Requirements</a>
+        <a href="changelog">Changelog</a>
+        <a href="privacy">Privacy</a>
+        <a href="terms">Terms</a>
+        <a href="https://polar.sh/ryli/portal">Manage subscription</a>
+        <a href="mailto:hello@ryliapp.com">Contact</a>
+      </div>
+    </div>
+    <div class="footer__bottom">© 2026 RYLI. Built for the people behind the stream.</div>
+  </div>
+</footer>
+
+<!-- Polar checkout embed — turns the Start RYLI Pro link into an overlay modal. -->
+<script src="https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.1/dist/embed.global.js" defer data-auto-init></script>
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,5 +1,22 @@
 [
   {
+    "version": "2.2.10",
+    "date": "2026-11-29",
+    "highlights": [
+      "🤖 Smarter diagnostics — if something ever isn't working right (your break board, ThermalFlow printing, bid wars, auto-auctions — anything), go to Settings → About → Export Diagnostics, save the file to your PC, and email it to us at hello@ryliapp.com with a quick note about what happened. The export now captures a clear health snapshot of every major part of RYLI, so we can pinpoint and fix your issue fast.",
+      "✨ Plus a round of improvements and fixes under the hood."
+    ]
+  },
+  {
+    "version": "2.2.9",
+    "date": "2026-11-27",
+    "highlights": [
+      "🎬 Large Break Mode — a round of improvements for big breaks and surprise sets: multi-copy spots now stay on the board with a live count until every copy is gone, sold-out detection is more accurate, the announcer stays focused on your featured hits, and busy shows run smoother.",
+      "🔨 Auto Auctions now work correctly for surprise sets and breaks — when a spot sells, RYLI starts your next auction for you automatically.",
+      "🔀 NEW — Shuffle: give your board a quick on-camera shuffle, then hit Reset to put the tiles back. It's purely visual — it never changes your randomizer, your winners, or any sold spots. Find it in Board View."
+    ]
+  },
+  {
     "version": "2.2.8",
     "date": "2026-11-27",
     "highlights": [
