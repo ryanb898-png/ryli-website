@@ -1,5 +1,17 @@
 [
   {
+    "version": "2.2.11",
+    "date": "2026-12-07",
+    "highlights": [
+      "🎰 NEW — Vending Machine Mode: show your surprise sets as a glowing, stocked vending machine your buyers watch fill up and sell out live. It runs virtually hands-free — when a spot sells, RYLI opens the next one on her own, and if a buyer's payment doesn't go through she calls it out and re-opens that spot once it's sorted. Name your machine, pick its glow and marquee, run it from your break board. (In beta!)",
+      "🎁 NEW — Giveaway timing you control: run your auto giveaways on a timer instead of back-to-back. Pick an interval — every 5, 10, 15, 20, 30, 45 or 60 minutes — and RYLI spaces them out so you can stagger giveaways across your whole show instead of firing them one right after another.",
+      "🎛️ A cleaner cockpit — RYLI Studio: your most-reached-for controls now sit as clean, one-tap buttons right inside RYLI Studio, and your automated tasks live there too — so you can run your whole show from one tidy place instead of digging through Settings mid-stream.",
+      "🎄 NEW — Holiday raid alert: a festive Christmas raid takeover is your default raid clip through the holidays, with your raider's name and picture front and center. Not your style? Switch back to the Futuristic, Legacy or Standard look anytime — and it returns to your usual clip on its own after the season.",
+      "✨ Plus steadier auto-auctions through breaks and surprise sets, and the usual round of fixes and polish.",
+      "❤️ From our family to yours — thank you for an incredible year. I hope you all have a wonderful holiday season with the people you love, and I can't wait to help you take your streams to the next level in the new year. 🎄🤑💸"
+    ]
+  },
+  {
     "version": "2.2.10",
     "date": "2026-11-29",
     "highlights": [
