@@ -3,6 +3,18 @@
   "compatibility_date": "2025-01-01",
   "main": "src/index.js",
 
+  // Plaintext runtime vars. These MUST live here, not only in the dashboard:
+  // `wrangler deploy` replaces the worker's runtime vars with this block, so a
+  // flag set only in the dashboard is silently wiped on the next code deploy.
+  // (Secrets -- POLAR_OAT, POLAR_WRITE_OAT, etc. -- are managed separately and
+  // are NOT touched by deploys, so they stay out of this file.)
+  //   REWARDS_AUTO_GRANT '1' = free months auto-apply to the host's next Polar
+  //   bill (src/rewards.js). Unset/anything-else = email the founder to apply by
+  //   hand. Turned on 2026-12-08.
+  "vars": {
+    "REWARDS_AUTO_GRANT": "1"
+  },
+
   // ONLY ./public IS SERVED. Everything else in this repo -- .git, src/,
   // node_modules/, scripts/, .claude/ -- is unreachable by construction.
   //
