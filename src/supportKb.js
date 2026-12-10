@@ -244,7 +244,7 @@ postage/shipping labels.)
 - Date filters: view all-time, the last 7 / 30 / 365 days, or a custom range.
 - Where the data comes from: everything RYLI tracked LIVE during your OWN shows (you
   are left out of your own buyer stats so they aren't skewed). It stays on your
-  computer. Whatnot today; TikTok and eBay Live are on the roadmap.
+  computer. Whatnot today; eBay Live is on the roadmap.
 
 ## Stream Recon — competitive insight and buyer discovery
 Stream Recon is RYLI's live competitive-research tool. You point it at OTHER live
@@ -266,7 +266,7 @@ buyers to invite to your own shows.
   buyers or sellers. Because it's local, accurate data depends on keeping RYLI
   open — app open means it's tracking, app closed means it isn't. No background
   cloud tracking.
-- Platform: Whatnot today. (TikTok, eBay Live, and Fanatics are on the roadmap.)
+- Platform: Whatnot today. (eBay Live and Fanatics are on the roadmap.)
 - It's off by default — you turn it on in RYLI. Stream Recon is a newer feature we
   are still polishing, and access is currently extended (free for now) while we
   finish hardening it.

@@ -1,5 +1,15 @@
 [
   {
+    "version": "2.2.13",
+    "date": "2026-12-10",
+    "highlights": [
+      "🔨 Auto auctions now run on every break — random spot, divvy and custom boards, not just surprise sets. When a spot sells, RYLI opens your next auction for you automatically.",
+      "🎛️ Your break board stays the way you set it up — a custom or random board no longer flips itself into the XL vending view. XL is always your choice on the rocker, never forced.",
+      "⚡ Smoother controls — dropdowns and text boxes in Settings and Break Mode stay responsive, and you can press Esc to close any open panel so nothing ever traps you.",
+      "✨ Plus the usual round of fixes and polish. Thank you for streaming with RYLI. 💜"
+    ]
+  },
+  {
     "version": "2.2.12",
     "date": "2026-12-09",
     "highlights": [
@@ -533,7 +543,7 @@
       "🔊 Ryli is LOUDER and clearer. She now cuts through your music and your talking without you touching a thing. If she ends up too loud for your taste, the Voice slider on your dashboard has you covered.",
       "🎧 She stays audible across every one of your OBS scenes.",
       "🚀 A clearer Launch Whatnot Show button, with the Whatnot logo so it is easy to find. If your show window closes unexpectedly, the button turns red and offers to bring it straight back.",
-      "🖥️ NEW — Platforms page, replacing Account. One place to switch on the platforms you stream to, with step-by-step launch instructions for each. TikTok Shop LIVE is listed as coming soon.",
+      "🖥️ NEW — Platforms page, replacing Account. One place to switch on the platforms you stream to, with step-by-step launch instructions for each.",
       "🎥 NEW — Creator mode, for streamers who don't sell live. Tell RYLI during setup that you stream but don't sell, and she drops the auction language, the leaderboards and the sales pages, and swaps in follow and chat prompts instead. Twitch, YouTube, anywhere.",
       "⚡ A smoother overlay on ordinary hardware, with no change to how anything looks.",
       "⚠️ RYLI now tells you if you pick an FX quality your PC may struggle with. It never blocks you — if you run OBS on a second machine, Ultra is still the right choice.",

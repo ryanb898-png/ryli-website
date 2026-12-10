@@ -6,7 +6,7 @@
 <script>!function(w,d,s,u){if(w.oaiq)return;var q=function(){q.q.push(arguments)};q.q=[];w.oaiq=q;var j=d.createElement(s);j.async=1;j.src=u;var f=d.getElementsByTagName(s)[0];f.parentNode.insertBefore(j,f)}(window,document,"script","https://bzrcdn.openai.com/sdk/oaiq.min.js");oaiq("init",{pixelId:"StZb8h2pJ6Rucs163K6cM9",debug:false});</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>RYLI Setup Guide — Install, Connect OBS, and Go Live</title>
-<meta name="description" content="Set up RYLI in two parts: install it and connect OBS, then start your show. Whatnot step by step (including the launch button people miss), Twitch and TikTok as they stand today, plus running on a Mac with Parallels." />
+<meta name="description" content="Set up RYLI in two parts: install it and connect OBS, then start your show. Whatnot step by step (including the launch button people miss), Twitch as it stands today, plus running on a Mac with Parallels." />
 <link rel="canonical" href="https://ryli.app/setup-guide" />
 
 <!-- Open Graph / Twitter: without these, every link shared into a Discord,
@@ -14,7 +14,7 @@
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="RYLI" />
 <meta property="og:title" content="RYLI Setup Guide — Install, Connect OBS, and Go Live" />
-<meta property="og:description" content="Set up RYLI in two parts: install it and connect OBS, then start your show. Whatnot step by step (including the launch button people miss), Twitch and TikTok as they stand today, plus running on a Mac with Parallels." />
+<meta property="og:description" content="Set up RYLI in two parts: install it and connect OBS, then start your show. Whatnot step by step (including the launch button people miss), Twitch as it stands today, plus running on a Mac with Parallels." />
 <meta property="og:url" content="https://ryli.app/setup-guide" />
 <meta property="og:image" content="https://ryli.app/assets/images/og-cover-v2.png" />
 <meta property="og:image:width" content="1200" />
@@ -22,7 +22,7 @@
 <meta property="og:image:alt" content="RYLI — the OBS overlay and AI voice co-host for live sellers and streamers" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="RYLI Setup Guide — Install, Connect OBS, and Go Live" />
-<meta name="twitter:description" content="Set up RYLI in two parts: install it and connect OBS, then start your show. Whatnot step by step (including the launch button people miss), Twitch and TikTok as they stand today, plus running on a Mac with Parallels." />
+<meta name="twitter:description" content="Set up RYLI in two parts: install it and connect OBS, then start your show. Whatnot step by step (including the launch button people miss), Twitch as it stands today, plus running on a Mac with Parallels." />
 <meta name="twitter:image" content="https://ryli.app/assets/images/og-cover-v2.png" />
 
 <link rel="icon" type="image/x-icon" href="assets/favicon/favicon.ico" />
@@ -191,7 +191,6 @@
           <button class="showcase-toggle__btn is-active" data-show-panel="whatnot" type="button">Whatnot</button>
           <button class="showcase-toggle__btn" data-show-panel="mac" type="button">On a Mac</button>
           <button class="showcase-toggle__btn" data-show-panel="twitch" type="button">Twitch</button>
-          <button class="showcase-toggle__btn" data-show-panel="tiktok" type="button">TikTok</button>
         </div>
 
         <!-- ---------- WHATNOT ---------- -->
@@ -266,13 +265,6 @@
           <p class="desc">What is <em>not</em> there yet is reading your Twitch chat and events, so leaderboards and celebrations have nothing to react to. That connection is in progress. In the meantime, in RYLI choose <strong>"I stream, but don't sell live"</strong> during setup — or in <strong>Settings → Platforms</strong> — and the sales pages stay out of your way.</p>
         </div>
 
-        <!-- ---------- TIKTOK ---------- -->
-        <div class="showcase-panel" data-panel="tiktok">
-          <div class="feature__eyebrow"><span class="icon-badge">⚫</span>TikTok Shop LIVE <span class="tag">OVERLAY ONLY</span></div>
-          <h2>The overlay works. The live data doesn&rsquo;t &mdash; yet.</h2>
-          <p class="desc">Same position as Twitch: the overlay itself works anywhere OBS streams, but RYLI cannot yet read TikTok's bids and chat, so the live reactions have nothing to feed on.</p>
-          <p class="desc">TikTok also gates OBS streaming behind a follower threshold on their side, which is worth knowing before you plan around it. Set RYLI to <strong>"I stream, but don't sell live"</strong> for now.</p>
-        </div>
       </section>
 
       <section class="guide-outro">
