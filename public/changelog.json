@@ -1,5 +1,19 @@
 [
   {
+    "version": "2.2.14",
+    "date": "2026-12-12",
+    "highlights": [
+      "🎮 NEW — Chat Engagement (Pro): let your viewers set off fun on-stream moments just by typing a command in chat. Flip it on in the new Chat Engagement tab and pick which of these four mini-games to allow:",
+      "⛈️ Storm (#storm) — a rain & lightning storm rolls in, and the harder chat spams it, the bigger it gets, then it fades when they stop.",
+      "🎆 Fireworks (#fireworks) — a full-screen fireworks show, booms and all.",
+      "⚔️ Duel (#duel) — one viewer calls out a duel, the next to type #duel accepts, and they battle it out for a winner.",
+      "🦆 Duck Race (#duckrace) — up to three viewers grab a lane, then spam #duck to race their own duck to the finish line.",
+      "🎰 NEW — Electric Energy backdrop for the Vending Machine: a high-voltage video background for your vending-machine board. Pick it under Back Drop — it plays with the same arcade soundtrack.",
+      "🔧 Auto-auction patches — more reliable auto-auctions across your breaks.",
+      "✨ Plus the usual round of fixes and polish. Thank you for streaming with RYLI. 💜"
+    ]
+  },
+  {
     "version": "2.2.13",
     "date": "2026-12-10",
     "highlights": [
