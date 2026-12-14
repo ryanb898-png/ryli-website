@@ -90,7 +90,26 @@ barely have to touch it.
   when you don't. RYLI keeps your show running either way.
 - The audio mixer matches OBS exactly — the levels and fader positions you set in
   RYLI are the levels in OBS, and they stick between sessions.
+- Adjust Ryli's voice volume and your sound-effects volume from two small audio
+  buttons in the RYLI Studio toolbar: the microphone icon sets how loud Ryli
+  speaks (with a mute), and the speaker icon sets your bid chimes and celebration
+  sounds (with its own mute). Both match OBS and stick between shows.
 - You still need OBS installed; Studio drives it for you.
+
+### Where features live (how to find things)
+Most of RYLI is run from buttons in RYLI Studio, not from deep menus. Quick map:
+- The Face Cam button opens the Jumbotron pop-out: your theme and FX, face cam,
+  bid sounds, raid alerts, info cards, Follow-Me socials, Donation Detection,
+  custom ad banners, card wording, the ticker rail, and chat mini-games.
+- The Automation button opens Automated Tasks: Auto Auctions, Auto Chat, and
+  Giveaway auto-restart.
+- The Hype Meter button opens the Hype Meter.
+- The Break Center banner runs card breaks (switch turns the board on; the banner
+  opens the Break Center, including Board Settings).
+- The Stream Store button opens the Stream Store.
+- Across the top of the app are the RYLI Studio, Stream Recon, Insights, and
+  Settings tabs. Settings holds Bid Wars, ThermalFlow, Stream Store, Connections
+  (OBS), Platforms, and About.
 
 ## Connecting OBS
 RYLI's overlay is an OBS Browser Source. The easiest way:
@@ -106,12 +125,26 @@ RYLI's overlay is an OBS Browser Source. The easiest way:
   hardware encoder).
 
 ## Going live on Whatnot
-- Click Go Live in RYLI. It opens a Chrome window to Whatnot. Start your show
-  from your own Whatnot dashboard as usual — RYLI reads your show's live data
-  from that browser.
-- If Go Live doesn't open Chrome, Windows or antivirus may be blocking it. Try
-  running RYLI as administrator, or check your antivirus / Windows Security
-  "blocked apps" list for Chrome.
+Start every show from RYLI's own button — this is the step people miss most. RYLI
+can only read a show window she opened herself. If you start your show in your own
+browser (even the same account, even the same show), she sees nothing: no bids,
+chat, leaderboards, or celebrations, and no sales tracked. Steps:
+1. Click "Launch Whatnot Show" at the top of RYLI. This opens a dedicated window
+   that RYLI watches. Log in there as normal.
+2. In that window, click your profile picture (top-right corner of Whatnot), then
+   click Shows, and open your show.
+3. Click OBS Tools, then scroll down to the bottom-right of the page and click
+   Connect to OBS. (These are Whatnot's own buttons — this is the step people most
+   often can't find.)
+4. Click Start Show at the top of the page, then click Open Show. That is what
+   actually puts you live.
+5. Leave that window open for the whole show — do not close it mid-show. If it
+   gets closed, the launch button in RYLI turns red so you can reopen and continue.
+Set your Whatnot username once in Settings, then Platforms, so RYLI tracks only
+your own shows.
+- If the launch button doesn't open the window, Windows or antivirus may be
+  blocking it. Try running RYLI as administrator, or check your antivirus /
+  Windows Security "blocked apps" list.
 - RYLI only tracks your own show. If you watch or raid someone else's stream, it
   pauses tracking so their data never mixes into yours.
 
@@ -124,9 +157,11 @@ RYLI's overlay is an OBS Browser Source. The easiest way:
 - She also announces break moments, shoutouts, and celebrations.
 
 ## Automated Tasks (Pro)
-Jobs RYLI can run for you mid-show, so you can focus on selling. They live in
-Settings, then Automated Tasks. Each has its own on/off hotkey, and Ryli says out
-loud when you turn one on or off.
+Jobs RYLI can run for you mid-show, so you can focus on selling. Open the
+Automation button in RYLI Studio (the main screen). Each has its own on/off
+hotkey, and Ryli says out loud when you turn one on or off. (Tip: use an F-key for
+the hotkey — on Windows, Ctrl+Alt+<letter> combos are read as AltGr and often
+never fire.)
 - Auto Chat: post your own messages into your Whatnot chat automatically (like a mod
   Announce). You get up to four message slots, each with its own hotkey and an
   optional timer so it reposts on a schedule, and Ryli can read the message aloud.
@@ -135,17 +170,36 @@ loud when you turn one on or off.
 - Giveaway auto-restart: after a giveaway winner is drawn, RYLI opens a fresh round
   of that same giveaway for you automatically.
 
-## Themes, overlay, and appearance
-- Free tier includes three base themes; Pro unlocks premium colorways, Ultra FX,
-  the ticker rail, custom ad banners, and your webcam in the jumbotron.
-- Everything is in Settings, then Appearance and FX.
-- FX quality (Lite / Balanced / Ultra) auto-detects from your hardware but is
-  always adjustable.
+## Overlay look, cards, and the jumbotron
+Everything about how your overlay looks and what pops up on it lives behind the
+Face Cam button in RYLI Studio, which opens the Jumbotron pop-out — a live preview
+with tabs across the top.
+- Theme tab: your theme and FX. Free includes three base themes; Pro unlocks
+  premium colorways and Ultra FX. FX quality (Lite / Balanced / Ultra) auto-detects
+  from your hardware but is always adjustable.
+- Jumbotron tab: turn on your face cam (free on every plan, off by default) and
+  pick your camera — Test locks it on the preview so you can check framing. Also
+  your bid sounds pack and raid alert style.
+- Info Cards tab: card rotation and which cards appear; add your social handles to
+  a Follow-Me card; Donation Detection (Announce donations, with an Edit button to
+  set the word to watch — default "donate"); plus Pro items, custom ad banners and
+  card wording.
+- Chat Engagement tab (Beta): let viewers set off on-screen moments by typing chat
+  commands — Storm, Fireworks, Duel, and Duck Race — each with its own cooldown.
+- The ticker rail (Pro — a scrolling message band) and the product rail (your
+  shop's items scrolling on the overlay, from uploads or your live Whatnot shop)
+  are also set up from RYLI Studio.
+
+## Hype Meter (Pro)
+A viewer-powered meter that fills as your chat gets going and triggers a payoff
+when it maxes out. Open the Hype Meter button in RYLI Studio to set it up. Only
+typed chat messages fill it — taps and reactions don't — so it rewards a room
+that's actually talking.
 
 ## Stream Store (Pro)
-The Stream Store is a built-in store of extra add-ons for your stream, in Settings,
-then Stream Store. New drops are added over time without needing an app update, so
-it keeps growing.
+The Stream Store is a built-in store of extra add-ons for your stream. Open it from
+the Stream Store button in RYLI Studio, or Settings, then Stream Store. New drops
+are added over time without needing an app update, so it keeps growing.
 - What's in it: extra overlay add-ons like animated graphics/charms, stream GFX
   (frames and graphics), sound bytes, and Stream Deck icon packs. Items are grouped
   into categories you can browse.
@@ -185,9 +239,10 @@ Breaker Tools is a full breaking toolkit for Whatnot card breaks:
   manager. For league breaks, the NFL/NBA/MLB/NHL presets already come with the
   official team logos and colors, so you don't have to add those yourself. Uploads
   take a standard image file (PNG, JPG, and similar).
-You turn it on from your RYLI dashboard (the Breaker control there), and the board
-and roster open right from the dashboard. It's a Pro feature and is off until you
-switch it on.
+You run it from the Break Center banner in RYLI Studio: the switch on the banner
+turns the break board on, and the banner itself opens the Break Center — where you
+Build a board or Sync from Whatnot, open the roster, and find Board Settings. It's
+a Pro feature and is off until you switch it on.
 
 ## Mystery games and surprise sets (XL Break Mode)
 RYLI supports surprise sets and mystery-game breaks through XL Break Mode (part of

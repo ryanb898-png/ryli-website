@@ -64,7 +64,7 @@
     <div class="container">
       <span class="eyebrow-badge"><span class="dot"></span>Setup Guide</span>
       <h1>Get RYLI running, <span class="grad-text">then go live.</span></h1>
-      <p class="guide__intro">Two parts. <strong>Part one</strong> gets RYLI installed and talking to OBS — do it once and you are done. <strong>Part two</strong> is how you actually start a show, which depends on where you sell. Never used OBS before? You are in the right place; no experience needed.</p>
+      <p class="guide__intro"><strong>Part one</strong> gets RYLI installed and talking to OBS — do it once and you are done. <strong>Part two</strong> is how you actually start a show, which depends on where you sell. <strong>Part three</strong> is a plain-English reference for turning on every feature once you are live. Never used OBS before? You are in the right place; no experience needed.</p>
 
       <!-- Video slot. Empty for now — drop an <iframe> or <video> in here and
            remove the hidden attribute when there is something to show. -->
@@ -85,6 +85,7 @@
         <a href="#step-connect">3. Connect them</a>
         <a href="#step-camera">4. Product camera</a>
         <a href="#golive">5. Go live</a>
+        <a href="#using">6. Using RYLI</a>
       </nav>
 
       <!-- ================= PART ONE — GET RUNNING ================= -->
@@ -206,23 +207,27 @@
           <div class="guide-steps">
             <details class="faq-item guide-step" open>
               <summary>1. Click "Launch Whatnot Show" in RYLI</summary>
-              <div class="faq-body">It is the button in RYLI's header. This opens a dedicated window just for Whatnot — the one RYLI watches. Log in there as normal; it stays separate from your everyday browser.</div>
+              <div class="faq-body">It is the button at the top of RYLI. This opens a dedicated window just for Whatnot — the one RYLI watches. Log in there as normal; it stays separate from your everyday browser. Everything below happens <em>inside that window</em>, on Whatnot's own site.</div>
             </details>
             <details class="faq-item guide-step">
-              <summary>2. In that window: Shows → OBS Tools → Connect to OBS</summary>
-              <div class="faq-body">These are Whatnot's own buttons, on their site. <strong>Connect to OBS</strong> sits in the bottom-right of the page.</div>
+              <summary>2. Click your profile picture → Shows</summary>
+              <div class="faq-body">Your profile picture is in the top-right corner of Whatnot. Click it, then click <strong>Shows</strong>, and open the show you want to run.</div>
             </details>
             <details class="faq-item guide-step">
-              <summary>3. Start Show → Open Show</summary>
-              <div class="faq-body">Also Whatnot's buttons. This is what actually puts you live.</div>
+              <summary>3. Click OBS Tools → scroll down → Connect to OBS</summary>
+              <div class="faq-body">Click <strong>OBS Tools</strong>. Then <strong>scroll down to the bottom-right of the page</strong> and click <strong>Connect to OBS</strong>. These are Whatnot's own buttons — this is Whatnot hooking into the same OBS you already set up, and the step people most often can't find.</div>
             </details>
             <details class="faq-item guide-step">
-              <summary>4. Leave that window running</summary>
-              <div class="faq-body">Run the whole auction from it, or leave it open in the background and control the show from a phone or tablet on the same account. Either way, do not close it mid-show.</div>
+              <summary>4. Click Start Show (up top) → Open Show</summary>
+              <div class="faq-body"><strong>Start Show</strong> is at the <strong>top</strong> of the page. Click it, then click <strong>Open Show</strong>. That is what actually puts you live.</div>
             </details>
             <details class="faq-item guide-step">
-              <summary>Set your Whatnot username in RYLI</summary>
-              <div class="faq-body"><strong>Settings → Platforms</strong>. This is how RYLI knows to track only <em>your</em> shows — if you browse someone else's stream, she stops recording so their buyers never end up in your history.</div>
+              <summary>5. Leave that window running</summary>
+              <div class="faq-body">Run the whole auction from it, or leave it open in the background and control the show from a phone or tablet on the same account. Either way, do not close it mid-show. If it does get closed, the launch button in RYLI turns red so you can reopen and pick straight back up.</div>
+            </details>
+            <details class="faq-item guide-step">
+              <summary>First time only — set your Whatnot username in RYLI</summary>
+              <div class="faq-body"><strong>Settings → Platforms</strong>, and type your Whatnot username. This is how RYLI knows to track only <em>your</em> shows — if you browse someone else's stream, she stops recording so their buyers never end up in your history.</div>
             </details>
           </div>
         </div>
@@ -265,6 +270,186 @@
           <p class="desc">What is <em>not</em> there yet is reading your Twitch chat and events, so leaderboards and celebrations have nothing to react to. That connection is in progress. In the meantime, in RYLI choose <strong>"I stream, but don't sell live"</strong> during setup — or in <strong>Settings → Platforms</strong> — and the sales pages stay out of your way.</p>
         </div>
 
+      </section>
+
+      <!-- ================= PART THREE — USING RYLI ================= -->
+      <h2 class="guide-part" id="using">Part three — using RYLI</h2>
+      <p class="desc" style="max-width:760px;">You run everything from <strong>RYLI Studio</strong> — the main screen when you open the app. Almost everything RYLI does lives behind a few buttons there, not buried in menus. Here is where each feature is and how to switch it on. Items marked <span class="tag pro">PRO</span> need RYLI Pro (every install gets a 10-day trial with all of it unlocked); everything else works on the free plan.</p>
+
+      <!-- ---------- RYLI STUDIO ---------- -->
+      <section class="guide-step-section" id="using-studio">
+        <div class="feature__eyebrow"><span class="icon-badge">🎛️</span>RYLI Studio — your control room</div>
+        <h2>The main screen</h2>
+        <p class="desc">Your scene, cameras, sources, and an audio mixer all live on one screen, over a live preview of your actual overlay. OBS still broadcasts, but you barely touch it.</p>
+        <div class="guide-steps">
+          <details class="faq-item guide-step" open>
+            <summary>Move or resize anything on your overlay</summary>
+            <div class="faq-body">The preview in the middle of RYLI Studio is the real overlay OBS shows. Drag the boxes on it to position widgets. Turn on <strong>Safe zone</strong> / <strong>Mobile guide</strong> to see where phone viewers will actually see things, since most of your audience is on a phone.</div>
+          </details>
+          <details class="faq-item guide-step">
+            <summary>Add a camera, phone, or screen</summary>
+            <div class="faq-body">Click <strong>Add More</strong> in RYLI Studio and pick what you want — a camera, screen capture, DroidCam phone, game capture, extra audio. RYLI adds it to OBS for you; you never build it in OBS by hand.</div>
+          </details>
+          <details class="faq-item guide-step">
+            <summary>Turn Ryli's voice or your sound effects up or down</summary>
+            <div class="faq-body">Two small audio buttons sit in the RYLI Studio toolbar. The <strong>microphone</strong> icon is <strong>Ryli's voice</strong> — click it for a volume slider and a mute for how loud she speaks. The <strong>speaker</strong> icon is your <strong>sound effects</strong> (bid chimes and celebration sounds) — click it for its own slider and mute. The levels match OBS exactly and stick between shows, so set them once and forget it.</div>
+          </details>
+          <details class="faq-item guide-step">
+            <summary>Mix the rest of your audio / hide OBS</summary>
+            <div class="faq-body">Your mic, camera and other source levels live in the Studio audio mixer, matching OBS exactly. Pop OBS up beside RYLI or hide it with one click whenever you like.</div>
+          </details>
+          <details class="faq-item guide-step">
+            <summary>Pick your platform and go live</summary>
+            <div class="faq-body">The <strong>GO LIVE</strong> pill at the top sets your platform (which decides your overlay size and layout) and launches your show window. On Whatnot it is the <strong>Launch Whatnot Show</strong> button — see Part two above for the full go-live steps.</div>
+          </details>
+        </div>
+      </section>
+
+      <!-- ---------- JUMBOTRON / FACE CAM ---------- -->
+      <section class="guide-step-section" id="using-look">
+        <div class="feature__eyebrow"><span class="icon-badge">🖼️</span>Your overlay look &amp; on-screen cards</div>
+        <h2>Behind the Face Cam button</h2>
+        <p class="desc">Everything about how your overlay looks and what pops up on it lives behind the <strong>Face Cam</strong> button in RYLI Studio. It opens the <strong>Jumbotron</strong> pop-out — a live preview with tabs across the top.</p>
+        <div class="guide-steps">
+          <details class="faq-item guide-step" open>
+            <summary>Change your theme &amp; effects</summary>
+            <div class="faq-body"><strong>Theme</strong> tab. Free gives you three base themes; <span class="tag pro">PRO</span> unlocks the premium colorways and Ultra FX. FX quality (Lite / Balanced / Ultra) auto-detects from your PC but you can set it yourself.</div>
+          </details>
+          <details class="faq-item guide-step">
+            <summary>Put your face in the jumbotron</summary>
+            <div class="faq-body"><strong>Jumbotron</strong> tab — turn on your camera and pick your device. It is free on every plan and off by default. Hit <strong>Test</strong> to lock it on the preview so you can check your framing. This is piped through RYLI, not a second OBS source.</div>
+          </details>
+          <details class="faq-item guide-step">
+            <summary>Bid sounds &amp; raid alerts</summary>
+            <div class="faq-body">In the Jumbotron pop-out: pick your <strong>Bid sounds</strong> pack, and choose a <strong>Raid alert</strong> style for when someone raids your show.</div>
+          </details>
+          <details class="faq-item guide-step">
+            <summary>Info cards &amp; your social handles (Follow-Me)</summary>
+            <div class="faq-body"><strong>Info Cards</strong> tab. Turn on card rotation and choose which cards appear. Add your Instagram / TikTok / etc. handles to a <strong>Follow-Me</strong> card so viewers know where to find you.</div>
+          </details>
+          <details class="faq-item guide-step">
+            <summary>Donation Detection — call out donors</summary>
+            <div class="faq-body"><strong>Info Cards</strong> tab → <strong>Announce donations</strong>. RYLI shouts out anyone who buys your donation listing and adds them to a sponsor board. Hit <strong>Edit</strong> to set the word to watch for (default: <em>donate</em>) — it must match the first word of your listing's name.</div>
+          </details>
+          <details class="faq-item guide-step">
+            <summary>Custom ad banners &amp; card wording <span class="tag pro">PRO</span></summary>
+            <div class="faq-body"><strong>Info Cards</strong> tab. Upload your own banner images to rotate on the jumbotron, and reword any info card to say exactly what you want.</div>
+          </details>
+          <details class="faq-item guide-step">
+            <summary>Ticker rail <span class="tag pro">PRO</span></summary>
+            <div class="faq-body">A scrolling band along the top or bottom of your jumbotron. Turn it on in RYLI Studio and type up to three of your own messages (or let it fall back to a RYLI promo line).</div>
+          </details>
+          <details class="faq-item guide-step">
+            <summary>Chat mini-games <span class="tag">BETA</span></summary>
+            <div class="faq-body"><strong>Chat Engagement</strong> tab → <strong>Enable Chat Engagement</strong>. Your viewers set off on-screen moments by typing commands in chat — Storm, Fireworks, Duel, and Duck Race — each with its own cooldown so it never spams your show.</div>
+          </details>
+          <details class="faq-item guide-step">
+            <summary>Product rail — show your shop scrolling</summary>
+            <div class="faq-body">A strip of your products across the overlay, pulled from items you upload or straight from your live Whatnot shop, with optional glow and scroll. Set it up from its pop-out in RYLI Studio.</div>
+          </details>
+        </div>
+      </section>
+
+      <!-- ---------- AUTOMATION ---------- -->
+      <section class="guide-step-section" id="using-automation">
+        <div class="feature__eyebrow"><span class="icon-badge">🤖</span>Jobs Ryli runs for you — Automation <span class="tag pro">PRO</span></div>
+        <h2>Behind the Automation button</h2>
+        <p class="desc">Click <strong>Automation</strong> in RYLI Studio. These run mid-show so you can focus on selling. Each has its own on/off hotkey, and Ryli says out loud when you turn one on or off.</p>
+        <div class="guide-steps">
+          <details class="faq-item guide-step" open>
+            <summary>Auto Auctions — re-run a listing after it sells</summary>
+            <div class="faq-body">Turn on <strong>Auto Auctions</strong> and RYLI automatically re-starts the same auction listing after it sells. You choose whether to relist <em>every</em> lot or <em>only the lots that got no bids</em>. If one lot gets no bids it stops itself and says so out loud — flip it back on when you are ready.</div>
+          </details>
+          <details class="faq-item guide-step">
+            <summary>Auto Chat — post your own messages automatically</summary>
+            <div class="faq-body">Up to <strong>four</strong> saved messages (like a mod Announce), each with its own hotkey and an optional timer so it reposts on a schedule. Ryli can read each one aloud too.</div>
+          </details>
+          <details class="faq-item guide-step">
+            <summary>Giveaway auto-restart</summary>
+            <div class="faq-body">After a giveaway winner is drawn, RYLI opens a fresh round of that same giveaway for you — no re-clicking between rounds.</div>
+          </details>
+          <details class="faq-item guide-step">
+            <summary>A hotkey isn't working?</summary>
+            <div class="faq-body">On Windows, <strong>Ctrl+Alt+&lt;letter&gt;</strong> combos are read as "AltGr" and often never fire. Use an <strong>F-key</strong> (like F2) instead — those are reliable.</div>
+          </details>
+        </div>
+      </section>
+
+      <!-- ---------- HYPE METER ---------- -->
+      <section class="guide-step-section" id="using-hype">
+        <div class="feature__eyebrow"><span class="icon-badge">🔥</span>Hype Meter <span class="tag pro">PRO</span></div>
+        <h2>A viewer-powered meter</h2>
+        <p class="desc">Click <strong>Hype Meter</strong> in RYLI Studio to set it up. It fills as your chat gets going and triggers a payoff when it maxes out. Only typed chat messages fill it — taps and reactions do not — so it rewards a room that is actually talking.</p>
+      </section>
+
+      <!-- ---------- BREAK CENTER ---------- -->
+      <section class="guide-step-section" id="using-breaks">
+        <div class="feature__eyebrow"><span class="icon-badge">🃏</span>Card breaks — Break Center <span class="tag pro">PRO</span></div>
+        <h2>For card breakers</h2>
+        <p class="desc">A full breaking toolkit with a live board on your overlay. On the <strong>Break Center</strong> banner in RYLI Studio: the switch turns the board on, and the banner itself opens the Break Center.</p>
+        <div class="guide-steps">
+          <details class="faq-item guide-step" open>
+            <summary>Build a board, or Sync from Whatnot</summary>
+            <div class="faq-body">Inside the Break Center, <strong>Build a board</strong> by hand, or <strong>Sync from Whatnot</strong> (also called Build from Whatnot) to link it to a real Whatnot break. Once linked, the board updates <em>automatically and live</em> — as each spot sells on Whatnot, RYLI marks it sold with the buyer's name, no re-syncing per sale.</div>
+          </details>
+          <details class="faq-item guide-step">
+            <summary>League presets &amp; break formats</summary>
+            <div class="faq-body">NFL, NBA, MLB, NHL and more come with official team logos and colors. Run Pick Your Team, Random Team, and other formats, plus mini-game signs (Stash or Pass, etc.) and a countdown that prompts buyers without cutting anyone off. Ryli calls the team out loud when a spot sells.</div>
+          </details>
+          <details class="faq-item guide-step">
+            <summary>Roster view &amp; printable sheet</summary>
+            <div class="faq-body">A roster grouped by buyer — every buyer and the teams they hold on one screen — which you can print as a clean one-page sheet.</div>
+          </details>
+          <details class="faq-item guide-step">
+            <summary>Big breaks — surprise sets &amp; mystery (XL Break Mode)</summary>
+            <div class="faq-body">Breaks over 40 spots switch to a clean scrolling carousel automatically. Mark your chases as <strong>featured</strong> so they stand out; when a featured spot sells, RYLI fires a full-screen <strong>HIT</strong> takeover. Upload a photo for each spot, and optionally show a per-spot odds badge.</div>
+          </details>
+          <details class="faq-item guide-step">
+            <summary>Make the board yours (Board Settings)</summary>
+            <div class="faq-body">In the Break Center's <strong>Board Settings</strong>: upload your own board logo, set the color, glow and skin, change the font, and pick the board shape and what fills its center — a see-through window over your camera, or your own image.</div>
+          </details>
+        </div>
+      </section>
+
+      <!-- ---------- INSIGHTS / RECON / SETTINGS ---------- -->
+      <section class="guide-step-section" id="using-rest">
+        <div class="feature__eyebrow"><span class="icon-badge">📊</span>The other tabs &amp; Settings</div>
+        <h2>Everything else</h2>
+        <p class="desc">Across the top of RYLI are the <strong>Insights</strong> and <strong>Stream Recon</strong> tabs and the <strong>Settings</strong> gear. Here is what lives where.</p>
+        <div class="guide-steps">
+          <details class="faq-item guide-step" open>
+            <summary>Insights — your private sales dashboard</summary>
+            <div class="faq-body">The <strong>Insights</strong> tab. Lifetime and date-filtered performance: total sales, top buyers, loyal regulars, records, and a stock-app-style trend chart (green/red) showing whether you are up or down. It is built from your own live shows and stays on your computer.</div>
+          </details>
+          <details class="faq-item guide-step">
+            <summary>Stream Recon — see what rivals are selling</summary>
+            <div class="faq-body">The <strong>Stream Recon</strong> tab. Point it at other sellers' <em>public</em> live shows to see what is selling and spot the big buyers in your niche, then open a buyer's profile to message them yourself. It only reads public activity, keeps everything on your PC, and only runs while RYLI is open.</div>
+          </details>
+          <details class="faq-item guide-step">
+            <summary>Bid Wars &amp; celebration tiers</summary>
+            <div class="faq-body"><strong>Settings → Bid Wars</strong>. Set the dollar thresholds that decide how big each on-screen celebration is when a bid lands.</div>
+          </details>
+          <details class="faq-item guide-step">
+            <summary>ThermalFlow — print a label on every sale <span class="tag pro">PRO</span></summary>
+            <div class="faq-body"><strong>Settings → ThermalFlow</strong>. Turn it on, pick your label printer, choose a size, and optionally add a logo and contact line. It prints a lot/item/buyer/price label the moment each lot is won. If a print fails with a data error, try a different USB cable first — a bad cable is the most common cause.</div>
+          </details>
+          <details class="faq-item guide-step">
+            <summary>Stream Store — add charms &amp; graphics <span class="tag pro">PRO</span></summary>
+            <div class="faq-body"><strong>Settings → Stream Store</strong> (or the <strong>Stream Store</strong> button in RYLI Studio). Browse animated graphics, stream GFX, sound bytes, and Stream Deck icon packs — all included with Pro, no per-item cost. Some are one-click "Add to OBS"; others download to your PC. New drops are added over time with no app update.</div>
+          </details>
+          <details class="faq-item guide-step">
+            <summary>Fix or reconnect OBS</summary>
+            <div class="faq-body"><strong>Settings → Connections</strong>. "Connect &amp; Add Overlay to OBS" re-creates the RYLI overlay source if you ever delete or move it. The overlay URL and LAN-mode options (for a two-PC or Mac/Parallels setup) live here too.</div>
+          </details>
+          <details class="faq-item guide-step">
+            <summary>Platforms — where you sell</summary>
+            <div class="faq-body"><strong>Settings → Platforms</strong>. Set your Whatnot username so RYLI tracks only your shows, and turn on eBay Live. Each platform you turn on brings its own tools into the app.</div>
+          </details>
+          <details class="faq-item guide-step">
+            <summary>License, updates, backups &amp; replay the setup wizard</summary>
+            <div class="faq-body"><strong>Settings → About</strong>. Activate your Pro key, check for updates, Export/Import your data or turn on optional Google Drive backup, and replay the whole setup wizard any time.</div>
+          </details>
+        </div>
       </section>
 
       <section class="guide-outro">
