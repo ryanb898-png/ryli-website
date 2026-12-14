@@ -356,8 +356,15 @@ RYLI is one license per machine. If you run RYLI on more than one computer, each
 needs its own subscription/key. If you need a multi-machine setup, email us and
 we'll help.
 
+## Support hours
+- Live support (a real person): Monday through Friday, 9 AM to 4 PM Eastern Time.
+- Pro members also get support on weekends.
+- Outside those hours, leave your email and we'll reply when support is back —
+  messages go to hello@ryliapp.com.
+
 ## Contact
 If you can't get an answer here, leave your name, email, and a short message and
 it goes to hello@ryliapp.com — the RYLI team replies from there. There's no
-phone line; email is the way to reach a human.
+phone line; email is the way to reach a human. Live support is weekdays 9 AM to
+4 PM Eastern, with weekend support for Pro members.
 `;
