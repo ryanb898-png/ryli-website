@@ -149,7 +149,10 @@
 
         function renderEntry(e, isLatest) {
           var items = (e.highlights || []).map(function (h) {
-            return '<li>' + esc(h) + '</li>';
+            // Escape first (anti-injection), THEN turn newlines into <br> so a
+            // multi-paragraph notice keeps its breaks instead of collapsing to
+            // one run-on line. Single-line highlights are unaffected.
+            return '<li>' + esc(h).replace(/\n/g, '<br>') + '</li>';
           }).join('');
           return '<article class="changelog__entry' + (isLatest ? ' is-latest' : '') + '">' +
             '<div class="changelog__meta">' +

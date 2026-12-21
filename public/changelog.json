@@ -1,5 +1,25 @@
 [
   {
+    "version": "2.2.16",
+    "date": "2026-12-21",
+    "highlights": [
+      "📢 Important Notice Regarding Responsible Use\n\nWe are aware of the recent concerns surrounding unattended Whatnot streams utilizing RYLI's Vending Machine feature.\n\nRYLI does not condone the intentional violation of any platform's Terms of Service. Our features are designed to simplify repetitive tasks, enhance production quality, and deliver beautiful, engaging visual experiences for both sellers and their audiences — not to exploit platform functionality or circumvent platform policies.\n\nMoving forward, we will no longer provide assistance with configuring Surprise Sets or the Vending Machine feature. Both tools will remain available within RYLI and will continue to receive improvements and updates over time.\n\nIt is the responsibility of each seller to ensure their use of RYLI complies with the rules and policies of their respective streaming platforms.\n\nWe remain committed to building innovative tools that empower live sellers while encouraging responsible and compliant use.\n\nThank you for your understanding and continued support.\n\n— The RYLI Team",
+      "🏎️ NEW — Racecar Race replaces Duck Race. Viewers type #racecar to join a lane and spam #race to drive their car to the finish line, with a real red-yellow-green start-light tree, checkered flags, exhaust smoke, and arcade race sounds.",
+      "☢️ NEW — Nuke replaces Storm. Viewers type #nuke to drop a cinematic “Nuclear Pull” takeover on your overlay — a mushroom-cloud blast built to hype a big pack pull.",
+      "🤖 NEW — a smarter #duel fight. The robot battle is now genuinely unpredictable (the health bars no longer give the winner away), plus a new “Robot Rivals” Knockout Champs card that tracks your top duel winners of the show by KO count.",
+      "🖨️ Up next — we're working through your ThermalFlow label-printing feedback. Those fixes and improvements are coming in the next update.",
+      "✨ Plus a round of general improvements and fixes across your overlay, breaks, and settings. Thank you for streaming with RYLI. 💜"
+    ]
+  },
+  {
+    "version": "2.2.15",
+    "date": "2026-12-13",
+    "highlights": [
+      "🎨 NEW — Machine Skin for the Vending Machine (Pro): upload your own artwork to make the vending-machine board your own. Open Machine Skin on the board and pick an image — it covers the machine body while the screen and controls stay clear.",
+      "✨ Plus a round of reliability fixes and polish across your breaks and auto-auctions. Thank you for streaming with RYLI. 💜"
+    ]
+  },
+  {
     "version": "2.2.14",
     "date": "2026-12-12",
     "highlights": [
