@@ -1,5 +1,20 @@
 [
   {
+    "version": "2.2.18",
+    "date": "2026-12-23",
+    "highlights": [
+      "🎮 More Chat Engagement games (Pro) — give your viewers even more to set off on stream just by typing in chat:",
+      "🍺 Beer Pong (#pong) — one viewer starts, the next to type #pong joins, then both spam #pong to sink cups. Most in 20 seconds wins.",
+      "👹 Boss Fight (#boss) — a monster crashes your stream and chat spams #fight to take it down before it heals. If they quit, the boss wins.",
+      "🫧 🔥 🔨 Bubbles (#bubble), Fire (#fire) and Break (#break / #fix) — chat-spam toys that grow with the room: float bubbles up the screen, set it ablaze, or crack the glass and patch it back up.",
+      "💨 Fart (#fart) — exactly what it sounds like.",
+      "🎚️ Every game has its own on/off switch and cooldown (now up to 5 minutes), plus one master switch to turn all of Chat Engagement on or off at once. And only one headline game — duel, race, pong or boss — runs at a time, so they never stack on screen.",
+      "📋 New Show Notes button — copy a ready-made list of your live commands with one click and paste it into your show notes, so your viewers always know what to type.",
+      "🖨️ ThermalFlow — multi-quantity orders now print right: when a buyer takes several of the same item in one order, the label shows the count (like \"3× Base Set Booster\"), or prints one label per unit if you'd rather. Set it under Label setup. Plus a cleaner, tabbed ThermalFlow page.",
+      "✨ Plus a round of improvements and polish across your overlay and settings. Thank you for streaming with RYLI. 💜"
+    ]
+  },
+  {
     "version": "2.2.17",
     "date": "2026-12-21",
     "highlights": [
