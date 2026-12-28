@@ -1,5 +1,16 @@
 [
   {
+    "version": "2.2.19",
+    "date": "2026-12-28",
+    "highlights": [
+      "💬 NEW — Spots & Trade (Pro) — two chat commands your viewers can use during a live break:",
+      "📋 #spots — a viewer types #spots and Ryli tags them right back in chat with the team spots they own in your current break.",
+      "🔁 #trade — a buyer who owns a spot types #trade, and a card pops on your overlay (plus a chat line and a callout from Ryli) so you and the whole room instantly see who wants to deal.",
+      "🌊 NEW — Tsunami (#wave), a new Chat Engagement game (Pro) — a viewer types #wave and a giant wave floods the whole screen, then it's underwater with a shark drifting past before the water drains away.",
+      "✨ Plus various app improvements and general fixes. Thank you for streaming with RYLI. 💜"
+    ]
+  },
+  {
     "version": "2.2.18",
     "date": "2026-12-23",
     "highlights": [
