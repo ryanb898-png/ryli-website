@@ -38,11 +38,17 @@ const read = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8');
 // ---- 1. the FAQ, both copies -------------------------------------------
 console.log('\n  THE FAQ EXISTS TWICE');
 {
-  const html = read('index.html');
+  // The FAQ lives on faq.html (its own page), so the JSON-LD FAQPage that
+  // mirrors it for rich results must live there too. Era-gated answers
+  // (data-era-only, e.g. the Pro price that flips on Jan 7, 2027) are excluded
+  // on purpose: a statically-served structured answer must not pin a value the
+  // page swaps at runtime, or the rich result goes stale the day the price does.
+  const html = read('faq.html');
 
   const visible = [...html.matchAll(
-    /<summary>([\s\S]*?)<\/summary>\s*<div class="faq-body">([\s\S]*?)<\/div>/g)]
-    .map((m) => ({ q: m[1], a: m[2] }));
+    /<summary>([\s\S]*?)<\/summary>\s*<div class="faq-body"([^>]*)>([\s\S]*?)<\/div>/g)]
+    .filter((m) => !/data-era-only/.test(m[2]))
+    .map((m) => ({ q: m[1], a: m[3] }));
 
   const blocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
   let faq = null;
