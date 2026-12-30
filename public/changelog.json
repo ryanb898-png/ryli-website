@@ -1,5 +1,15 @@
 [
   {
+    "version": "2.2.21",
+    "date": "2026-12-30",
+    "highlights": [
+      "🎚️ NEW — Per-game volume for Chat Engagement (Pro): every chat game that makes noise now has its own volume slider, so you can dial down the loud ones (fire, we're looking at you) and set each game right where you want it — all kept separate from Ryli's voice and your bid sounds. Find them in your Chat Engagement tab, right under each game.",
+      "📐 NEW — Size & position your chat games (Pro): place Duel, Racecar, Beer Pong and Boss Fight exactly where you want them on your overlay, at the size you like. Tap 'Size & position' under any of those four games to open a live, to-scale preview of your real overlay — drag the game to move it, grab a corner to resize, and your mobile-safe area is marked so your viewers never miss the action.",
+      "🛒 Product Rail now holds up to 40 products (up from 12) — build out a much bigger rotating showcase of everything you're selling.",
+      "✨ Plus a round of improvements and fixes across your overlay and settings. Thank you for streaming with RYLI. 💜"
+    ]
+  },
+  {
     "version": "2.2.20",
     "date": "2026-12-29",
     "announcement": {
