@@ -1,5 +1,67 @@
 [
   {
+    "version": "2.2.20",
+    "date": "2026-12-29",
+    "announcement": {
+      "title": "RYLI Pro — 2027 Pricing Update",
+      "blocks": [
+        {
+          "p": "Since launching in August, RYLI has grown far beyond its original vision. With the introduction of advanced breaker tools, interactive chat games, immersive streaming visuals, intelligent automation and AI-powered features, we've continued to expand what's possible for live sellers."
+        },
+        {
+          "p": "To support continued development, ongoing improvements and the introduction of exciting new features, RYLI Pro pricing will be updated beginning January 7, 2027."
+        },
+        {
+          "h": "New Subscription Pricing"
+        },
+        {
+          "prices": [
+            {
+              "label": "Monthly",
+              "value": "$24.99/month"
+            },
+            {
+              "label": "Yearly",
+              "value": "$249/year",
+              "note": "save over $50 annually!"
+            }
+          ]
+        },
+        {
+          "h": "Early Adopters — You're Locked In!"
+        },
+        {
+          "p": "As a thank you to those who have supported RYLI from the beginning, all existing paying subscribers will retain their original introductory pricing for as long as their subscription remains active. No action is required."
+        },
+        {
+          "h": "Still Using the Free Tier or Trial?"
+        },
+        {
+          "p": "There's still time to lock in our introductory rate of $19.99/month before January 7!"
+        },
+        {
+          "p": "Subscribe before the price increase to secure your early adopter pricing and continue enjoying the full RYLI Pro experience at a lower monthly rate."
+        },
+        {
+          "p": "Our mission remains the same: to provide live sellers with powerful, innovative and affordable tools that elevate their streams, engage their audiences and simplify their day-to-day operations."
+        },
+        {
+          "p": "Thank you for supporting an independently developed platform and being part of RYLI's journey. We have some incredible things planned for 2027, and we're just getting started!"
+        }
+      ],
+      "cta": {
+        "label": "Lock in Early Adopter Pricing",
+        "url": "https://buy.polar.sh/polar_cl_xqkH5f7DZ2C1GAgEAv0Yr2QL2HJofywVbWQqZ2ogR0x",
+        "audience": "non-pro",
+        "expires": "2027-01-07"
+      }
+    },
+    "highlights": [
+      "🎟️ NEW — Auto Coupon (Pro): thank your buyers and keep them coming back. You create a coupon on Whatnot, and when a viewer buys during your show, Ryli thanks them in chat with your code — once per buyer, per show — to nudge their next purchase. It works for auction wins and Buy-It-Nows across all your break modes. Turn it on in Settings, then add your code and message.",
+      "✨ Plus a round of improvements and fixes across your breaks, chat commands, giveaways, and overlay. Thank you for streaming with RYLI. 💜"
+    ]
+  },
+  {
     "version": "2.2.19",
     "date": "2026-12-28",
     "highlights": [

@@ -1,7 +1,9 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-era="old">
 <head>
 <meta charset="UTF-8" />
+<!-- Pricing-era switch: flip to the $24.99 era on/after Jan 7 2027 (see pricing.html). -->
+<script>try{if(Date.now()>=new Date(2027,0,7).getTime())document.documentElement.setAttribute('data-era','new');}catch(e){}</script>
 <!-- OpenAI (ChatGPT) pixel -->
 <script>!function(w,d,s,u){if(w.oaiq)return;var q=function(){q.q.push(arguments)};q.q=[];w.oaiq=q;var j=d.createElement(s);j.async=1;j.src=u;var f=d.getElementsByTagName(s)[0];f.parentNode.insertBefore(j,f)}(window,document,"script","https://bzrcdn.openai.com/sdk/oaiq.min.js");oaiq("init",{pixelId:"StZb8h2pJ6Rucs163K6cM9",debug:false});</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -143,7 +145,8 @@
         <div class="faqcat__label">Plans &amp; billing</div>
         <details class="faq-item">
           <summary>How much is RYLI Pro?<span></span></summary>
-          <div class="faq-body">$15.99 / month, with 20% off your first month. The core overlay stays free forever with no trial clock — Pro unlocks Ryli&rsquo;s voice co-host, Breaker Tools, Stream Recon, the automations, premium themes and more. See the full breakdown on the <a href="pricing">pricing page</a>.</div>
+          <div class="faq-body" data-era-only="old">RYLI Pro is <strong>$19.99 / month</strong>, and your first month is 20% off — so you start at <strong>$15.99</strong>. The core overlay stays free forever with no trial clock — Pro unlocks Ryli&rsquo;s voice co-host, Breaker Tools, Stream Recon, the automations, premium themes and more. Subscribe before <strong>January&nbsp;7, 2027</strong> to lock in $19.99/mo for as long as you stay subscribed — after that, Pro is $24.99/mo. See the full breakdown on the <a href="pricing">pricing page</a>.</div>
+          <div class="faq-body" data-era-only="new">RYLI Pro is <strong>$24.99 / month</strong> (first month 20% off, so you start at <strong>$19.99</strong>), or <strong>$249 / year</strong> on the annual plan — two months free. The core overlay stays free forever with no trial clock — Pro unlocks Ryli&rsquo;s voice co-host, Breaker Tools, Stream Recon, the automations, premium themes and more. See the full breakdown on the <a href="pricing">pricing page</a>.</div>
         </details>
         <details class="faq-item">
           <summary>What happens after my free trial?<span></span></summary>

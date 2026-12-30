@@ -5,6 +5,44 @@
 const REDUCED = window.matchMedia
   && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+/* ---------- pricing cutover: swap monthly checkout link on/after Jan 7 2027 ----
+   The <head> inline script sets <html data-era>. Pre-cutover the monthly button
+   points at the OLD $19.99 product (lets trial users lock that price in);
+   on/after the cutover it must point at the NEW $24.99 product. Each such button
+   carries the new link in data-href-new. This runs BEFORE the referral block
+   below so a referral code is appended to the correct (post-cutover) href, and
+   before the deferred Polar embed so it initializes with the final hrefs. The
+   annual button needs no swap — its card only renders in the "new" era. */
+(function () {
+  try {
+    if (document.documentElement.getAttribute('data-era') !== 'new') return;
+    document.querySelectorAll('a[data-polar-checkout][data-href-new]').forEach(function (a) {
+      var nu = a.getAttribute('data-href-new');
+      if (nu) a.setAttribute('href', nu);
+    });
+  } catch (e) {}
+})();
+
+/* ---------- early-adopter banner: lock in the old price before Jan 7 2027 -------
+   Sitewide bar (script.js loads on every page) urging visitors to subscribe at
+   $19.99/mo before the raise. Self-expiring on its OWN date check — NOT on
+   data-era — so it disappears everywhere on Jan 7, even on pages that don't carry
+   the inline era <head> script. Inserted at body top, like the referral banner. */
+(function () {
+  try {
+    if (Date.now() >= new Date(2027, 0, 7).getTime()) return; // past the raise — no bar
+    if (document.querySelector('.ea-banner')) return;
+    var a = document.createElement('a');
+    a.className = 'ea-banner';
+    a.href = 'pricing#plans';
+    a.innerHTML = '<span class="ea-banner__spark" aria-hidden="true">\u26A1</span>'
+      + '<span class="ea-banner__txt"><strong>Early-adopter pricing ends Jan\u00A07.</strong> '
+      + 'Lock in $19.99/mo before RYLI Pro goes to $24.99.</span>'
+      + '<span class="ea-banner__cta">Lock it in \u2192</span>';
+    document.body.insertBefore(a, document.body.firstChild);
+  } catch (e) {}
+})();
+
 /* ---------- referral share link -> apply the host's discount at checkout -----
    A viewer arriving from a host's share link (ryli.app/?code=XXXX) should get
    that host's 25%-off referral code applied instead of the standard 20% preset,

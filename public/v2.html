@@ -1,7 +1,9 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-era="old">
 <head>
 <meta charset="UTF-8" />
+<!-- Pricing-era switch: flip to the $24.99 era on/after Jan 7 2027 (see pricing.html). -->
+<script>try{if(Date.now()>=new Date(2027,0,7).getTime())document.documentElement.setAttribute('data-era','new');}catch(e){}</script>
 <!-- OpenAI (ChatGPT) pixel -->
 <script>!function(w,d,s,u){if(w.oaiq)return;var q=function(){q.q.push(arguments)};q.q=[];w.oaiq=q;var j=d.createElement(s);j.async=1;j.src=u;var f=d.getElementsByTagName(s)[0];f.parentNode.insertBefore(j,f)}(window,document,"script","https://bzrcdn.openai.com/sdk/oaiq.min.js");oaiq("init",{pixelId:"StZb8h2pJ6Rucs163K6cM9",debug:false});</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -826,7 +828,7 @@ html, body { overflow-anchor: none; }
       <a href="faq">FAQ</a>
     </nav>
     <div class="nav__cta">
-      <a class="btn btn-primary nav__cta-pro" href="https://buy.polar.sh/polar_cl_xqkH5f7DZ2C1GAgEAv0Yr2QL2HJofywVbWQqZ2ogR0x" data-polar-checkout data-polar-checkout-theme="dark"><span class="cta-wide">Get RYLI Pro</span><span class="cta-narrow">Get Pro</span></a>
+      <a class="btn btn-primary nav__cta-pro" href="https://buy.polar.sh/polar_cl_xqkH5f7DZ2C1GAgEAv0Yr2QL2HJofywVbWQqZ2ogR0x" data-href-new="https://buy.polar.sh/polar_cl_ZkP7b2voIg9oiwCQHjv46ad7XSBw9TTLSjfYr46qw7R" data-polar-checkout data-polar-checkout-theme="dark"><span class="cta-wide">Get RYLI Pro</span><span class="cta-narrow">Get Pro</span></a>
       <a class="btn btn-primary nav__cta-pc" href="mailto:?subject=Get%20RYLI%20on%20my%20PC&amp;body=RYLI%20is%20a%20Windows%20desktop%20app.%20Open%20this%20on%20your%20PC%20to%20download%20it%3A%20https%3A%2F%2Fryli.app">Send to PC</a>
     </div>
     <button class="nav__toggle" aria-label="Toggle menu">☰</button>
@@ -845,7 +847,7 @@ html, body { overflow-anchor: none; }
         <p class="hd__lede">Your complete live-selling toolkit. Create unforgettable shows with dynamic animations, professional breaker boards, immersive sound effects, and intelligent automation that works alongside you.</p>
         <div class="hd__conv">
           <div class="hd__ctas">
-            <a class="btn btn-primary hd__cta-pro" href="https://buy.polar.sh/polar_cl_xqkH5f7DZ2C1GAgEAv0Yr2QL2HJofywVbWQqZ2ogR0x" data-polar-checkout data-polar-checkout-theme="dark">Subscribe &amp; Save &mdash; 20% off</a>
+            <a class="btn btn-primary hd__cta-pro" href="https://buy.polar.sh/polar_cl_xqkH5f7DZ2C1GAgEAv0Yr2QL2HJofywVbWQqZ2ogR0x" data-href-new="https://buy.polar.sh/polar_cl_ZkP7b2voIg9oiwCQHjv46ad7XSBw9TTLSjfYr46qw7R" data-polar-checkout data-polar-checkout-theme="dark">Subscribe &amp; Save &mdash; 20% off</a>
             <a class="btn btn-dl" href="https://github.com/ryanb898-png/ryli-releases/releases/latest/download/RYLI-Setup.exe"><svg class="winmark" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M3 3h8v8H3V3zm10 0h8v8h-8V3zM3 13h8v8H3v-8zm10 0h8v8h-8v-8z"/></svg>Download free</a>
           </div>
           <p class="hd__ctanote">Subscribe &amp; save to unlock everything from day one &mdash; or download free, <b>no credit card</b> required. <b>Windows PC only.</b></p>
@@ -1173,7 +1175,7 @@ html, body { overflow-anchor: none; }
                 </div>
                 <div class="rov2__swatches">
                   <button class="rov2__sw is-active" data-c="#6AAEFF" data-hue="0"><i style="--c1:#6AAEFF;--c2:#B388FF"></i>Pulse</button>
-                  <button class="rov2__sw" data-c="#ff2740" data-hue="150"><i style="--c1:#ff2740;--c2:#ff8fa3"></i>Red Alert</button>
+                  <button class="rov2__sw" data-c="#ff2740" data-hue="150"><i style="--c1:#ff2740;--c2:#ff8fa3"></i>Scarlet</button>
                   <button class="rov2__sw" data-c="#f5c518" data-hue="200"><i style="--c1:#f5c518;--c2:#ffd874"></i>Whatnot</button>
                   <button class="rov2__sw" data-c="#1ed992" data-hue="285"><i style="--c1:#1ed992;--c2:#7df0c2"></i>Emerald</button>
                   <button class="rov2__sw" data-c="#c8ff2e" data-hue="235"><i style="--c1:#c8ff2e;--c2:#f4ffc0"></i>Electric</button>
@@ -1283,7 +1285,8 @@ html, body { overflow-anchor: none; }
           <span class="ribbon">Most Popular</span>
           <span class="tier-label">RYLI Pro</span>
           <h3>Unlock Everything</h3>
-          <div class="amount"><span class="strike">$19.99</span>$15.99<span class="period">/month</span></div>
+          <div class="amount" data-era-only="old"><span class="strike">$19.99</span>$15.99<span class="period">/month</span></div>
+          <div class="amount" data-era-only="new"><span class="strike">$24.99</span>$19.99<span class="period">/month</span></div>
           <span class="discount-badge">20% off first month</span>
           <p class="pro-oneliner">Your AI co-host, show automation, breaker tools, and seller intelligence &mdash; all in one.</p>
           <p class="pro-lead">Everything in Free, plus:</p>
@@ -1297,8 +1300,9 @@ html, body { overflow-anchor: none; }
             <li><strong>Look broadcast-grade</strong> &mdash; 6 premium themes, Ultra FX, custom bezels and your own skins</li>
             <li>Plus Hype Meter, custom ad banners, the full ticker rail &amp; Stream Store downloads</li>
           </ul>
-          <a class="btn btn-primary btn-block" href="https://buy.polar.sh/polar_cl_xqkH5f7DZ2C1GAgEAv0Yr2QL2HJofywVbWQqZ2ogR0x" data-polar-checkout data-polar-checkout-theme="dark">Unlock RYLI Pro &mdash; Save 20%</a>
-          <p class="card-note">20% off your first month · cancel anytime</p>
+          <a class="btn btn-primary btn-block" href="https://buy.polar.sh/polar_cl_xqkH5f7DZ2C1GAgEAv0Yr2QL2HJofywVbWQqZ2ogR0x" data-href-new="https://buy.polar.sh/polar_cl_ZkP7b2voIg9oiwCQHjv46ad7XSBw9TTLSjfYr46qw7R" data-polar-checkout data-polar-checkout-theme="dark">Unlock RYLI Pro &mdash; Save 20%</a>
+          <p class="card-note" data-era-only="old">20% off your first month · cancel anytime</p>
+          <p class="card-note" data-era-only="new">20% off your first month · or <a href="pricing#plans">go annual for $249/yr</a></p>
         </div>
         <div class="price-card card">
           <span class="tier-label">Free</span>
@@ -1328,7 +1332,7 @@ html, body { overflow-anchor: none; }
       <h2>Run your live. <span class="grad-text">Intelligently.</span></h2>
       <p>Unlock the full co-host with Pro &mdash; 20% off your first month &mdash; or start free in your next show.</p>
       <div class="final-cta__row">
-        <a class="btn btn-primary hd__cta-pro" href="https://buy.polar.sh/polar_cl_xqkH5f7DZ2C1GAgEAv0Yr2QL2HJofywVbWQqZ2ogR0x" data-polar-checkout data-polar-checkout-theme="dark">Subscribe &amp; Save &mdash; 20% off</a>
+        <a class="btn btn-primary hd__cta-pro" href="https://buy.polar.sh/polar_cl_xqkH5f7DZ2C1GAgEAv0Yr2QL2HJofywVbWQqZ2ogR0x" data-href-new="https://buy.polar.sh/polar_cl_ZkP7b2voIg9oiwCQHjv46ad7XSBw9TTLSjfYr46qw7R" data-polar-checkout data-polar-checkout-theme="dark">Subscribe &amp; Save &mdash; 20% off</a>
         <a class="btn btn-dl" href="https://github.com/ryanb898-png/ryli-releases/releases/latest/download/RYLI-Setup.exe"><svg class="winmark" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M3 3h8v8H3V3zm10 0h8v8h-8V3zM3 13h8v8H3v-8zm10 0h8v8h-8v-8z"/></svg>Download free</a>
       </div>
       <p class="final-cta__note">20% off your first month, cancel anytime &mdash; or download free, <b>no credit card</b>. <b>Windows PC only.</b></p>

@@ -868,8 +868,13 @@ section { padding: 96px 0; position: relative; }
   flex-direction: column;
 }
 .price-card.pro {
-  border-color: var(--line-hot);
-  box-shadow: 0 0 0 1px rgba(106,174,255,0.2), var(--shadow);
+  border-color: transparent;
+  box-shadow: 0 0 0 1.5px rgba(106,174,255,0.5), 0 22px 60px rgba(106,174,255,0.16), var(--shadow);
+}
+/* Monthly button reads BLUE so the two paid tiers are told apart at a glance. */
+.price-card.pro .btn.btn-primary {
+  background: linear-gradient(135deg, #7cb8ff, #5a9bf0);
+  color: #091019;
 }
 .ribbon {
   position: absolute;
@@ -909,6 +914,110 @@ section { padding: 96px 0; position: relative; }
   font-weight: 700;
   letter-spacing: 0.2px;
   width: fit-content;
+}
+
+/* ---------- pricing: three-tier cutover hierarchy ----------
+   The page ships `data-era="old"` on <html>; an inline <head> script flips it to
+   "new" on/after the Jan 7 2027 raise. These rules show the right era's price and
+   grade the three tiers so the eye climbs Free -> Monthly -> Annual. */
+html[data-era="new"] [data-era-only="old"] { display: none !important; }
+html[data-era="old"] [data-era-only="new"] { display: none !important; }
+
+/* Three cards need more room than the old two-up grid (which stays at 800px). */
+html[data-era="new"] .pricing-grid { max-width: 1140px; }
+
+/* FREE — understated on purpose: flat field, no accent, no hover lift. Only the
+   chrome is muted; body text keeps full contrast so it stays readable. */
+.price-card--free {
+  background: rgba(255, 255, 255, 0.014);
+  border-color: rgba(242, 246, 255, 0.07);
+}
+.price-card--free .tier-label { color: var(--ink-faint); }
+.price-card--free .amount { color: var(--ink-dim); }
+.price-card--free::after { content: none; }
+
+/* ANNUAL — the hero. Brightest card, told apart from the blue monthly by a
+   PURPLE accent ring + glow, purple ribbon and a purple button. */
+.price-card--annual {
+  border-color: transparent;
+  background:
+    linear-gradient(180deg, rgba(179,136,255,0.09), rgba(179,136,255,0.02)),
+    var(--gradient-soft);
+  box-shadow:
+    0 0 0 1.5px rgba(179,136,255,0.6),
+    0 26px 72px rgba(179,136,255,0.22),
+    var(--shadow);
+}
+@media (min-width: 940px) {
+  .price-card--annual { transform: scale(1.035); }
+  .price-card--annual:hover { transform: scale(1.045); }
+}
+.ribbon--hero {
+  background: linear-gradient(135deg, #c9a9ff, #B388FF);
+  color: #160a2e;
+  font-size: 12px;
+  padding: 7px 16px;
+  box-shadow: 0 6px 20px rgba(179,136,255,0.45);
+}
+.price-card--annual .btn.btn-primary {
+  background: linear-gradient(135deg, #c6a4ff, #a97eff);
+  color: #130a26;
+}
+.annual-permonth {
+  color: var(--purple);
+  font-size: 14px;
+  font-weight: 600;
+  margin-top: 6px;
+}
+.annual-permonth strong { color: var(--frost); }
+.discount-badge--hero {
+  background: rgba(106,174,255,0.14);
+  border-color: rgba(106,174,255,0.4);
+  color: var(--blue);
+}
+/* Monthly's "20% off your first month" — blue to match the Monthly tier, sits
+   just under the price. SAVE20 still auto-applies at checkout in both eras. */
+.discount-badge--monthly {
+  margin: 10px 0 2px;
+  background: rgba(106,174,255,0.14);
+  border-color: rgba(106,174,255,0.4);
+  color: var(--blue);
+}
+
+/* "Everything in Free, plus:" / "Everything in Pro, including:" — a labelled
+   divider that sets the grouped feature list apart from the blurb above it. */
+.plus-head {
+  margin: 18px 0 2px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  color: var(--ink-dim);
+}
+.price-card .plus-head + .checklist { margin-top: 14px; }
+/* Free has no "plus" header, so its own hairline opens the list. */
+.checklist--free { border-top: 1px solid var(--line); padding-top: 22px; }
+.theme-names { display: block; color: var(--ink-faint); font-size: 12px; margin-top: 3px; }
+
+/* Annual savings call-out — the headline reason to pay up front. */
+.annual-save-box {
+  margin-top: 22px;
+  padding: 15px 18px;
+  border-radius: 14px;
+  background: rgba(179,136,255,0.10);
+  border: 1px solid rgba(179,136,255,0.32);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.annual-save-label { font-size: 12px; font-weight: 700; letter-spacing: 0.3px; color: var(--purple); }
+.annual-save-amount { font-family: var(--display); font-size: 30px; font-weight: 700; color: var(--frost); line-height: 1.05; }
+.annual-save-sub { font-size: 12px; color: var(--ink-dim); }
+
+/* On phones the hero should lead the stack, not sit at the bottom of it. */
+@media (max-width: 760px) {
+  .price-card--annual { order: -1; transform: none; }
 }
 
 /* ---------- FAQ ---------- */
@@ -1295,6 +1404,48 @@ section { padding: 96px 0; position: relative; }
   line-height: 1.6;
 }
 .changelog__items li::marker { color: var(--blue); }
+/* 2027 pricing announcement — a featured block inside the latest entry, above
+   its highlights. Mirrors the app's "What's New" card; the lock-in CTA self-
+   hides after the Jan 7 cutover (handled in the renderer). */
+.changelog__announce {
+  margin: 0 0 16px;
+  padding: 18px 20px;
+  border-radius: var(--radius);
+  border: 1px solid var(--line-hot);
+  background: linear-gradient(180deg, rgba(125, 231, 255, 0.06), rgba(179, 136, 255, 0.05));
+}
+.changelog__announce-title {
+  font-family: var(--display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: var(--white);
+  margin-bottom: 10px;
+}
+.changelog__announce-h {
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--cyan);
+  margin: 16px 0 8px;
+}
+.changelog__announce-p { color: var(--ink-dim); line-height: 1.65; margin: 0 0 10px; }
+.changelog__prices { display: flex; flex-direction: column; gap: 10px; margin: 4px 0 6px; }
+.changelog__price {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--line);
+}
+.changelog__price-label { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-faint); min-width: 72px; }
+.changelog__price-value { font-size: 1.15rem; font-weight: 800; color: var(--white); }
+.changelog__price-note { font-size: 0.9rem; font-weight: 600; color: #7bdca0; }
+.changelog__announce-cta { display: inline-flex; margin-top: 14px; }
 .changelog__footnote {
   margin-top: 34px;
   color: var(--ink-faint);
@@ -1529,4 +1680,36 @@ input:focus-visible {
 .ref-banner__gift { margin-right: 2px; }
 @media (max-width: 560px) {
   .ref-banner { font-size: 13px; padding: 10px 14px; }
+}
+
+/* Early-adopter lock-in bar — sitewide, clickable, self-expires Jan 7 (script.js).
+   Same scroll-away behaviour as .ref-banner (the nav is sticky and sits below). */
+.ea-banner {
+  position: relative;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  flex-wrap: wrap;
+  background: linear-gradient(90deg, #6AAEFF, #7DA6FF 45%, #B388FF);
+  color: #0b1220;
+  text-decoration: none;
+  text-align: center;
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 1.45;
+  padding: 11px 16px;
+}
+.ea-banner:hover { filter: brightness(1.04); }
+.ea-banner strong { font-weight: 800; }
+.ea-banner__spark { margin-right: 1px; }
+.ea-banner__cta {
+  font-weight: 800;
+  white-space: nowrap;
+  border-bottom: 2px solid rgba(11,18,32,0.45);
+  padding-bottom: 1px;
+}
+@media (max-width: 560px) {
+  .ea-banner { font-size: 13px; padding: 10px 14px; gap: 6px; }
 }

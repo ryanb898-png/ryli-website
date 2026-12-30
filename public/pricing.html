@@ -1,11 +1,16 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-era="old">
 <head>
 <meta charset="UTF-8" />
+<!-- Pricing-era switch. The page ships pre-cutover pricing (data-era="old" on
+     <html>); on/after the Jan 7 2027 raise this flips the page to the new $24.99
+     + annual pricing with no redeploy. Inline + first so there's no flash of the
+     wrong price. Local midnight Jan 7 2027 on the visitor's clock. -->
+<script>try{if(Date.now()>=new Date(2027,0,7).getTime())document.documentElement.setAttribute('data-era','new');}catch(e){}</script>
 <!-- OpenAI (ChatGPT) pixel -->
 <script>!function(w,d,s,u){if(w.oaiq)return;var q=function(){q.q.push(arguments)};q.q=[];w.oaiq=q;var j=d.createElement(s);j.async=1;j.src=u;var f=d.getElementsByTagName(s)[0];f.parentNode.insertBefore(j,f)}(window,document,"script","https://bzrcdn.openai.com/sdk/oaiq.min.js");oaiq("init",{pixelId:"StZb8h2pJ6Rucs163K6cM9",debug:false});</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Pricing — Free Forever, or RYLI Pro at $15.99/mo</title>
+<title>Pricing — Free Forever, or RYLI Pro</title>
 <meta name="description" content="The core overlay is free forever with no trial clock: leaderboards, milestone celebrations, three themes, your face cam and live show stats. Pro adds Breaker Tools, the Hype Meter, Ryli's voice and the automations — every Pro feature unlocked for your first 10 days." />
 <link rel="canonical" href="https://ryli.app/pricing" />
 
@@ -13,7 +18,7 @@
      a Facebook seller group or X renders as a bare URL with no picture. -->
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="RYLI" />
-<meta property="og:title" content="Pricing — Free Forever, or RYLI Pro at $15.99/mo" />
+<meta property="og:title" content="Pricing — Free Forever, or RYLI Pro" />
 <meta property="og:description" content="The core overlay is free forever with no trial clock. Pro adds Breaker Tools, the Hype Meter, Ryli's voice and the automations — unlocked for your first 10 days." />
 <meta property="og:url" content="https://ryli.app/pricing" />
 <meta property="og:image" content="https://ryli.app/assets/images/og-cover-v2.png" />
@@ -21,7 +26,7 @@
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="RYLI — the OBS overlay and AI voice co-host for live sellers and streamers" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="Pricing — Free Forever, or RYLI Pro at $15.99/mo" />
+<meta name="twitter:title" content="Pricing — Free Forever, or RYLI Pro" />
 <meta name="twitter:description" content="The core overlay is free forever with no trial clock. Pro adds Breaker Tools, the Hype Meter, Ryli's voice and the automations — unlocked for your first 10 days." />
 <meta name="twitter:image" content="https://ryli.app/assets/images/og-cover-v2.png" />
 
@@ -73,48 +78,78 @@
       </div>
 
       <div class="pricing-grid reveal stagger">
-        <div class="price-card card">
+
+        <!-- FREE — "The Essentials": understated so the paid tiers lead the eye. -->
+        <div class="price-card card price-card--free">
           <span class="tier-label">Free</span>
-          <h3>Core Overlay</h3>
+          <h3>The Essentials</h3>
           <div class="amount">$0<span class="period">/forever</span></div>
-          <p class="blurb">Everything you need to get your first show looking sharp — stays free, no trial clock.</p>
-          <ul class="checklist">
-            <li>Ryli announces your bids, milestones, and wins automatically</li>
-            <li>Live leaderboard overlay + milestone celebrations</li>
-            <li>3 base themes (Gray Base, Black Slate, Whatnot)</li>
-            <li>Your face cam live in the jumbotron</li>
-            <li>A scrolling ticker rail &mdash; one message of your own, plus a RYLI line</li>
-              <li>One-tap OBS auto-connect wizard</li>
-            <li>Live show stats and all-time performance in Insights</li>
-            <li>Stream Store browsing</li>
-            <li>The Companion panel, and every mute control</li>
+          <p class="blurb">Everything you need for a basic stream overlay.</p>
+          <ul class="checklist checklist--free">
+            <li>Core Stream Overlay</li>
+            <li>Basic AI Announcements</li>
+            <li>Live Leaderboard</li>
+            <li>3 Standard Themes <span class="theme-names">Gray Base · Black Slate · Whatnot</span></li>
+            <li>Basic Stream Insights</li>
+            <li>OBS Integration</li>
           </ul>
           <a class="btn btn-outline btn-block" href="https://github.com/ryanb898-png/ryli-releases/releases/latest/download/RYLI-Setup.exe"><span class="cta-wide">Get Started Free</span><span class="cta-narrow">Send this to my PC</span></a>
-          <p class="card-note">No card, ever.</p>
+          <p class="card-note">No credit card required</p>
         </div>
+
+        <!-- MONTHLY — "Unlock Everything": the appealing middle tier, blue glow. -->
         <div class="price-card card pro">
-          <span class="ribbon">Most Popular</span>
-          <span class="tier-label">RYLI Pro</span>
+          <span class="ribbon" data-era-only="old">Most Popular</span>
+          <span class="tier-label">Pro &middot; Monthly</span>
           <h3>Unlock Everything</h3>
-          <div class="amount"><span class="strike">$19.99</span>$15.99<span class="period">/month</span></div>
-          <span class="discount-badge">20% off first month</span>
-          <p class="blurb">Ryli, your full voice co-host, premium themes, top-tier FX, and everything a serious seller runs on.</p>
+          <div class="amount" data-era-only="old">$19.99<span class="period">/month</span></div>
+          <div class="amount" data-era-only="new">$24.99<span class="period">/month</span></div>
+          <span class="discount-badge discount-badge--monthly">20% off your first month</span>
+          <p class="blurb">The ultimate toolkit for live sellers and breakers.</p>
+          <p class="plus-head">Everything in Free, plus:</p>
           <ul class="checklist">
-            <li>Breaker Tools — a live board for team breaks, with mini-game signs, your own team logos, and Ryli calling out who landed which team</li>
-            <li>Talk to Ryli — hands-free Q&amp;A, voice notes, optional live research</li>
-            <li>Top buyers, Your People, and Suggested outreach in Insights</li>
-            <li>6 Premium Themes + Ultra FX</li>
-            <li>Custom ad-banner uploads</li>
-            <li>Stream Store downloads, one-click add to OBS</li>
-            <li>Hype Meter — engagement tools</li>
-            <li>Upload your own custom skins</li>
-            <li>Ticker rail: all three messages, and the RYLI line comes off</li>
-            <li>Advanced automated tasks — auto auctions, auto giveaways, scheduled chat announcements, and Ryli reading viewer questions aloud</li>
-            <li>ThermalFlow — print a label to a USB printer the instant a lot sells</li>
+            <li><strong>Team Break Boards + Advanced Breaker Tools</strong></li>
+            <li><strong>Vending Machine &amp; Surprise Sets</strong></li>
+            <li><strong>Interactive Chat Games</strong></li>
+            <li>AI Voice Co-Host</li>
+            <li>Advanced Stream Automation</li>
+            <li>Hype Meter &amp; Product Rail</li>
+            <li>6 Premium Themes, FX &amp; Custom Branding</li>
+            <li>ThermalFlow Label Printing</li>
+            <li>Advanced Seller Insights</li>
+            <li>Full Stream Store Access</li>
           </ul>
-          <a class="btn btn-primary btn-block" href="https://buy.polar.sh/polar_cl_xqkH5f7DZ2C1GAgEAv0Yr2QL2HJofywVbWQqZ2ogR0x" data-polar-checkout data-polar-checkout-theme="dark">Subscribe &amp; Save</a>
-          <p class="card-note">20% off your first month · cancel anytime</p>
+          <a class="btn btn-primary btn-block" href="https://buy.polar.sh/polar_cl_xqkH5f7DZ2C1GAgEAv0Yr2QL2HJofywVbWQqZ2ogR0x" data-href-new="https://buy.polar.sh/polar_cl_ZkP7b2voIg9oiwCQHjv46ad7XSBw9TTLSjfYr46qw7R" data-polar-checkout data-polar-checkout-theme="dark">Unlock RYLI Pro</a>
+          <p class="card-note" data-era-only="old"><strong>Lock in $19.99/mo before Jan 7</strong> — then $24.99 · cancel anytime</p>
+          <p class="card-note" data-era-only="new">Cancel anytime</p>
         </div>
+
+        <!-- ANNUAL — "Go Pro. Save More.": the hero, purple glow. Post-cutover only. -->
+        <div class="price-card card price-card--annual" data-era-only="new">
+          <span class="ribbon ribbon--hero">Best value</span>
+          <span class="tier-label">Pro &middot; Annual</span>
+          <h3>Go Pro. Save More.</h3>
+          <div class="amount">$249<span class="period">/year</span></div>
+          <p class="annual-permonth">Just <strong>$20.75</strong>/month</p>
+          <p class="blurb">The complete RYLI experience. One annual payment.</p>
+          <p class="plus-head">Everything in Pro, including:</p>
+          <ul class="checklist">
+            <li>Team Break Boards + Advanced Breaker Tools</li>
+            <li>Vending Machine &amp; Surprise Sets</li>
+            <li>All Chat Games &amp; AI Features</li>
+            <li>All Premium Tools &amp; Automations</li>
+            <li>All Premium Themes &amp; Visual FX</li>
+            <li>Ongoing Pro Feature Releases</li>
+          </ul>
+          <div class="annual-save-box">
+            <span class="annual-save-label">Save 17% annually</span>
+            <span class="annual-save-amount">$50.88</span>
+            <span class="annual-save-sub">Over two months free</span>
+          </div>
+          <a class="btn btn-primary btn-block btn-annual" href="https://buy.polar.sh/polar_cl_PvWU9TJx8A27JN8SSQYVQLJkzmDgNawxIAwQL3mubh6" data-polar-checkout data-polar-checkout-theme="dark">Get Pro Annual</a>
+          <p class="card-note">Billed $249 annually</p>
+        </div>
+
       </div>
     </div>
   </section>
@@ -189,7 +224,7 @@
   <section class="final-cta">
     <div class="container">
       <h2>Start free. <span class="grad-text">Decide in ten days.</span></h2>
-      <p class="sub">Install it, run one show, and see whether the Pro half is worth $15.99 to you. That is genuinely the whole pitch.</p>
+      <p class="sub">Install it, run one show, and see whether the Pro half is worth it to you. That is genuinely the whole pitch.</p>
       <div class="hero__cta">
         <a class="btn btn-primary btn-lg" href="https://github.com/ryanb898-png/ryli-releases/releases/latest/download/RYLI-Setup.exe"><span class="cta-wide">Download Now</span><span class="cta-narrow">Send this to my PC</span></a>
         <a class="btn btn-ghost btn-lg" href="setup-guide">Read the Setup Guide</a>

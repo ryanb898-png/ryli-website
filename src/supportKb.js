@@ -31,15 +31,26 @@ screen, and can talk to your audience hands-free.
 ## Pricing
 - Free tier — genuinely free, no credit card. Includes the overlay, three base
   themes, milestone celebrations, camera framing, and more.
-- RYLI Pro — 19.99 US dollars per month. Everyone gets a 10-day free trial first
+- RYLI Pro — a monthly subscription. Everyone gets a 10-day free trial first
   (no card needed to start). Pro unlocks: Ryli's AI voice co-host, premium themes
   and Ultra FX, the ticker rail, custom ad banners, Insights buyer boards, Breaker
-  Tools, ThermalFlow label printing, and Stream Store downloads.
+  Tools, Chat Engagement games, ThermalFlow label printing, and Stream Store
+  downloads.
+- Price change on January 7, 2027:
+  - Before January 7, 2027: Pro is 19.99 US dollars per month.
+  - On and after January 7, 2027: Pro is 24.99 US dollars per month, and a new
+    annual plan is available at 249 US dollars per year (about 20.75 a month —
+    roughly two months free versus paying monthly).
+  - Existing subscribers are grandfathered: if you are already subscribed to Pro
+    before the change, you keep your current price for as long as your subscription
+    stays active. So subscribing before January 7, 2027 locks in 19.99 per month.
 - First-month discount: if you subscribe on the RYLI website, a 20%-off code is
-  applied automatically, so your first month is 15.99 US dollars (then 19.99 per
-  month after that). Tip: that discount is applied at the website checkout — it is
-  not applied if you upgrade from inside the app after your trial, so to get it,
-  subscribe at https://ryli.app/pricing.
+  applied automatically to your FIRST month only (so the first month is 15.99
+  before the change, or 19.99 after it; the regular monthly price applies from the
+  second month). The discount is applied at the website checkout — it is NOT
+  applied if you upgrade from inside the app after your trial, so to get it,
+  subscribe at https://ryli.app/pricing. The annual plan is already discounted and
+  is not combined with the first-month code.
 - You start the trial from inside the app; you activate Pro with a license key
   you get after subscribing.
 - To download RYLI free or start the trial, go to ryliapp.com. To see plans and

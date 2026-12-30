@@ -147,6 +147,41 @@
       .then(function (entries) {
         if (!Array.isArray(entries) || !entries.length) throw new Error('empty');
 
+        // A featured announcement (e.g. the 2027 pricing update) rendered from
+        // the entry's `announcement` field — the SAME field the desktop app's
+        // "What's New" popup reads, so the site and app never disagree. Its
+        // lock-in CTA hides on/after the Jan 7 2027 cutover so it can never
+        // become a dead link once the early-adopter price retires.
+        function renderAnnounce(a) {
+          if (!a) return '';
+          var parts = [];
+          if (a.title) parts.push('<div class="changelog__announce-title">' + esc(a.title) + '</div>');
+          (a.blocks || []).forEach(function (b) {
+            if (b && b.h) parts.push('<div class="changelog__announce-h">' + esc(b.h) + '</div>');
+            else if (b && b.p) parts.push('<p class="changelog__announce-p">' + esc(b.p) + '</p>');
+            else if (b && b.prices) {
+              var rows = b.prices.map(function (pr) {
+                return '<div class="changelog__price">' +
+                  '<span class="changelog__price-label">' + esc(pr.label) + '</span>' +
+                  '<span class="changelog__price-value">' + esc(pr.value) + '</span>' +
+                  (pr.note ? '<span class="changelog__price-note">' + esc(pr.note) + '</span>' : '') +
+                '</div>';
+              }).join('');
+              parts.push('<div class="changelog__prices">' + rows + '</div>');
+            }
+          });
+          var cta = a.cta;
+          if (cta && cta.url && cta.label) {
+            var ep = String(cta.expires || '').split('-');
+            var expMs = ep.length === 3 ? new Date(+ep[0], +ep[1] - 1, +ep[2]).getTime() : NaN;
+            var expired = !isNaN(expMs) && Date.now() >= expMs;
+            if (!expired) {
+              parts.push('<a class="btn btn-primary changelog__announce-cta" href="' + esc(cta.url) + '" data-polar-checkout data-polar-checkout-theme="dark">' + esc(cta.label) + '</a>');
+            }
+          }
+          return '<div class="changelog__announce">' + parts.join('') + '</div>';
+        }
+
         function renderEntry(e, isLatest) {
           var items = (e.highlights || []).map(function (h) {
             // Escape first (anti-injection), THEN turn newlines into <br> so a
@@ -162,6 +197,7 @@
                 prettyDate(e.date) +
               '</time>' +
             '</div>' +
+            renderAnnounce(e.announcement) +
             '<ul class="changelog__items">' + items + '</ul>' +
           '</article>';
         }
@@ -182,6 +218,20 @@
           html += '<button type="button" class="changelog__more" id="changelog-more" aria-expanded="false">' + showText + '</button>';
         }
         list.innerHTML = html;
+
+        // script.js appends the host's referral ?discount_code= to every
+        // a[data-polar-checkout] in a ONE-TIME sweep at load — which already ran
+        // before this async content existed. Re-apply it to our lock-in CTA so a
+        // visitor who arrived via a host's share link still credits that host.
+        try {
+          var ref = String((window.sessionStorage && sessionStorage.getItem('ryli_ref')) || '').replace(/[^a-zA-Z0-9]/g, '').toUpperCase();
+          var cta = list.querySelector('.changelog__announce-cta');
+          if (ref && cta) {
+            var u = new URL(cta.getAttribute('href'), location.origin);
+            u.searchParams.set('discount_code', ref);
+            cta.setAttribute('href', u.toString());
+          }
+        } catch (err) {}
 
         var moreBtn = document.getElementById('changelog-more');
         if (moreBtn) {
