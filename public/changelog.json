@@ -1,5 +1,13 @@
 [
   {
+    "version": "2.2.22",
+    "date": "2027-01-01",
+    "highlights": [
+      "🎛️ NEW — RYLI's Sounds: one spot for everything you hear. Your sound and voice buttons are now a single panel on your dashboard — pick your bid chime, set your volumes, and flip a switch for each kind of thing RYLI says out loud. Want her hyping top supporters and giveaway winners but quiet on chat games? Your call — each switch changes only her voice, so your on-screen pop-ups and effects still play.",
+      "Fixes: on break boards, sold spots settle to the end of the list, and a reserved spot waits for the buyer's payment to clear before it counts as sold."
+    ]
+  },
+  {
     "version": "2.2.21",
     "date": "2026-12-30",
     "highlights": [
